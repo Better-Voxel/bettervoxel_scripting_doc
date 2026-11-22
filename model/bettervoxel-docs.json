@@ -1541,7 +1541,7 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AngularVelocity.html#visible"
   },
   "@bettervoxel/globaltype/Atmosphere": {
-    "documentation": "The haze over distance, at home under Lighting: Density and Offset (0..1), Glare and Haze (0..10), a Color and a Decay. Saved, cloned and replicated like any instance, wherever it is parented. The engine does not draw it: a place's haze is Lighting's fog.",
+    "documentation": "The haze over distance. An Atmosphere that is a child of Lighting — the last of several — fades the far world by its Density and Offset and lays a layer on the sky by its Haze, Color, Glare and Decay, and Lighting's own fog is not drawn while one is there; one parented anywhere else draws nothing. Density and Offset (0..1), Glare and Haze (0..10), a Color and a Decay. Saved, cloned, replicated and tweened like any instance, wherever it is parented.",
     "keys": {
       "Color": "@bettervoxel/globaltype/Atmosphere.Color",
       "Decay": "@bettervoxel/globaltype/Atmosphere.Decay",
@@ -1553,27 +1553,27 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Atmosphere.html"
   },
   "@bettervoxel/globaltype/Atmosphere.Color": {
-    "documentation": "The haze's hue, (0.7843, 0.6667, 0.4235) by default, stored as written; its effect shows best with a Haze above 0. A Color3 or a raw RGB vector. The engine does not draw the haze.",
+    "documentation": "The colour of the haze's layer on the sky, acting as a displayed colour (a grey of 128 lays a quarter of white's light) over a wide blur of the sky; the Glare stays white whatever it is. (0.7843, 0.6667, 0.4235) by default, stored as written; seen with a Haze above 0. A Color3 or a raw RGB vector.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Atmosphere.html#color"
   },
   "@bettervoxel/globaltype/Atmosphere.Decay": {
-    "documentation": "The haze's hue away from the sun, which Color falls off toward, seen with a Haze and a Glare above 0; (0.3608, 0.2353, 0.0549) by default, stored as written. A Color3 or a raw RGB vector. The engine does not draw the haze.",
+    "documentation": "How far from the sun the Glare reaches, lane by lane: a lane of 0 about 20 degrees, 128 about 57, 255 the whole sky, so a coloured Decay leaves its own hue far from the sun; seen with a Haze and a Glare above 0. (0.3608, 0.2353, 0.0549) by default, stored as written. A Color3 or a raw RGB vector.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Atmosphere.html#decay"
   },
   "@bettervoxel/globaltype/Atmosphere.Density": {
-    "documentation": "The amount of particles in the air: the higher, the more the haze hides what stands far off, 0.395 by default. Clamped onto 0..1, a NaN stored as 0. The engine does not draw the haze: a place's haze is Lighting's fog.",
+    "documentation": "The amount of particles in the air: how far the world keeps itself. What stands r studs from the eye keeps e^(-r / L) of its own light, L = 10.5 / Density^4 studs (measured: about 1300 at 0.3, 430 at the default 0.395, 10 at 1); 0 fades nothing. Drawn while the Atmosphere is the last of Lighting's children that is one. Clamped onto 0..1, a NaN stored as 0.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Atmosphere.html#density"
   },
   "@bettervoxel/globaltype/Atmosphere.Glare": {
-    "documentation": "The glow of the haze around the sun, seen with a Haze above 0, 0 by default. Clamped onto 0..10, a NaN stored as 0. The engine does not draw the haze.",
+    "documentation": "The sun's light in the haze's layer on the sky, white whatever Color is: 0.49 x Lighting.Brightness x Glare where the layer is whole, with the sun 31.2 degrees up or higher — under a lower sun less, as the sun's own light dims (0.41 of it 5 degrees up) — its share squared of that where the layer is partial, falling off from the sun as Decay says; none at a Haze of 0 or with the sun at or below the horizon. 0 by default. Clamped onto 0..10, a NaN stored as 0.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Atmosphere.html#glare"
   },
   "@bettervoxel/globaltype/Atmosphere.Haze": {
-    "documentation": "The haze over the sky: raised, it turns the sky and the horizon one dull colour and leaves what stands in the world as it was (measured at 3), 0 by default. Clamped onto 0..10, a NaN stored as 0. The engine does not draw the haze.",
+    "documentation": "The haze's layer on the sky: whole below the horizon at any Haze above 0, above it a band about the horizon that thickens as Haze rises and past 2 reaches the zenith (about 65 % haze there at most), in Color over a wide blur of the sky; what stands in the world takes it only through the colour the far world fades into. 0 by default: no layer. Clamped onto 0..10, a NaN stored as 0.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Atmosphere.html#haze"
   },
   "@bettervoxel/globaltype/Atmosphere.Offset": {
-    "documentation": "How light passes between the camera and the sky behind what stands far off: higher sets distant objects against the sky, lower blends them into it, 0 by default. Clamped onto 0..1, a NaN stored as 0. The engine does not draw the haze.",
+    "documentation": "What the far world fades into: at 0 the sky about the horizon, toward 1 the mean colour of the sky above it, each as drawn — under the Haze's layer — and smoothstep(0, 0.8, Offset) of the way — one colour for the whole view, where Roblox fades each thing into the sky right behind it. 0 by default. Drawn while the Atmosphere is the last of Lighting's children that is one. Clamped onto 0..1, a NaN stored as 0.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Atmosphere.html#offset"
   },
   "@bettervoxel/globaltype/Attachment": {
@@ -6456,15 +6456,15 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Lighting.html#exposurecompensation"
   },
   "@bettervoxel/globaltype/Lighting.FogColor": {
-    "documentation": "The distance-fog color.",
+    "documentation": "The distance-fog color. Not drawn while an Atmosphere is a child of Lighting: its haze is drawn instead.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Lighting.html#fogcolor"
   },
   "@bettervoxel/globaltype/Lighting.FogEnd": {
-    "documentation": "The distance where fog fully occludes, in studs, floored at 0.",
+    "documentation": "The distance where fog fully occludes, in studs, floored at 0. Not drawn while an Atmosphere is a child of Lighting.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Lighting.html#fogend"
   },
   "@bettervoxel/globaltype/Lighting.FogStart": {
-    "documentation": "The distance where fog begins, in studs, floored at 0.",
+    "documentation": "The distance where fog begins, in studs, floored at 0. Not drawn while an Atmosphere is a child of Lighting.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Lighting.html#fogstart"
   },
   "@bettervoxel/globaltype/Lighting.GeographicLatitude": {
@@ -8917,7 +8917,7 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/StringValue.html#value"
   },
   "@bettervoxel/globaltype/SurfaceAppearance": {
-    "documentation": "A MeshPart's material, hung under the part — any other BasePart refuses it as a parent: a colour map with its Color tint and AlphaMode, a normal map, metalness and roughness maps, and an emission's strength and tint. Scripts set Color, AlphaMode and the emission; the four maps are plugin-only. Saved, cloned and replicated with the part, and drawn over it: the last one under a MeshPart replaces its TextureID and its Material's look.",
+    "documentation": "A MeshPart's material, hung under the part — any other BasePart refuses it as a parent: a colour map with its Color tint and AlphaMode, a normal map, metalness and roughness maps, and an emission: its mask, strength and tint. Scripts set Color, AlphaMode and the emission's strength and tint; the four maps are plugin-only and no script reaches the mask. Saved, cloned and replicated with the part, and drawn over it: the last one under a MeshPart replaces its TextureID and its Material's look.",
     "keys": {
       "AlphaMode": "@bettervoxel/globaltype/SurfaceAppearance.AlphaMode",
       "Color": "@bettervoxel/globaltype/SurfaceAppearance.Color",
@@ -8943,7 +8943,7 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/SurfaceAppearance.html#colormap"
   },
   "@bettervoxel/globaltype/SurfaceAppearance.EmissiveStrength": {
-    "documentation": "The emission's multiplier, 1 by default: a write below 0 stores 0, and nothing caps it above (measured) but finiteness: math.huge stores the largest finite number. Emission needs a mask the engine cannot hold yet, so it lights nothing — as the reference's lights nothing without one (measured).",
+    "documentation": "The emission's multiplier, 1 by default: a write below 0 stores 0, and nothing caps it above (measured) but finiteness: math.huge stores the largest finite number. The surface emits where its emissive mask says, by the strength, the mask and EmissiveTint over the surface's own colour, and nothing without a mask (measured). A strength of 0 keeps the mask and the material, so writing it back lights the surface in that frame.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/SurfaceAppearance.html#emissivestrength"
   },
   "@bettervoxel/globaltype/SurfaceAppearance.EmissiveTint": {
@@ -9375,7 +9375,7 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/TweenService.html#classname"
   },
   "@bettervoxel/globaltype/TweenService.Create": {
-    "documentation": "Builds a Tween driving the given properties of one instance to their goal values (v1 tracks: Transparency, Color, Size, Position, Volume, WalkSpeed — each must exist on the target's class). The handle starts idle; Play starts it.",
+    "documentation": "Builds a Tween driving the given properties of one instance to their goal values (v1 tracks: Transparency, Color, Size, Position, Volume, WalkSpeed, and an Atmosphere's Density, Offset, Glare, Haze, Color and Decay — each must exist on the target's class; an Atmosphere's numbers are stored clamped, as a write is). The handle starts idle; Play starts it.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/TweenService.html#create",
     "params": [
       {
