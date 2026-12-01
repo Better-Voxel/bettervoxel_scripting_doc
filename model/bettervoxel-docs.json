@@ -2046,25 +2046,60 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/BaseScript.html#runcontext"
   },
   "@bettervoxel/globaltype/BillboardGui": {
-    "documentation": "A world-anchored UI root: its elements render at its parent's position, facing the camera.",
+    "documentation": "A world-anchored UI root: its elements render facing the camera, centred where its Adornee — else its parent — stands, moved by its offsets, its Size's scale in studs; drawn over the scene.",
     "keys": {
+      "Adornee": "@bettervoxel/globaltype/BillboardGui.Adornee",
       "AnchorPoint": "@bettervoxel/globaltype/BillboardGui.AnchorPoint",
+      "ExtentsOffset": "@bettervoxel/globaltype/BillboardGui.ExtentsOffset",
+      "ExtentsOffsetWorldSpace": "@bettervoxel/globaltype/BillboardGui.ExtentsOffsetWorldSpace",
+      "MaxDistance": "@bettervoxel/globaltype/BillboardGui.MaxDistance",
       "Position": "@bettervoxel/globaltype/BillboardGui.Position",
-      "Size": "@bettervoxel/globaltype/BillboardGui.Size"
+      "Size": "@bettervoxel/globaltype/BillboardGui.Size",
+      "SizeOffset": "@bettervoxel/globaltype/BillboardGui.SizeOffset",
+      "StudsOffset": "@bettervoxel/globaltype/BillboardGui.StudsOffset",
+      "StudsOffsetWorldSpace": "@bettervoxel/globaltype/BillboardGui.StudsOffsetWorldSpace"
     },
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/BillboardGui.html"
   },
+  "@bettervoxel/globaltype/BillboardGui.Adornee": {
+    "documentation": "What the billboard stands on, over its parent: a part (at its centre), an attachment (at its world position) or a model (at its bounding box's centre — the engine's box axis-aligned, where the reference's is oriented). Any instance or nil is taken; one of another class, one outside the Workspace and a destroyed one — which stays referenced — draw it nowhere. Nil by default: it stands on its parent then, at the world's origin when the parent is none of these (a Folder, a PlayerGui), and nowhere directly under the Workspace.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/BillboardGui.html#adornee"
+  },
   "@bettervoxel/globaltype/BillboardGui.AnchorPoint": {
-    "documentation": "Which point of the billboard (0..1 per axis) its Position pins. A Vector2, like every GuiObject's.",
+    "documentation": "The engine's own, which the reference's class has not: stored as a GuiObject's is (0..1 per axis, a Vector2 only) and read by nothing — the billboard is centred on its point, SizeOffset moving it.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/BillboardGui.html#anchorpoint"
   },
+  "@bettervoxel/globaltype/BillboardGui.ExtentsOffset": {
+    "documentation": "Moves the point along the camera's right, up and toward-the-camera axes, each lane in units of how far the anchor's box reaches from its centre along that axis (an attachment reaches nowhere). A Vector3 only, stored as StudsOffset is; (0, 0, 0) by default.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/BillboardGui.html#extentsoffset"
+  },
+  "@bettervoxel/globaltype/BillboardGui.ExtentsOffsetWorldSpace": {
+    "documentation": "Moves the point along the anchor's own axes, each lane in units of half the anchor's own size on it (an attachment has none). A Vector3 only, stored as StudsOffset is; (0, 0, 0) by default.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/BillboardGui.html#extentsoffsetworldspace"
+  },
+  "@bettervoxel/globaltype/BillboardGui.MaxDistance": {
+    "documentation": "The camera's distance to what the billboard stands on — which neither offset moves — past which it is not drawn, in studs. 0, a negative number and math.huge set no limit (the creator docs' 0 and inf); a NaN is stored as math.huge. math.huge by default.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/BillboardGui.html#maxdistance"
+  },
   "@bettervoxel/globaltype/BillboardGui.Position": {
-    "documentation": "The billboard's position as a UDim2 (scale plus pixel offset per axis).",
+    "documentation": "The engine's own, which the reference's class has not: its offsets move the drawn box by that many pixels, right and down; its scale is read by nothing.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/BillboardGui.html#position"
   },
   "@bettervoxel/globaltype/BillboardGui.Size": {
-    "documentation": "The billboard's size as a UDim2 (scale plus pixel offset per axis).",
+    "documentation": "The billboard's size: each axis's scale in studs, drawn at the depth of what it stands on along the view, plus its offset in pixels. Its elements are laid out in that box.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/BillboardGui.html#size"
+  },
+  "@bettervoxel/globaltype/BillboardGui.SizeOffset": {
+    "documentation": "Moves the drawn box, centred on its point, by that fraction of its own size, right and up: (0, 0.5) sets its bottom edge on the point. A Vector2 only, each lane stored finite; (0, 0) by default.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/BillboardGui.html#sizeoffset"
+  },
+  "@bettervoxel/globaltype/BillboardGui.StudsOffset": {
+    "documentation": "Moves the point the billboard is centred on, in studs along the camera's right, up and toward-the-camera axes. A Vector3 only, each lane stored finite (NaN 0, math.huge the largest finite number); (0, 0, 0) by default.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/BillboardGui.html#studsoffset"
+  },
+  "@bettervoxel/globaltype/BillboardGui.StudsOffsetWorldSpace": {
+    "documentation": "Moves the point in studs along the anchor's own axes — a part's, an attachment's world orientation, a model's box's (the world's, its box axis-aligned). A Vector3 only, stored as StudsOffset is; (0, 0, 0) by default.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/BillboardGui.html#studsoffsetworldspace"
   },
   "@bettervoxel/globaltype/BindableEvent": {
     "documentation": "A same-context signal object: Fire queues Event for every listener — script-to-script signaling without the network.",
@@ -6380,7 +6415,14 @@
   },
   "@bettervoxel/globaltype/LayerCollector": {
     "documentation": "The UI roots that collect an element tree: ScreenGui on the screen, BillboardGui in the world.",
+    "keys": {
+      "ResetOnSpawn": "@bettervoxel/globaltype/LayerCollector.ResetOnSpawn"
+    },
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/LayerCollector.html"
+  },
+  "@bettervoxel/globaltype/LayerCollector.ResetOnSpawn": {
+    "documentation": "Whether a respawn replaces this layer when it stands straight under a PlayerGui (a player's first spawn removes nothing): true (the default), the respawn destroys it and copies StarterGui's children again; false, it stays through every respawn with its state, and StarterGui's own copy of it is made at the player's first spawn alone. A layer deeper in either tree goes with what holds it.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/LayerCollector.html#resetonspawn"
   },
   "@bettervoxel/globaltype/Light": {
     "documentation": "The shared light surface: Brightness, Color, Range, Shadows and the Enabled switch, parented under the part that carries the light.",
@@ -6414,7 +6456,7 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Light.html#shadows"
   },
   "@bettervoxel/globaltype/Lighting": {
-    "documentation": "The global lighting state: ambient color, sun brightness, the ClockTime day cycle, distance fog, the exposure bias, and how much the skybox lights (EnvironmentDiffuseScale) and is reflected (EnvironmentSpecularScale). The skybox itself is file-authored in v1 — scripts move the sun and the two scales, not the sky. A root of the tree, as the Workspace is: its children are saved with the place and replicate, nothing under it draws or simulates, and a Script whose RunContext is Server or Client runs there.",
+    "documentation": "The global lighting state: ambient color, sun brightness, the ClockTime day cycle, distance fog, the exposure bias, and how much the sky lights (EnvironmentDiffuseScale) and is reflected (EnvironmentSpecularScale). The sky is a Sky among its children — the last of them — which scripts read and write as any instance; ClockTime moves the sun, not the sky's picture. A root of the tree, as the Workspace is: its children are saved with the place and replicate, the post effects, the Atmosphere and the Sky among them draw, nothing under it simulates, and a Script whose RunContext is Server or Client runs there.",
     "keys": {
       "Ambient": "@bettervoxel/globaltype/Lighting.Ambient",
       "Brightness": "@bettervoxel/globaltype/Lighting.Brightness",
@@ -6440,15 +6482,15 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Lighting.html#brightness"
   },
   "@bettervoxel/globaltype/Lighting.ClockTime": {
-    "documentation": "The time of day in hours: writes clamp onto 0..24 and 24 reads back as 0 (the measured reference contract); the sun and sky follow.",
+    "documentation": "The time of day in hours: writes clamp onto 0..24 and 24 reads back as 0 (the measured reference contract); the sun follows — its direction, its light and the Atmosphere's glare about it — and so does the sky: its pictures multiplied by a colour of the hour and the elevation (black by night, a grey night term under EnvironmentDiffuseScale), the sun's, the moon's and the stars' pictures, and the light the sky gives (measured).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Lighting.html#clocktime"
   },
   "@bettervoxel/globaltype/Lighting.EnvironmentDiffuseScale": {
-    "documentation": "How much of the skybox's light reaches the surfaces the sun does not, on top of Ambient: 0 is the ambient alone, 1 the sky's own light. A metal takes nothing from it, and a place with no skybox nothing at all. A skybox with an authored prefiltered pair lights by the pair alone, which this does not reach. Writes clamp onto 0..1; a non-finite number is refused. 1 by default.",
+    "documentation": "How much of the sky's light reaches the surfaces the sun does not, on top of Ambient: 0 is the ambient alone, 1 the sky's own light. A metal takes nothing from it, and a place whose Sky in force names no picture nothing at all. A Sky with an authored prefiltered pair lights by the pair alone, which this does not reach. Writes clamp onto 0..1; a non-finite number is refused. 1 by default.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Lighting.html#environmentdiffusescale"
   },
   "@bettervoxel/globaltype/Lighting.EnvironmentSpecularScale": {
-    "documentation": "How much of the skybox a surface reflects: 0 reflects nothing (a metal then goes dark), 1 the sky as drawn. Under a skybox's authored prefiltered pair this scales the whole pair: its diffuse light and its reflections. Writes clamp onto 0..1; a non-finite number is refused. 1 by default.",
+    "documentation": "How much of the sky a surface reflects: 0 reflects nothing (a metal then goes dark), 1 the sky as drawn. Under a Sky's authored prefiltered pair this scales the whole pair: its diffuse light and its reflections. Writes clamp onto 0..1; a non-finite number is refused. 1 by default.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Lighting.html#environmentspecularscale"
   },
   "@bettervoxel/globaltype/Lighting.ExposureCompensation": {
@@ -7058,7 +7100,7 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Part.html"
   },
   "@bettervoxel/globaltype/Part.Shape": {
-    "documentation": "The part's geometric shape. Writes accept the Enum.PartType item or its string name; the mesh and collider re-derive.",
+    "documentation": "The part's geometric shape. Writes accept the Enum.PartType item or its string name; the mesh and collider re-derive. A Cylinder stands along Y — its height Size.Y, its diameter the smaller of Size.X and Size.Z — where the reference's lies along X (a divergence the engine roadmap records at 4b), so a wheel is a (2, 1, 2) cylinder turned 90° about Z. A Ball's diameter is the smallest of the three; a Wedge rises toward +Z; a CornerWedge's apex stands above its +X/+Z corner.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Part.html#shape"
   },
   "@bettervoxel/globaltype/ParticleEmitter": {
@@ -7283,7 +7325,7 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Player.html#character"
   },
   "@bettervoxel/globaltype/Player.CharacterAdded": {
-    "documentation": "Fires with the new character on every spawn, the first included.",
+    "documentation": "Fires with the new character on every spawn, the first included — which comes the frame after the player's join, so a PlayerAdded handler that connects it hears the first.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Player.html#characteradded"
   },
   "@bettervoxel/globaltype/Player.CharacterRemoving": {
@@ -7348,13 +7390,13 @@
     "returns": []
   },
   "@bettervoxel/globaltype/Player.LoadCharacterAsync": {
-    "documentation": "Replaces the player's current character (dead or alive) with a fresh one, suspending the calling thread until the swap has landed: CharacterRemoving fires with the old one, CharacterAdded with the new one, and Character is the new one on return. The manual route when CharacterAutoLoads is off; the server's alone. Never returns in a place without a PlayerPrefab to load from.",
+    "documentation": "Replaces the player's current character (dead or alive) with a fresh one, suspending the calling thread until the swap has landed: CharacterRemoving fires with the old one, CharacterAdded with the new one, and Character is the new one on return. Called while the join's own spawn is pending (in a PlayerAdded handler), it lets the join's character come first and replaces it with a second. The manual route when CharacterAutoLoads is off; the server's alone. Never returns in a place without a PlayerPrefab to load from.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Player.html#loadcharacterasync",
     "params": [],
     "returns": []
   },
   "@bettervoxel/globaltype/Player.PlayerGui": {
-    "documentation": "The player's per-player UI container, engine-spawned at join and despawned with the player. Resolved by class, so renaming it does not hide it. Contents are client-local in v1 — UI neither serializes nor replicates.",
+    "documentation": "The player's per-player UI container, engine-spawned at join and despawned with the player. Resolved by class, so renaming it does not hide it. What the server holds in it reaches that player's client alone; on a client it is nil for every other player, whose container that client does not hold.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Player.html#playergui"
   },
   "@bettervoxel/globaltype/Player.RespawnTime": {
@@ -7366,7 +7408,7 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Player.html#userid"
   },
   "@bettervoxel/globaltype/PlayerGui": {
-    "documentation": "A player's UI container, engine-spawned under each Player at join. ScreenGuis parented here render for the LOCAL player only; contents are client-local (never saved, never replicated in v1).",
+    "documentation": "A player's UI container, engine-spawned under each Player at join. ScreenGuis parented here render for the LOCAL player only. Where characters spawn (the server, solo play) the player's first spawn copies StarterGui's children in and removes nothing; each later spawn resets it: what it holds is destroyed, a layer whose ResetOnSpawn is false aside, and StarterGui's children are copied in again. The container itself is never saved nor sent; what the server holds in it reaches its own player's client alone, which holds no other player's PlayerGui.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/PlayerGui.html"
   },
   "@bettervoxel/globaltype/PlayerMouse": {
@@ -8357,7 +8399,7 @@
     "documentation": "`boolean`"
   },
   "@bettervoxel/globaltype/RunService.IsResimulating": {
-    "documentation": "True while a BindToSimulation callback runs as part of a rollback's re-simulation rather than the step's first run; false otherwise.",
+    "documentation": "True for the whole of a step a rollback re-simulates: its BindToSimulation callbacks and everything that drains inside the step — what stood queued ahead of them and what they queued. False on a step's first run and outside the replay (the Rollback and Misprediction listeners included).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/RunService.html#isresimulating",
     "params": [],
     "returns": [
@@ -8535,6 +8577,77 @@
   "@bettervoxel/globaltype/ServerStorage": {
     "documentation": "The server's own container: its contents never replicate to a client, and neither draw nor simulate until parented into the Workspace.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/ServerStorage.html"
+  },
+  "@bettervoxel/globaltype/Sky": {
+    "documentation": "The sky's pictures. A Sky that is a child of Lighting — the last of several — is the sky every view draws: its six faces (SkyboxBk, SkyboxDn, SkyboxFt, SkyboxLf, SkyboxRt, SkyboxUp) where any is named, else the place's one-file sky, turned by SkyboxOrientation, the light the sky gives turning with it; with none, or one naming no picture, the view clears to its colour. One parented anywhere else draws nothing. The picture follows ClockTime — multiplied by a colour of the hour and the elevation, black by night but for a grey night term under Lighting.EnvironmentDiffuseScale — and over it the sun's and the moon's pictures and StarCount stars are drawn where CelestialBodiesShown is true. Saved, cloned and replicated like any instance, wherever it is parented.",
+    "keys": {
+      "CelestialBodiesShown": "@bettervoxel/globaltype/Sky.CelestialBodiesShown",
+      "MoonAngularSize": "@bettervoxel/globaltype/Sky.MoonAngularSize",
+      "MoonTextureId": "@bettervoxel/globaltype/Sky.MoonTextureId",
+      "SkyboxBk": "@bettervoxel/globaltype/Sky.SkyboxBk",
+      "SkyboxDn": "@bettervoxel/globaltype/Sky.SkyboxDn",
+      "SkyboxFt": "@bettervoxel/globaltype/Sky.SkyboxFt",
+      "SkyboxLf": "@bettervoxel/globaltype/Sky.SkyboxLf",
+      "SkyboxOrientation": "@bettervoxel/globaltype/Sky.SkyboxOrientation",
+      "SkyboxRt": "@bettervoxel/globaltype/Sky.SkyboxRt",
+      "SkyboxUp": "@bettervoxel/globaltype/Sky.SkyboxUp",
+      "StarCount": "@bettervoxel/globaltype/Sky.StarCount",
+      "SunAngularSize": "@bettervoxel/globaltype/Sky.SunAngularSize",
+      "SunTextureId": "@bettervoxel/globaltype/Sky.SunTextureId"
+    },
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Sky.html"
+  },
+  "@bettervoxel/globaltype/Sky.CelestialBodiesShown": {
+    "documentation": "Whether the sun, the moon and the stars are drawn, true by default; false hides all three. A boolean only.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Sky.html#celestialbodiesshown"
+  },
+  "@bettervoxel/globaltype/Sky.MoonAngularSize": {
+    "documentation": "The angle the side of the moon's square spans, in degrees, 11 by default; 0 hides the moon alone. Clamped onto 0..60, a NaN stored as 0.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Sky.html#moonangularsize"
+  },
+  "@bettervoxel/globaltype/Sky.MoonTextureId": {
+    "documentation": "The moon's picture, as a local asset path: drawn as the sun's is, along the sun's direction with its x and y negated, at its own displayed value, a tenth of it left below the horizon; none named, or one that cannot be read, the engine's own grey disc. A number is taken as its text. None by default.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Sky.html#moontextureid"
+  },
+  "@bettervoxel/globaltype/Sky.SkyboxBk": {
+    "documentation": "The picture drawn toward +Z, as a local asset path, upright and unmirrored seen from inside (measured); the empty string names none. Where any of the six faces is named the six are the sky, a face named none drawn black. A number is taken as its text; any other value is refused. None by default.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Sky.html#skyboxbk"
+  },
+  "@bettervoxel/globaltype/Sky.SkyboxDn": {
+    "documentation": "The picture drawn toward -Y, its top toward -X and its left toward +Z (measured), as a local asset path; as SkyboxBk.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Sky.html#skyboxdn"
+  },
+  "@bettervoxel/globaltype/Sky.SkyboxFt": {
+    "documentation": "The picture drawn toward -Z, upright and unmirrored seen from inside (measured), as a local asset path; as SkyboxBk.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Sky.html#skyboxft"
+  },
+  "@bettervoxel/globaltype/Sky.SkyboxLf": {
+    "documentation": "The picture drawn toward +X, upright and unmirrored seen from inside (measured), as a local asset path; as SkyboxBk.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Sky.html#skyboxlf"
+  },
+  "@bettervoxel/globaltype/Sky.SkyboxOrientation": {
+    "documentation": "The turn of the sky's pictures, in degrees: a face's direction d is drawn toward Rz(z) * Rx(x) * Ry(y) * d — about the world's Y first, then X, then Z, right-handed, any value taken (400 is 40; measured) — and the light the sky gives turns with it. Stored as written, a lane that is no finite number made finite (NaN 0, math.huge the largest finite number); a Vector3 only. (0, 0, 0) by default.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Sky.html#skyboxorientation"
+  },
+  "@bettervoxel/globaltype/Sky.SkyboxRt": {
+    "documentation": "The picture drawn toward -X, upright and unmirrored seen from inside (measured), as a local asset path; as SkyboxBk.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Sky.html#skyboxrt"
+  },
+  "@bettervoxel/globaltype/Sky.SkyboxUp": {
+    "documentation": "The picture drawn toward +Y, its top toward +X and its left toward +Z (measured), as a local asset path; as SkyboxBk.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Sky.html#skyboxup"
+  },
+  "@bettervoxel/globaltype/Sky.StarCount": {
+    "documentation": "How many stars the whole sky holds, below the horizon too, 3000 by default: fixed in the world, twinkling, shown by the clock in three steps — whole from 18.78 to 5.25, dimmer to 6.35 and from 17.65, dimmest to 7.1 and from 16.85, none by day. A whole number clamped onto 0..5000, a fraction cut toward 0; a NaN, an infinity and a number past the 32-bit integer's range store 0 (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Sky.html#starcount"
+  },
+  "@bettervoxel/globaltype/Sky.SunAngularSize": {
+    "documentation": "The angle the side of the sun's square spans, in degrees, 21 by default; 0 hides the sun alone. Clamped onto 0..60, a NaN stored as 0.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Sky.html#sunangularsize"
+  },
+  "@bettervoxel/globaltype/Sky.SunTextureId": {
+    "documentation": "The sun's picture, as a local asset path: drawn as a flat square facing the eye toward the sun, its top toward the zenith, mirrored left to right, at 0.8 of its displayed value, its alpha multiplying it; none named, or one that cannot be read, the engine's own white disc. A number is taken as its text. None by default.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Sky.html#suntextureid"
   },
   "@bettervoxel/globaltype/Sound": {
     "documentation": "A playable audio source: Play and Stop drive it, IsPlaying reads back, and volume, speed and looping are properties.",
@@ -8824,23 +8937,17 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/SpringConstraint.html#thickness"
   },
   "@bettervoxel/globaltype/StarterGui": {
-    "documentation": "The switch on the engine's built-in interfaces: SetCoreGuiEnabled shows or hides the player list (Enum.CoreGuiType.PlayerList, the one drawn today) or every kind at once, GetCoreGuiEnabled reads the store. The container of authored ScreenGuis the reference's service also is waits on UI serialization.",
+    "documentation": "A root of the tree that holds the place's starting UI: its children are saved with the place and replicate, and they are data — nothing under it draws. Each spawn of a player copies them into that player's PlayerGui, in their order (a non-Archivable child left out), a layer whose ResetOnSpawn is false at the player's first spawn alone. A LocalScript or a legacy Script under it does not run. In a copy, a legacy Script or a Server one runs on the end that made it, and a LocalScript or a Client one on its player's client: in solo play, and in a session on that player's client alone, which the server's copy reaches. A Script whose RunContext is Server or Client runs where it stands too. Its own methods are the switch on the engine's built-in interfaces: SetCoreGuiEnabled shows or hides the player list (Enum.CoreGuiType.PlayerList, the one drawn today) or every kind at once, GetCoreGuiEnabled reads the store.",
     "keys": {
-      "ClassName": "@bettervoxel/globaltype/StarterGui.ClassName",
       "GetCoreGuiEnabled": "@bettervoxel/globaltype/StarterGui.GetCoreGuiEnabled",
-      "IsA": "@bettervoxel/globaltype/StarterGui.IsA",
-      "Name": "@bettervoxel/globaltype/StarterGui.Name",
+      "ResetPlayerGuiOnSpawn": "@bettervoxel/globaltype/StarterGui.ResetPlayerGuiOnSpawn",
       "SetCoreGuiEnabled": "@bettervoxel/globaltype/StarterGui.SetCoreGuiEnabled"
     },
-    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/StarterGui.html"
-  },
-  "@bettervoxel/globaltype/StarterGui.ClassName": {
-    "documentation": "The class name — the first name IsA answers.",
-    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/StarterGui.html#classname"
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/StarterGui.html"
   },
   "@bettervoxel/globaltype/StarterGui.GetCoreGuiEnabled": {
     "documentation": "Whether a built-in interface is shown — true until SetCoreGuiEnabled says otherwise; `All` reads true only when every kind is (measured).",
-    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/StarterGui.html#getcoreguienabled",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/StarterGui.html#getcoreguienabled",
     "params": [
       {
         "documentation": "@bettervoxel/globaltype/StarterGui.GetCoreGuiEnabled/param/0",
@@ -8857,32 +8964,13 @@
   "@bettervoxel/globaltype/StarterGui.GetCoreGuiEnabled/return/0": {
     "documentation": "`boolean`"
   },
-  "@bettervoxel/globaltype/StarterGui.IsA": {
-    "documentation": "The ancestry test: true for the class name, any measured base (the DataModel is a ServiceProvider, a Tween is a TweenBase) and \"Instance\".",
-    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/StarterGui.html#isa",
-    "params": [
-      {
-        "documentation": "@bettervoxel/globaltype/StarterGui.IsA/param/0",
-        "name": "className"
-      }
-    ],
-    "returns": [
-      "@bettervoxel/globaltype/StarterGui.IsA/return/0"
-    ]
-  },
-  "@bettervoxel/globaltype/StarterGui.IsA/param/0": {
-    "documentation": "`className: string`"
-  },
-  "@bettervoxel/globaltype/StarterGui.IsA/return/0": {
-    "documentation": "`boolean`"
-  },
-  "@bettervoxel/globaltype/StarterGui.Name": {
-    "documentation": "The display name: the class name again, except RunService (measured \"Run Service\") and the DataModel, whose Name is the place name (\"Game\" is the recorded stub until the engine carries one).",
-    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/StarterGui.html#name"
+  "@bettervoxel/globaltype/StarterGui.ResetPlayerGuiOnSpawn": {
+    "documentation": "Deprecated on the reference. Whether a respawn resets each player's PlayerGui — a player's first spawn copies every Archivable child of StarterGui and removes nothing, whatever this says: true (the default each run), a respawn destroys what the PlayerGui holds — a layer whose ResetOnSpawn is false aside — and copies StarterGui's Archivable children again; false, a respawn removes nothing and copies nothing. Read where characters spawn (the server, solo play); neither saved nor replicated, and no property signal fires for it.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/StarterGui.html#resetplayerguionspawn"
   },
   "@bettervoxel/globaltype/StarterGui.SetCoreGuiEnabled": {
     "documentation": "Shows or hides one of the engine's built-in interfaces on this client: `Enum.CoreGuiType.PlayerList` is the player list (the one drawn today), `All` every kind at once; the other kinds are remembered for GetCoreGuiEnabled. The item, its name or its value; the flag cast the reflection's way (a number by zero/nonzero, \"true\"/\"false\"). A server accepts and stores the call without drawing anything (measured).",
-    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/StarterGui.html#setcoreguienabled",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/StarterGui.html#setcoreguienabled",
     "params": [
       {
         "documentation": "@bettervoxel/globaltype/StarterGui.SetCoreGuiEnabled/param/0",
