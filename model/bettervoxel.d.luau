@@ -297,7 +297,7 @@ declare extern type Instance with
     function FindFirstAncestor(self, name: string): Instance?
     function FindFirstAncestorOfClass(self, className: string): Instance?
     function FindFirstAncestorWhichIsA(self, className: string): Instance?
-    function FindFirstChild(self, name: string): Instance?
+    function FindFirstChild(self, name: string, recursive: boolean?): Instance?
     function FindFirstChildOfClass(self, className: string): Instance?
     function FindFirstChildWhichIsA(self, className: string, recursive: boolean?): Instance?
     function GetAttribute(self, name: string, field: string?): any
@@ -323,7 +323,7 @@ declare extern type Instance with
     @deprecated
     function destroy(self): ()
     @deprecated
-    function findFirstChild(self, name: string): Instance?
+    function findFirstChild(self, name: string, recursive: boolean?): Instance?
     @deprecated
     function remove(self): ()
 end
@@ -380,6 +380,9 @@ end
 declare extern type ClickDetector extends Instance with
     MaxActivationDistance: number
     MouseClick: BVScriptSignal -- fires (Instance)
+end
+
+declare extern type Configuration extends Instance with
 end
 
 declare extern type Constraint extends Instance with
@@ -1084,6 +1087,7 @@ end
 declare extern type Workspace extends WorldRoot with
     AuthorityMode: EnumItem
     CurrentCamera: Camera?
+    function GetRealPhysicsFPS(self): number
     function GetRenderedServerTime(self, instance: Instance?): number
     function GetServerTimeNow(self): number
     Gravity: number
@@ -1318,6 +1322,7 @@ declare extern type Players with
     function GetPlayers(self): {Player}
     function IsA(self, className: string): boolean
     LocalPlayer: Player?
+    MaxPlayers: number
     Name: string
     PlayerAdded: BVScriptSignal -- fires (Player)
     PlayerRemoving: BVScriptSignal -- fires (Player)
@@ -1412,6 +1417,8 @@ declare extern type DataModel with
     function BindToClose(self, callback: (reason: EnumItem) -> ()): ()
     ClassName: string
     CollectionService: CollectionService
+    CreatorId: number
+    CreatorType: EnumItem
     DataStoreService: DataStoreService
     Debris: Debris
     GameId: number
@@ -1489,7 +1496,7 @@ declare Font: {
 }
 
 declare Instance: {
-    new: ((className: "AlignOrientation") -> AlignOrientation) & ((className: "AlignPosition") -> AlignPosition) & ((className: "AngularVelocity") -> AngularVelocity) & ((className: "Atmosphere") -> Atmosphere) & ((className: "Attachment") -> Attachment) & ((className: "BallSocketConstraint") -> BallSocketConstraint) & ((className: "BillboardGui") -> BillboardGui) & ((className: "BindableEvent") -> BindableEvent) & ((className: "BindableFunction") -> BindableFunction) & ((className: "BloomEffect") -> BloomEffect) & ((className: "BoolValue") -> BoolValue) & ((className: "Camera") -> Camera) & ((className: "ClickDetector") -> ClickDetector) & ((className: "ColorCorrectionEffect") -> ColorCorrectionEffect) & ((className: "ColorGradingEffect") -> ColorGradingEffect) & ((className: "DataStoreGetOptions") -> DataStoreGetOptions) & ((className: "DataStoreIncrementOptions") -> DataStoreIncrementOptions) & ((className: "DataStoreOptions") -> DataStoreOptions) & ((className: "DataStoreSetOptions") -> DataStoreSetOptions) & ((className: "Folder") -> Folder) & ((className: "Frame") -> Frame) & ((className: "HingeConstraint") -> HingeConstraint) & ((className: "Humanoid") -> Humanoid) & ((className: "ImageLabel") -> ImageLabel) & ((className: "InputAction") -> InputAction) & ((className: "InputBinding") -> InputBinding) & ((className: "InputContext") -> InputContext) & ((className: "IntValue") -> IntValue) & ((className: "LinearVelocity") -> LinearVelocity) & ((className: "MeshPart") -> MeshPart) & ((className: "Model") -> Model) & ((className: "NumberValue") -> NumberValue) & ((className: "ObjectValue") -> ObjectValue) & ((className: "Part") -> Part) & ((className: "ParticleEmitter") -> ParticleEmitter) & ((className: "PointLight") -> PointLight) & ((className: "RemoteEvent") -> RemoteEvent) & ((className: "RemoteFunction") -> RemoteFunction) & ((className: "RodConstraint") -> RodConstraint) & ((className: "RopeConstraint") -> RopeConstraint) & ((className: "ScreenGui") -> ScreenGui) & ((className: "Sky") -> Sky) & ((className: "Sound") -> Sound) & ((className: "SoundGroup") -> SoundGroup) & ((className: "SpotLight") -> SpotLight) & ((className: "SpringConstraint") -> SpringConstraint) & ((className: "StringValue") -> StringValue) & ((className: "SurfaceAppearance") -> SurfaceAppearance) & ((className: "TextBox") -> TextBox) & ((className: "TextButton") -> TextButton) & ((className: "TextLabel") -> TextLabel) & ((className: "Torque") -> Torque) & ((className: "UICorner") -> UICorner) & ((className: "UIGradient") -> UIGradient) & ((className: "UIListLayout") -> UIListLayout) & ((className: "UIPadding") -> UIPadding) & ((className: "UIStroke") -> UIStroke) & ((className: "VectorForce") -> VectorForce) & ((className: "Weld") -> Weld) & ((className: "WeldConstraint") -> WeldConstraint) & ((className: string) -> Instance),
+    new: ((className: "AlignOrientation") -> AlignOrientation) & ((className: "AlignPosition") -> AlignPosition) & ((className: "AngularVelocity") -> AngularVelocity) & ((className: "Atmosphere") -> Atmosphere) & ((className: "Attachment") -> Attachment) & ((className: "BallSocketConstraint") -> BallSocketConstraint) & ((className: "BillboardGui") -> BillboardGui) & ((className: "BindableEvent") -> BindableEvent) & ((className: "BindableFunction") -> BindableFunction) & ((className: "BloomEffect") -> BloomEffect) & ((className: "BoolValue") -> BoolValue) & ((className: "Camera") -> Camera) & ((className: "ClickDetector") -> ClickDetector) & ((className: "ColorCorrectionEffect") -> ColorCorrectionEffect) & ((className: "ColorGradingEffect") -> ColorGradingEffect) & ((className: "Configuration") -> Configuration) & ((className: "DataStoreGetOptions") -> DataStoreGetOptions) & ((className: "DataStoreIncrementOptions") -> DataStoreIncrementOptions) & ((className: "DataStoreOptions") -> DataStoreOptions) & ((className: "DataStoreSetOptions") -> DataStoreSetOptions) & ((className: "Folder") -> Folder) & ((className: "Frame") -> Frame) & ((className: "HingeConstraint") -> HingeConstraint) & ((className: "Humanoid") -> Humanoid) & ((className: "ImageLabel") -> ImageLabel) & ((className: "InputAction") -> InputAction) & ((className: "InputBinding") -> InputBinding) & ((className: "InputContext") -> InputContext) & ((className: "IntValue") -> IntValue) & ((className: "LinearVelocity") -> LinearVelocity) & ((className: "MeshPart") -> MeshPart) & ((className: "Model") -> Model) & ((className: "NumberValue") -> NumberValue) & ((className: "ObjectValue") -> ObjectValue) & ((className: "Part") -> Part) & ((className: "ParticleEmitter") -> ParticleEmitter) & ((className: "PointLight") -> PointLight) & ((className: "RemoteEvent") -> RemoteEvent) & ((className: "RemoteFunction") -> RemoteFunction) & ((className: "RodConstraint") -> RodConstraint) & ((className: "RopeConstraint") -> RopeConstraint) & ((className: "ScreenGui") -> ScreenGui) & ((className: "Sky") -> Sky) & ((className: "Sound") -> Sound) & ((className: "SoundGroup") -> SoundGroup) & ((className: "SpotLight") -> SpotLight) & ((className: "SpringConstraint") -> SpringConstraint) & ((className: "StringValue") -> StringValue) & ((className: "SurfaceAppearance") -> SurfaceAppearance) & ((className: "TextBox") -> TextBox) & ((className: "TextButton") -> TextButton) & ((className: "TextLabel") -> TextLabel) & ((className: "Torque") -> Torque) & ((className: "UICorner") -> UICorner) & ((className: "UIGradient") -> UIGradient) & ((className: "UIListLayout") -> UIListLayout) & ((className: "UIPadding") -> UIPadding) & ((className: "UIStroke") -> UIStroke) & ((className: "VectorForce") -> VectorForce) & ((className: "Weld") -> Weld) & ((className: "WeldConstraint") -> WeldConstraint) & ((className: string) -> Instance),
 }
 
 declare NumberRange: {
@@ -1565,6 +1572,7 @@ declare Enum: {
     CloseReason: Enum & { DeveloperShutdown: EnumItem, DeveloperUpdate: EnumItem, Moderation: EnumItem, OutOfMemory: EnumItem, RobloxMaintenance: EnumItem, ServerEmpty: EnumItem, Unknown: EnumItem },
     CollisionFidelity: Enum & { Box: EnumItem, Default: EnumItem, Hull: EnumItem, PreciseConvexDecomposition: EnumItem },
     CoreGuiType: Enum & { All: EnumItem, AvatarSwitcher: EnumItem, Backpack: EnumItem, Captures: EnumItem, Chat: EnumItem, EmotesMenu: EnumItem, ExperienceShop: EnumItem, Health: EnumItem, PlayerList: EnumItem, SelfView: EnumItem },
+    CreatorType: Enum & { Group: EnumItem, User: EnumItem },
     DataStoreRequestType: Enum & { GetAsync: EnumItem, GetSortedAsync: EnumItem, GetVersionAsync: EnumItem, ListAsync: EnumItem, OnUpdate: EnumItem, OrderedList: EnumItem, OrderedRead: EnumItem, OrderedRemove: EnumItem, OrderedWrite: EnumItem, RemoveVersionAsync: EnumItem, SetIncrementAsync: EnumItem, SetIncrementSortedAsync: EnumItem, StandardList: EnumItem, StandardRead: EnumItem, StandardRemove: EnumItem, StandardWrite: EnumItem, UpdateAsync: EnumItem },
     EasingDirection: Enum & { In: EnumItem, InOut: EnumItem, Out: EnumItem },
     EasingStyle: Enum & { Back: EnumItem, Bounce: EnumItem, Circular: EnumItem, Cubic: EnumItem, Elastic: EnumItem, Exponential: EnumItem, Linear: EnumItem, Quad: EnumItem, Quart: EnumItem, Quint: EnumItem, Sine: EnumItem },

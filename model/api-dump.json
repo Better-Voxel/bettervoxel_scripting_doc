@@ -1243,6 +1243,13 @@
       "summary": "The picture's tone curve, its TonemapperPreset: Default or Retro. Born named ColorGrading. Of the gradings that are children of Lighting the one parented last is drawn, and none while it is disabled."
     },
     {
+      "creatable": true,
+      "members": [],
+      "name": "Configuration",
+      "parent": "Instance",
+      "summary": "A container for a tool's or a model's settings — the value objects its scripts read — with no behavior of its own. Unlike a Folder it is not transparent to a UI tree: an element under it is laid out as under a Model, drawn nowhere."
+    },
+    {
       "creatable": false,
       "members": [
         {
@@ -2295,7 +2302,7 @@
           "summary": "The nearest ancestor that IsA(className), or nil — game answers for DataModel, ServiceProvider and (with no nearer match) Instance, its measured ancestry."
         },
         {
-          "decl": "(name: string) -> Instance?",
+          "decl": "(name: string, recursive: boolean?) -> Instance?",
           "kind": "Method",
           "name": "FindFirstChild",
           "params": [
@@ -2303,6 +2310,11 @@
               "name": "name",
               "optional": false,
               "type": "string"
+            },
+            {
+              "name": "recursive",
+              "optional": true,
+              "type": "boolean?"
             }
           ],
           "returns": [
@@ -2310,7 +2322,7 @@
               "type": "Instance?"
             }
           ],
-          "summary": "The first direct child named name, or nil. The cheap probe when absence is an expected answer — cache the result instead of re-finding it every frame."
+          "summary": "The first direct child named name, or nil. With recursive true, the first descendant so named: at each instance its direct children first, in child order, then each child's subtree in child order by the same rule (measured) — not GetDescendants' order. The flag is cast as the reference casts it: nil false, a number true but 0, the texts \"true\" and \"false\" in any letter case as they read, any other text, a table or an instance refused; no name is refused (Argument 1 missing or nil). The cheap probe when absence is an expected answer — cache the result instead of re-finding it every frame."
         },
         {
           "decl": "(className: string) -> Instance?",
@@ -2351,7 +2363,7 @@
               "type": "Instance?"
             }
           ],
-          "summary": "The first direct child that IsA(className), or nil; with recursive true the whole subtree is searched in GetDescendants order."
+          "summary": "The first direct child that IsA(className), or nil. With recursive true, the first descendant that IsA(className), searched as FindFirstChild searches: at each instance its direct children first, in child order, then each child's subtree by the same rule (measured) — not GetDescendants' order. The flag is cast as FindFirstChild's."
         },
         {
           "decl": "(name: string, field: string?) -> any",
@@ -2624,7 +2636,7 @@
           ]
         },
         {
-          "decl": "(name: string) -> Instance?",
+          "decl": "(name: string, recursive: boolean?) -> Instance?",
           "kind": "Method",
           "name": "findFirstChild",
           "params": [
@@ -2632,6 +2644,11 @@
               "name": "name",
               "optional": false,
               "type": "string"
+            },
+            {
+              "name": "recursive",
+              "optional": true,
+              "type": "boolean?"
             }
           ],
           "returns": [
@@ -4317,7 +4334,7 @@
             }
           ],
           "returns": [],
-          "summary": "Shows or hides one of the engine's built-in interfaces on this client: `Enum.CoreGuiType.PlayerList` is the player list (the one drawn today), `All` every kind at once; the other kinds are remembered for GetCoreGuiEnabled. The item, its name or its value; the flag cast the reflection's way (a number by zero/nonzero, \"true\"/\"false\"). A server accepts and stores the call without drawing anything (measured)."
+          "summary": "Shows or hides one of the engine's built-in interfaces on this client: `Enum.CoreGuiType.PlayerList` is the player list (the one drawn today), `All` every kind at once; the other kinds are remembered for GetCoreGuiEnabled. The item, its name or its value; the flag cast the reflection's way (a number by zero/nonzero, \"true\"/\"false\" in any letter case). A server accepts and stores the call without drawing anything (measured)."
         }
       ],
       "name": "StarterGui",
@@ -5016,6 +5033,18 @@
           "kind": "ReadWrite",
           "name": "CurrentCamera",
           "summary": "The camera the eye renders through — nil where there is none (a dedicated server). Assigning a Camera parented under the workspace makes it current and DETACHES the previous one (Parent nil, alive); an assignee parented elsewhere is replaced the next frame by a fresh Fixed camera, as is a destroyed current camera (measured). Fires its property signal on every change, the engine's included."
+        },
+        {
+          "decl": "() -> number",
+          "kind": "Method",
+          "name": "GetRealPhysicsFPS",
+          "params": [],
+          "returns": [
+            {
+              "type": "number"
+            }
+          ],
+          "summary": "The physics steps this end's simulation ran over the last second of real time, held at the fixed step's rate (60): the rate while the frames keep up, fewer when they take longer than the loop's catch-up covers — a server under load — and never more, the steps a stall's debt or a client's catch-up runs on top of the frames' own being the loop catching up. A step a rollback runs again is not counted. The reference smooths its reading over more than a second, and its client answers 60 whatever it runs; this one counts the last second as it ran, on every end."
         },
         {
           "decl": "(instance: Instance?) -> number",
@@ -9847,6 +9876,10 @@
       "PlayerList",
       "SelfView"
     ],
+    "CreatorType": [
+      "Group",
+      "User"
+    ],
     "DataStoreRequestType": [
       "GetAsync",
       "GetSortedAsync",
@@ -10353,6 +10386,18 @@
           "kind": "ReadOnly",
           "name": "CollectionService",
           "summary": "The service as a field — the same value GetService answers for the name (the reference allows both spellings)."
+        },
+        {
+          "decl": "number",
+          "kind": "ReadOnly",
+          "name": "CreatorId",
+          "summary": "The id of the user or the group that owns the place, as CreatorType says: what a dedicated server was started with (--creator-id), the same on its clients; 0 where nothing names one — the editor's Play and its session, as an unsaved place reads it (measured). A client reads 0 until its join's world globals land."
+        },
+        {
+          "decl": "Enum.CreatorType",
+          "kind": "ReadOnly",
+          "name": "CreatorType",
+          "summary": "Whether CreatorId names a user or a group: what a dedicated server was started with (--creator-type user|group), the same on its clients; User where nothing names one (measured: an unsaved place's). A client reads User until its join's world globals land."
         },
         {
           "decl": "DataStoreService",
@@ -10978,6 +11023,12 @@
           "summary": "This process's own player — nil until they join, and always nil on a dedicated server."
         },
         {
+          "decl": "number",
+          "kind": "ReadOnly",
+          "name": "MaxPlayers",
+          "summary": "The seats a server of the place holds (read-only): the place file's services.players.max_players, 32 where it names none (a new place of the reference reads 30, measured); a dedicated server's --max-players wins over it there. A client reads its place file's."
+        },
+        {
           "decl": "string",
           "kind": "ReadOnly",
           "name": "Name",
@@ -11544,7 +11595,7 @@
               "type": "string"
             }
           ],
-          "summary": "A random version-4 UUID in lowercase hexadecimal, 8-4-4-4-12, wrapped in curly braces unless wrapInCurlyBraces is false (a number counts by zero/nonzero, the strings \"true\"/\"false\" cast; anything else errors `Unable to cast <type> to bool`)."
+          "summary": "A random version-4 UUID in lowercase hexadecimal, 8-4-4-4-12, wrapped in curly braces unless wrapInCurlyBraces is false (a number counts by zero/nonzero, the strings \"true\"/\"false\" cast — in any letter case, as FindFirstChild's flag reads them; the case is not measured on this method —; anything else errors `Unable to cast <type> to bool`)."
         },
         {
           "decl": "(url: string, nocache: boolean?, headers: { [string]: string }?) -> string",

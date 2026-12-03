@@ -3679,6 +3679,10 @@
     "documentation": "The color at this keypoint.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/datatypes/ColorSequenceKeypoint.html#value"
   },
+  "@bettervoxel/globaltype/Configuration": {
+    "documentation": "A container for a tool's or a model's settings — the value objects its scripts read — with no behavior of its own. Unlike a Folder it is not transparent to a UI tree: an element under it is laid out as under a Model, drawn nowhere.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Configuration.html"
+  },
   "@bettervoxel/globaltype/Constraint": {
     "documentation": "The base of the attachment-anchored constraints: Attachment0, Attachment1 and Enabled. A constraint acts while Enabled and the ends it needs sit under live in-world parts; anything else is inert.",
     "keys": {
@@ -3706,6 +3710,8 @@
       "BindToClose": "@bettervoxel/globaltype/DataModel.BindToClose",
       "ClassName": "@bettervoxel/globaltype/DataModel.ClassName",
       "CollectionService": "@bettervoxel/globaltype/DataModel.CollectionService",
+      "CreatorId": "@bettervoxel/globaltype/DataModel.CreatorId",
+      "CreatorType": "@bettervoxel/globaltype/DataModel.CreatorType",
       "DataStoreService": "@bettervoxel/globaltype/DataModel.DataStoreService",
       "Debris": "@bettervoxel/globaltype/DataModel.Debris",
       "GameId": "@bettervoxel/globaltype/DataModel.GameId",
@@ -3753,6 +3759,14 @@
   "@bettervoxel/globaltype/DataModel.CollectionService": {
     "documentation": "The service as a field — the same value GetService answers for the name (the reference allows both spellings).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/DataModel.html#collectionservice"
+  },
+  "@bettervoxel/globaltype/DataModel.CreatorId": {
+    "documentation": "The id of the user or the group that owns the place, as CreatorType says: what a dedicated server was started with (--creator-id), the same on its clients; 0 where nothing names one — the editor's Play and its session, as an unsaved place reads it (measured). A client reads 0 until its join's world globals land.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/DataModel.html#creatorid"
+  },
+  "@bettervoxel/globaltype/DataModel.CreatorType": {
+    "documentation": "Whether CreatorId names a user or a group: what a dedicated server was started with (--creator-type user|group), the same on its clients; User where nothing names one (measured: an unsaved place's). A client reads User until its join's world globals land.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/DataModel.html#creatortype"
   },
   "@bettervoxel/globaltype/DataModel.DataStoreService": {
     "documentation": "The service as a field — the same value GetService answers for the name (the reference allows both spellings).",
@@ -5271,7 +5285,7 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/HttpService.html#classname"
   },
   "@bettervoxel/globaltype/HttpService.GenerateGUID": {
-    "documentation": "A random version-4 UUID in lowercase hexadecimal, 8-4-4-4-12, wrapped in curly braces unless wrapInCurlyBraces is false (a number counts by zero/nonzero, the strings \"true\"/\"false\" cast; anything else errors `Unable to cast <type> to bool`).",
+    "documentation": "A random version-4 UUID in lowercase hexadecimal, 8-4-4-4-12, wrapped in curly braces unless wrapInCurlyBraces is false (a number counts by zero/nonzero, the strings \"true\"/\"false\" cast — in any letter case, as FindFirstChild's flag reads them; the case is not measured on this method —; anything else errors `Unable to cast <type> to bool`).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/HttpService.html#generateguid",
     "params": [
       {
@@ -6027,12 +6041,16 @@
     "documentation": "`Instance?`"
   },
   "@bettervoxel/globaltype/Instance.FindFirstChild": {
-    "documentation": "The first direct child named name, or nil. The cheap probe when absence is an expected answer — cache the result instead of re-finding it every frame.",
+    "documentation": "The first direct child named name, or nil. With recursive true, the first descendant so named: at each instance its direct children first, in child order, then each child's subtree in child order by the same rule (measured) — not GetDescendants' order. The flag is cast as the reference casts it: nil false, a number true but 0, the texts \"true\" and \"false\" in any letter case as they read, any other text, a table or an instance refused; no name is refused (Argument 1 missing or nil). The cheap probe when absence is an expected answer — cache the result instead of re-finding it every frame.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Instance.html#findfirstchild",
     "params": [
       {
         "documentation": "@bettervoxel/globaltype/Instance.FindFirstChild/param/0",
         "name": "name"
+      },
+      {
+        "documentation": "@bettervoxel/globaltype/Instance.FindFirstChild/param/1",
+        "name": "recursive"
       }
     ],
     "returns": [
@@ -6041,6 +6059,9 @@
   },
   "@bettervoxel/globaltype/Instance.FindFirstChild/param/0": {
     "documentation": "`name: string`"
+  },
+  "@bettervoxel/globaltype/Instance.FindFirstChild/param/1": {
+    "documentation": "`recursive: boolean?`"
   },
   "@bettervoxel/globaltype/Instance.FindFirstChild/return/0": {
     "documentation": "`Instance?`"
@@ -6065,7 +6086,7 @@
     "documentation": "`Instance?`"
   },
   "@bettervoxel/globaltype/Instance.FindFirstChildWhichIsA": {
-    "documentation": "The first direct child that IsA(className), or nil; with recursive true the whole subtree is searched in GetDescendants order.",
+    "documentation": "The first direct child that IsA(className), or nil. With recursive true, the first descendant that IsA(className), searched as FindFirstChild searches: at each instance its direct children first, in child order, then each child's subtree by the same rule (measured) — not GetDescendants' order. The flag is cast as FindFirstChild's.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Instance.html#findfirstchildwhichisa",
     "params": [
       {
@@ -6348,6 +6369,10 @@
       {
         "documentation": "@bettervoxel/globaltype/Instance.findFirstChild/param/0",
         "name": "name"
+      },
+      {
+        "documentation": "@bettervoxel/globaltype/Instance.findFirstChild/param/1",
+        "name": "recursive"
       }
     ],
     "returns": [
@@ -6356,6 +6381,9 @@
   },
   "@bettervoxel/globaltype/Instance.findFirstChild/param/0": {
     "documentation": "`name: string`"
+  },
+  "@bettervoxel/globaltype/Instance.findFirstChild/param/1": {
+    "documentation": "`recursive: boolean?`"
   },
   "@bettervoxel/globaltype/Instance.findFirstChild/return/0": {
     "documentation": "`Instance?`"
@@ -7655,6 +7683,7 @@
       "GetPlayers": "@bettervoxel/globaltype/Players.GetPlayers",
       "IsA": "@bettervoxel/globaltype/Players.IsA",
       "LocalPlayer": "@bettervoxel/globaltype/Players.LocalPlayer",
+      "MaxPlayers": "@bettervoxel/globaltype/Players.MaxPlayers",
       "Name": "@bettervoxel/globaltype/Players.Name",
       "PlayerAdded": "@bettervoxel/globaltype/Players.PlayerAdded",
       "PlayerRemoving": "@bettervoxel/globaltype/Players.PlayerRemoving",
@@ -7742,6 +7771,10 @@
   "@bettervoxel/globaltype/Players.LocalPlayer": {
     "documentation": "This process's own player — nil until they join, and always nil on a dedicated server.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/Players.html#localplayer"
+  },
+  "@bettervoxel/globaltype/Players.MaxPlayers": {
+    "documentation": "The seats a server of the place holds (read-only): the place file's services.players.max_players, 32 where it names none (a new place of the reference reads 30, measured); a dedicated server's --max-players wins over it there. A client reads its place file's.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/Players.html#maxplayers"
   },
   "@bettervoxel/globaltype/Players.Name": {
     "documentation": "The display name: the class name again, except RunService (measured \"Run Service\") and the DataModel, whose Name is the place name (\"Game\" is the recorded stub until the engine carries one).",
@@ -8969,7 +9002,7 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/StarterGui.html#resetplayerguionspawn"
   },
   "@bettervoxel/globaltype/StarterGui.SetCoreGuiEnabled": {
-    "documentation": "Shows or hides one of the engine's built-in interfaces on this client: `Enum.CoreGuiType.PlayerList` is the player list (the one drawn today), `All` every kind at once; the other kinds are remembered for GetCoreGuiEnabled. The item, its name or its value; the flag cast the reflection's way (a number by zero/nonzero, \"true\"/\"false\"). A server accepts and stores the call without drawing anything (measured).",
+    "documentation": "Shows or hides one of the engine's built-in interfaces on this client: `Enum.CoreGuiType.PlayerList` is the player list (the one drawn today), `All` every kind at once; the other kinds are remembered for GetCoreGuiEnabled. The item, its name or its value; the flag cast the reflection's way (a number by zero/nonzero, \"true\"/\"false\" in any letter case). A server accepts and stores the call without drawing anything (measured).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/StarterGui.html#setcoreguienabled",
     "params": [
       {
@@ -10529,6 +10562,7 @@
     "keys": {
       "AuthorityMode": "@bettervoxel/globaltype/Workspace.AuthorityMode",
       "CurrentCamera": "@bettervoxel/globaltype/Workspace.CurrentCamera",
+      "GetRealPhysicsFPS": "@bettervoxel/globaltype/Workspace.GetRealPhysicsFPS",
       "GetRenderedServerTime": "@bettervoxel/globaltype/Workspace.GetRenderedServerTime",
       "GetServerTimeNow": "@bettervoxel/globaltype/Workspace.GetServerTimeNow",
       "Gravity": "@bettervoxel/globaltype/Workspace.Gravity",
@@ -10543,6 +10577,17 @@
   "@bettervoxel/globaltype/Workspace.CurrentCamera": {
     "documentation": "The camera the eye renders through — nil where there is none (a dedicated server). Assigning a Camera parented under the workspace makes it current and DETACHES the previous one (Parent nil, alive); an assignee parented elsewhere is replaced the next frame by a fresh Fixed camera, as is a destroyed current camera (measured). Fires its property signal on every change, the engine's included.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Workspace.html#currentcamera"
+  },
+  "@bettervoxel/globaltype/Workspace.GetRealPhysicsFPS": {
+    "documentation": "The physics steps this end's simulation ran over the last second of real time, held at the fixed step's rate (60): the rate while the frames keep up, fewer when they take longer than the loop's catch-up covers — a server under load — and never more, the steps a stall's debt or a client's catch-up runs on top of the frames' own being the loop catching up. A step a rollback runs again is not counted. The reference smooths its reading over more than a second, and its client answers 60 whatever it runs; this one counts the last second as it ran, on every end.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Workspace.html#getrealphysicsfps",
+    "params": [],
+    "returns": [
+      "@bettervoxel/globaltype/Workspace.GetRealPhysicsFPS/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/Workspace.GetRealPhysicsFPS/return/0": {
+    "documentation": "`number`"
   },
   "@bettervoxel/globaltype/Workspace.GetRenderedServerTime": {
     "documentation": "The server time, in GetServerTimeNow's seconds, the other players' parts are drawn at this frame on a client — the playback's position behind the server (an engine extension). With an instance, that part's own drawn instant, which differs from the world's by a few milliseconds: pass the part a shot hit on the client, so the server's cast (workspace:Raycast with params.ServerTime) finds it where it was drawn — half a stud matters on a fast ship. On the server, and for anything this client does not play back, the server time now.",
