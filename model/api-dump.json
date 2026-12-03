@@ -1415,10 +1415,23 @@
     },
     {
       "creatable": false,
-      "members": [],
+      "members": [
+        {
+          "decl": "Vector2",
+          "kind": "ReadOnly",
+          "name": "AbsolutePosition",
+          "summary": "Where the element's top-left corner is laid out, in the UI's pixels from its layer's corner — the screen's, or a BillboardGui's own — nothing rounded, worked out at the read as AbsoluteSize is. A layer and an element no gui holds read (0, 0), as does a box that is no number; a hidden item of a UIListLayout reads the list's content corner. GetPropertyChangedSignal(\"AbsolutePosition\") raises: no changed signal is served yet."
+        },
+        {
+          "decl": "Vector2",
+          "kind": "ReadOnly",
+          "name": "AbsoluteSize",
+          "summary": "The size the element is laid out at, in the UI's pixels, nothing rounded: a scale's fraction kept, a negative size as the arithmetic gives it. Worked out at the read, so a write on the line before to the tree under a ScreenGui — a Size, a Position, an AnchorPoint, a UIPadding, a UIListLayout, a Visible, a reparent — is in it. A ScreenGui reads the screen it was laid out on at the end of the frame before (a resize a frame late; 800 × 600 on an end that draws nothing, a server); a BillboardGui the size it was drawn at in the last frame drawn, (0, 0) until it has been drawn once and where it is drawn nowhere — its tree laid out in that box; an element no gui holds its Size's offsets; a size that is no number (0, 0), an infinite one kept. GetPropertyChangedSignal(\"AbsoluteSize\") raises: no changed signal is served yet."
+        }
+      ],
       "name": "GuiBase2d",
       "parent": "GuiBase",
-      "summary": "The 2D UI layer beneath every on-screen element."
+      "summary": "The 2D UI layer beneath every on-screen element: AbsoluteSize and AbsolutePosition, the box it is laid out in, worked out at the read."
     },
     {
       "creatable": false,
@@ -1543,6 +1556,12 @@
           "kind": "ReadWrite",
           "name": "Visible",
           "summary": "Whether the element renders. A hidden element hides its whole subtree and occupies no layout space."
+        },
+        {
+          "decl": "number",
+          "kind": "ReadWrite",
+          "name": "ZIndex",
+          "summary": "Where the element is drawn: a lower value under a higher one, equal values in the tree's order, the later on top. Under its layer's ZIndexBehavior Global (a fresh layer's) it orders every element of the layer, so one lower than an ancestor is drawn under it; under Sibling it orders the children of one object, each drawn over its parent. What is drawn on top takes the pointer first. A whole number, 1 by default, cut from the number written as a UDim's offset is: a fraction toward zero, a NaN, an infinity or a number past the integer's ends to -2147483648."
         }
       ],
       "name": "GuiObject",
@@ -2761,6 +2780,12 @@
           "kind": "ReadWrite",
           "name": "ResetOnSpawn",
           "summary": "Whether a respawn replaces this layer when it stands straight under a PlayerGui (a player's first spawn removes nothing): true (the default), the respawn destroys it and copies StarterGui's children again; false, it stays through every respawn with its state, and StarterGui's own copy of it is made at the player's first spawn alone. A layer deeper in either tree goes with what holds it."
+        },
+        {
+          "decl": "Enum.ZIndexBehavior",
+          "kind": "ReadWrite",
+          "name": "ZIndexBehavior",
+          "summary": "What the ZIndex of the layer's elements orders. Global (a fresh layer's, as Instance.new makes it): every element of the layer by its ZIndex, equal ones in the order of a depth-first walk of the tree, so an element whose ZIndex is lower than an ancestor's is drawn under it. Sibling (what Studio's insert writes): each child is drawn over its parent, and the children of one object by their ZIndex, equal ones in child order. A ScreenGui's DisplayOrder orders whole ScreenGuis whatever their elements' ZIndex. Writes accept the item or its name."
         }
       ],
       "name": "LayerCollector",
@@ -3881,7 +3906,7 @@
           "decl": "number",
           "kind": "ReadWrite",
           "name": "DisplayOrder",
-          "summary": "Stacking among ScreenGuis: higher draws on top; equal orders stack by creation."
+          "summary": "Stacking among ScreenGuis: higher draws on top, whatever its elements' ZIndex. Among equal orders a gui keeps its place, and one made, or whose DisplayOrder was just written, goes over the others of its order. A BillboardGui stands among the ScreenGuis of order 0 by the same rule."
         },
         {
           "decl": "boolean",
@@ -4923,6 +4948,12 @@
           "kind": "ReadWrite",
           "name": "Color",
           "summary": "The outline color (black by default)."
+        },
+        {
+          "decl": "boolean",
+          "kind": "ReadWrite",
+          "name": "Enabled",
+          "summary": "Whether the stroke is drawn (true by default). A disabled stroke draws nothing and keeps its other values; enabled or not, it takes no part in its element's layout."
         },
         {
           "decl": "number",
@@ -10285,6 +10316,10 @@
       "Bottom",
       "Center",
       "Top"
+    ],
+    "ZIndexBehavior": [
+      "Global",
+      "Sibling"
     ]
   },
   "globals": [

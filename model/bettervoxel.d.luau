@@ -811,6 +811,8 @@ declare extern type ColorGradingEffect extends PostEffect with
 end
 
 declare extern type GuiBase2d extends GuiBase with
+    AbsolutePosition: Vector2
+    AbsoluteSize: Vector2
 end
 
 declare extern type HingeConstraint extends Constraint with
@@ -966,10 +968,12 @@ declare extern type GuiObject extends GuiBase2d with
     Position: UDim2
     Size: UDim2
     Visible: boolean
+    ZIndex: number
 end
 
 declare extern type LayerCollector extends GuiBase2d with
     ResetOnSpawn: boolean
+    ZIndexBehavior: EnumItem
 end
 
 declare extern type Script extends BaseScript with
@@ -1002,6 +1006,7 @@ end
 declare extern type UIStroke extends UIComponent with
     ApplyStrokeMode: EnumItem
     Color: Color3
+    Enabled: boolean
     Thickness: number
     Transparency: number
 end
@@ -1615,6 +1620,7 @@ declare Enum: {
     UserInputType: Enum & { Keyboard: EnumItem, MouseButton1: EnumItem, MouseButton2: EnumItem, MouseButton3: EnumItem },
     VelocityConstraintMode: Enum & { Line: EnumItem, Plane: EnumItem, Vector: EnumItem },
     VerticalAlignment: Enum & { Bottom: EnumItem, Center: EnumItem, Top: EnumItem },
+    ZIndexBehavior: Enum & { Global: EnumItem, Sibling: EnumItem },
 }
 
 declare function warn(...: any): ()
