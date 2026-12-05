@@ -7336,7 +7336,7 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/ParticleEmitter.html#texture"
   },
   "@bettervoxel/globaltype/ParticleEmitter.TimeScale": {
-    "documentation": "A multiplier on this emitter's clock (1 is real time), floored at 0 — the one particle property the reference clamps.",
+    "documentation": "A multiplier on this emitter's clock (1 is real time), held in 0..1 and a NaN stored as written — the one particle property the reference clamps.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/ParticleEmitter.html#timescale"
   },
   "@bettervoxel/globaltype/ParticleEmitter.Transparency": {

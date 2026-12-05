@@ -3415,7 +3415,7 @@
           "decl": "number",
           "kind": "ReadWrite",
           "name": "TimeScale",
-          "summary": "A multiplier on this emitter's clock (1 is real time), floored at 0 — the one particle property the reference clamps."
+          "summary": "A multiplier on this emitter's clock (1 is real time), held in 0..1 and a NaN stored as written — the one particle property the reference clamps."
         },
         {
           "decl": "NumberSequence",
