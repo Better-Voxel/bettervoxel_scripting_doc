@@ -1444,6 +1444,12 @@
           "summary": "Fires (with no arguments) when the left mouse button is released over the button, wherever it was pressed — the release alone decides (measured); MouseButton1Click is the one that needs the press on the button too. A click belongs to the top-most button or TextBox under the pointer alone: a button under another button, or under a TextBox, hears nothing. A finger lifted over the button activates it as the mouse button's release does. The reference passes (inputObject, clickCount); neither is carried."
         },
         {
+          "decl": "boolean",
+          "kind": "ReadWrite",
+          "name": "AutoButtonColor",
+          "summary": "Whether the button's background answers the pointer: while the pointer is over the button it is drawn at seven tenths of each displayed channel of BackgroundColor3, and while a left press that landed on it is held over it, thirty percent of the way to white; a UIGradient tints that colour as it tints the base (measured). BackgroundColor3 reads the colour written throughout, the text and the background's transparency are untouched, and a button that takes no part (Interactable) wears nothing. Each client draws its own pointer's look. True on a fresh button (measured)."
+        },
+        {
           "decl": "BVScriptSignal",
           "kind": "Signal",
           "name": "MouseButton1Click",
@@ -1486,6 +1492,12 @@
       "creatable": false,
       "members": [
         {
+          "decl": "boolean",
+          "kind": "ReadWrite",
+          "name": "Active",
+          "summary": "On a Frame, a label or an image: whether the pointer over the element is the interface's — while it stands there, a click reaches no ClickDetector behind it, UserInputService's input reads gameProcessed and the legacy Mouse's button signals stay silent, a clear element as much as a drawn one. A TextButton is the interface's whatever its Active, and a TextBox for the left button, the click that focuses it — for the right button only where its Active is true. On a TextButton the flag says whether Activated fires and nothing else — MouseButton1Click and the button's other signals fire either way. It takes no click from a button drawn behind it. True on a fresh TextButton and TextBox, false on the other elements (measured)."
+        },
+        {
           "decl": "Vector2",
           "kind": "ReadWrite",
           "name": "AnchorPoint",
@@ -1502,6 +1514,12 @@
           "kind": "ReadWrite",
           "name": "BackgroundTransparency",
           "summary": "How see-through the element's fill renders, clamped 0 (opaque) to 1 (invisible)."
+        },
+        {
+          "decl": "boolean",
+          "kind": "ReadWrite",
+          "name": "Interactable",
+          "summary": "Whether the element and its descendants take any part in what the pointer reaches. False: no pointer signal fires on it or on any element it holds, through any Folder; a click neither stops at them nor focuses them, and they make no input gameProcessed — what is drawn behind them is reached as if they were not there. Each descendant still reads its own value. True on a fresh element (measured)."
         },
         {
           "decl": "number",
@@ -3906,7 +3924,7 @@
           "decl": "number",
           "kind": "ReadWrite",
           "name": "DisplayOrder",
-          "summary": "Stacking among ScreenGuis: higher draws on top, whatever its elements' ZIndex. Among equal orders a gui keeps its place, and one made, or whose DisplayOrder was just written, goes over the others of its order. A BillboardGui stands among the ScreenGuis of order 0 by the same rule."
+          "summary": "Stacking among ScreenGuis: higher draws on top, whatever its elements' ZIndex. Equal orders stack in the PlayerGui's child order, the later on top, a Folder's guis in the Folder's place; writing the order and writing it back leaves a gui where it stood. Every BillboardGui draws under every ScreenGui. The engine's own interface draws over every gui, so 2147483647 draws as 2147483646."
         },
         {
           "decl": "boolean",
@@ -8655,28 +8673,28 @@
           "kind": "Signal",
           "name": "Button1Down",
           "payloads": [],
-          "summary": "Fires when the left mouse button goes down (this process's player only)."
+          "summary": "Fires when the left mouse button goes down (this process's player only) where the interface does not take the press: over a button, an Active element or a TextBox it stays silent, as UserInputService's gameProcessed reads true there (measured)."
         },
         {
           "decl": "BVScriptSignal",
           "kind": "Signal",
           "name": "Button1Up",
           "payloads": [],
-          "summary": "Fires when the left mouse button comes up."
+          "summary": "Fires when the left mouse button comes up where the interface does not take the release — judged where it lands, wherever the press was (measured)."
         },
         {
           "decl": "BVScriptSignal",
           "kind": "Signal",
           "name": "Button2Down",
           "payloads": [],
-          "summary": "Fires when the right mouse button goes down."
+          "summary": "Fires when the right mouse button goes down where the interface does not take it — a TextBox takes it only where its Active is true (measured)."
         },
         {
           "decl": "BVScriptSignal",
           "kind": "Signal",
           "name": "Button2Up",
           "payloads": [],
-          "summary": "Fires when the right mouse button comes up."
+          "summary": "Fires when the right mouse button comes up where the interface does not take it."
         },
         {
           "decl": "string",
@@ -8709,7 +8727,7 @@
           "kind": "Signal",
           "name": "Idle",
           "payloads": [],
-          "summary": "Fires on every frame no other mouse signal fired — not a stillness test, it fires between Move deliveries too."
+          "summary": "Fires on every frame in which neither the left nor the right button changed and the cursor did not move — not a stillness test, it fires between Move deliveries too."
         },
         {
           "decl": "(className: string) -> boolean",

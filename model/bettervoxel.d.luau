@@ -958,9 +958,11 @@ declare extern type FormFactorPart extends BasePart with
 end
 
 declare extern type GuiObject extends GuiBase2d with
+    Active: boolean
     AnchorPoint: Vector2
     BackgroundColor3: Color3
     BackgroundTransparency: number
+    Interactable: boolean
     LayoutOrder: number
     MouseEnter: BVScriptSignal -- fires (number, number)
     MouseLeave: BVScriptSignal -- fires (number, number)
@@ -1032,6 +1034,7 @@ end
 
 declare extern type GuiButton extends GuiObject with
     Activated: BVScriptSignal -- fires ()
+    AutoButtonColor: boolean
     MouseButton1Click: BVScriptSignal -- fires ()
     MouseButton1Down: BVScriptSignal -- fires (number, number)
     MouseButton1Up: BVScriptSignal -- fires (number, number)
