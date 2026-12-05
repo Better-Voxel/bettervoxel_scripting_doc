@@ -6486,7 +6486,7 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Light.html"
   },
   "@bettervoxel/globaltype/Light.Brightness": {
-    "documentation": "The light's intensity, floored at 0. The unit is the renderer's (a default light reads 1000000), not the reference engine's 0..~10 scale — a recorded divergence.",
+    "documentation": "The light's brightness, floored at 0: the light on a face turned to it in units of a white face under full white ambient. A default light reads 1.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Light.html#brightness"
   },
   "@bettervoxel/globaltype/Light.Color": {
@@ -6498,7 +6498,7 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Light.html#enabled"
   },
   "@bettervoxel/globaltype/Light.Range": {
-    "documentation": "How far the light reaches, in studs, floored at 0.",
+    "documentation": "How far the light reaches, in studs, held between 0 and 120 as the reference holds it (a write of 200 reads back 120).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Light.html#range"
   },
   "@bettervoxel/globaltype/Light.Shadows": {
