@@ -5097,16 +5097,21 @@
     "documentation": "The 2D UI layer beneath every on-screen element: AbsoluteSize and AbsolutePosition, the box it is laid out in, worked out at the read.",
     "keys": {
       "AbsolutePosition": "@bettervoxel/globaltype/GuiBase2d.AbsolutePosition",
+      "AbsoluteRotation": "@bettervoxel/globaltype/GuiBase2d.AbsoluteRotation",
       "AbsoluteSize": "@bettervoxel/globaltype/GuiBase2d.AbsoluteSize"
     },
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/GuiBase2d.html"
   },
   "@bettervoxel/globaltype/GuiBase2d.AbsolutePosition": {
-    "documentation": "Where the element's top-left corner is laid out, in the UI's pixels from its layer's corner — the screen's, or a BillboardGui's own — nothing rounded, worked out at the read as AbsoluteSize is. A layer and an element no gui holds read (0, 0), as does a box that is no number; a hidden item of a UIListLayout reads the list's content corner. GetPropertyChangedSignal(\"AbsolutePosition\") raises: no changed signal is served yet.",
+    "documentation": "Where the element's top-left corner is laid out, in the UI's pixels from its layer's corner — the screen's, or a BillboardGui's own — nothing rounded, worked out at the read as AbsoluteSize is. Under a turned ancestor it is the element's centre turned with that ancestor, less half its unturned size, a fraction kept; the element's own Rotation does not move it, its centre being its pivot. A layer and an element no gui holds read (0, 0), as does a box that is no number; a hidden item of a UIListLayout reads the list's content corner. GetPropertyChangedSignal(\"AbsolutePosition\") raises: no changed signal is served yet.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/GuiBase2d.html#absoluteposition"
   },
+  "@bettervoxel/globaltype/GuiBase2d.AbsoluteRotation": {
+    "documentation": "The degrees the element is drawn turned by: the sum of the Rotations from its layer down to it, its own included (30 under 15 reads 45), past 360 or below 0 as the sum comes, added as doubles, worked out at the read as AbsoluteSize is. A ScreenGui and a BillboardGui read 0; an element no gui holds sums from the highest element above it. GetPropertyChangedSignal(\"AbsoluteRotation\") raises: no changed signal is served yet.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/GuiBase2d.html#absoluterotation"
+  },
   "@bettervoxel/globaltype/GuiBase2d.AbsoluteSize": {
-    "documentation": "The size the element is laid out at, in the UI's pixels, nothing rounded: a scale's fraction kept, a negative size as the arithmetic gives it. Worked out at the read, so a write on the line before to the tree under a ScreenGui — a Size, a Position, an AnchorPoint, a UIPadding, a UIListLayout, a Visible, a reparent — is in it. A ScreenGui reads the screen it was laid out on at the end of the frame before (a resize a frame late; 800 × 600 on an end that draws nothing, a server); a BillboardGui the size it was drawn at in the last frame drawn, (0, 0) until it has been drawn once and where it is drawn nowhere — its tree laid out in that box; an element no gui holds its Size's offsets; a size that is no number (0, 0), an infinite one kept. GetPropertyChangedSignal(\"AbsoluteSize\") raises: no changed signal is served yet.",
+    "documentation": "The size the element is laid out at, in the UI's pixels, nothing rounded: a scale's fraction kept, a negative size as the arithmetic gives it. Worked out at the read, so a write on the line before to the tree under a ScreenGui — a Size, a Position, an AnchorPoint, a UIPadding, a UIListLayout, a Visible, a reparent — is in it. A ScreenGui reads the screen it was laid out on at the end of the frame before (a resize a frame late; 800 × 600 on an end that draws nothing, a server); a BillboardGui the size it was drawn at in the last frame drawn, (0, 0) until it has been drawn once and where it is drawn nowhere — its tree laid out in that box; an element no gui holds its Size's offsets; a size that is no number (0, 0), an infinite one kept. A Rotation, the element's own or an ancestor's, leaves it the unturned size. GetPropertyChangedSignal(\"AbsoluteSize\") raises: no changed signal is served yet.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/GuiBase2d.html#absolutesize"
   },
   "@bettervoxel/globaltype/GuiButton": {
@@ -5151,12 +5156,16 @@
       "AnchorPoint": "@bettervoxel/globaltype/GuiObject.AnchorPoint",
       "BackgroundColor3": "@bettervoxel/globaltype/GuiObject.BackgroundColor3",
       "BackgroundTransparency": "@bettervoxel/globaltype/GuiObject.BackgroundTransparency",
+      "BorderColor3": "@bettervoxel/globaltype/GuiObject.BorderColor3",
+      "BorderMode": "@bettervoxel/globaltype/GuiObject.BorderMode",
+      "BorderSizePixel": "@bettervoxel/globaltype/GuiObject.BorderSizePixel",
       "Interactable": "@bettervoxel/globaltype/GuiObject.Interactable",
       "LayoutOrder": "@bettervoxel/globaltype/GuiObject.LayoutOrder",
       "MouseEnter": "@bettervoxel/globaltype/GuiObject.MouseEnter",
       "MouseLeave": "@bettervoxel/globaltype/GuiObject.MouseLeave",
       "MouseMoved": "@bettervoxel/globaltype/GuiObject.MouseMoved",
       "Position": "@bettervoxel/globaltype/GuiObject.Position",
+      "Rotation": "@bettervoxel/globaltype/GuiObject.Rotation",
       "Size": "@bettervoxel/globaltype/GuiObject.Size",
       "Visible": "@bettervoxel/globaltype/GuiObject.Visible",
       "ZIndex": "@bettervoxel/globaltype/GuiObject.ZIndex"
@@ -5178,6 +5187,18 @@
   "@bettervoxel/globaltype/GuiObject.BackgroundTransparency": {
     "documentation": "How see-through the element's fill renders, clamped 0 (opaque) to 1 (invisible).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/GuiObject.html#backgroundtransparency"
+  },
+  "@bettervoxel/globaltype/GuiObject.BorderColor3": {
+    "documentation": "The colour of the band drawn about the element's box, (27, 42, 53) by default; drawn at the fill's BackgroundTransparency.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/GuiObject.html#bordercolor3"
+  },
+  "@bettervoxel/globaltype/GuiObject.BorderMode": {
+    "documentation": "Where the band of BorderSizePixel is drawn about the edge of the element's box: Outline (the default) wholly outside it, Middle centred on the edge, Inset wholly inside. The box its children and its text are laid out in loses nothing under Outline, half the size from each side under Middle and the size under Inset, a UIPadding's scale taken of what is left; the element's own AbsolutePosition and AbsoluteSize never move with it.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/GuiObject.html#bordermode"
+  },
+  "@bettervoxel/globaltype/GuiObject.BorderSizePixel": {
+    "documentation": "How wide the band drawn about the element's box is, in pixels, 1 by default and 0 for none: drawn in BorderColor3 at the fill's BackgroundTransparency, not at all where the element holds a UICorner, and under a UIStroke, which is drawn over it. Its BorderMode says where it stands about the edge and what it takes from the box the children are laid out in. A whole number from 0 to 100: a fraction cut toward 0, a negative 0, a number past 100 100, a NaN and a number from 2^31 up 0 (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/GuiObject.html#bordersizepixel"
   },
   "@bettervoxel/globaltype/GuiObject.Interactable": {
     "documentation": "Whether the element and its descendants take any part in what the pointer reaches. False: no pointer signal fires on it or on any element it holds, through any Folder; a click neither stops at them nor focuses them, and they make no input gameProcessed — what is drawn behind them is reached as if they were not there. Each descendant still reads its own value. True on a fresh element (measured).",
@@ -5202,6 +5223,10 @@
   "@bettervoxel/globaltype/GuiObject.Position": {
     "documentation": "The element's position as a UDim2 (scale plus pixel offset per axis), relative to the parent element.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/GuiObject.html#position"
+  },
+  "@bettervoxel/globaltype/GuiObject.Rotation": {
+    "documentation": "The degrees the element is drawn turned by, clockwise on the screen, about the centre of its box whatever its AnchorPoint; what it holds turns with it, and AbsoluteRotation reads the sum. Its children are laid out in its unturned box, a UIListLayout's line by its items' unturned boxes, and its AbsoluteSize stays the unturned size; a click lands on the turned shape. 0 by default, kept as written past 360 or below 0; a write that is no finite number — a NaN, an infinity — stores 0.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/GuiObject.html#rotation"
   },
   "@bettervoxel/globaltype/GuiObject.Size": {
     "documentation": "The element's size as a UDim2 (scale plus pixel offset per axis).",

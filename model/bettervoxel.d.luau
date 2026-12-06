@@ -812,6 +812,7 @@ end
 
 declare extern type GuiBase2d extends GuiBase with
     AbsolutePosition: Vector2
+    AbsoluteRotation: number
     AbsoluteSize: Vector2
 end
 
@@ -962,12 +963,16 @@ declare extern type GuiObject extends GuiBase2d with
     AnchorPoint: Vector2
     BackgroundColor3: Color3
     BackgroundTransparency: number
+    BorderColor3: Color3
+    BorderMode: EnumItem
+    BorderSizePixel: number
     Interactable: boolean
     LayoutOrder: number
     MouseEnter: BVScriptSignal -- fires (number, number)
     MouseLeave: BVScriptSignal -- fires (number, number)
     MouseMoved: BVScriptSignal -- fires (number, number)
     Position: UDim2
+    Rotation: number
     Size: UDim2
     Visible: boolean
     ZIndex: number
@@ -1576,6 +1581,7 @@ declare Enum: {
     AlphaMode: Enum & { Opaque: EnumItem, Overlay: EnumItem, TintMask: EnumItem, Transparency: EnumItem },
     ApplyStrokeMode: Enum & { Border: EnumItem, Contextual: EnumItem },
     AuthorityMode: Enum & { Automatic: EnumItem, Server: EnumItem },
+    BorderMode: Enum & { Inset: EnumItem, Middle: EnumItem, Outline: EnumItem },
     CameraType: Enum & { Attach: EnumItem, Custom: EnumItem, Fixed: EnumItem, Follow: EnumItem, Orbital: EnumItem, Scriptable: EnumItem, Track: EnumItem, Watch: EnumItem },
     CloseReason: Enum & { DeveloperShutdown: EnumItem, DeveloperUpdate: EnumItem, Moderation: EnumItem, OutOfMemory: EnumItem, RobloxMaintenance: EnumItem, ServerEmpty: EnumItem, Unknown: EnumItem },
     CollisionFidelity: Enum & { Box: EnumItem, Default: EnumItem, Hull: EnumItem, PreciseConvexDecomposition: EnumItem },
