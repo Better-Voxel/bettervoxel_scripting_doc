@@ -4662,7 +4662,7 @@
           "decl": "boolean",
           "kind": "ReadWrite",
           "name": "ResetPlayerGuiOnSpawn",
-          "summary": "Deprecated on the reference. Whether a respawn resets each player's PlayerGui — a player's first spawn copies every Archivable child of StarterGui and removes nothing, whatever this says: true (the default each run), a respawn destroys what the PlayerGui holds — a layer whose ResetOnSpawn is false aside — and copies StarterGui's Archivable children again; false, a respawn removes nothing and copies nothing. Read where characters spawn (the server, solo play); neither saved nor replicated, and no property signal fires for it.",
+          "summary": "Deprecated on the reference. Whether a respawn resets each player's PlayerGui — a player's first spawn copies every Archivable child of StarterGui and removes nothing, whatever this says: true (the default), a respawn destroys what the PlayerGui holds — a layer whose ResetOnSpawn is false aside — and copies StarterGui's Archivable children again; false, a respawn removes nothing and copies nothing. A run starts with the place's value. Read where characters spawn (the server, solo play); saved with the place, not replicated; a change fires Changed and its property signal.",
           "tags": [
             "Deprecated"
           ]
@@ -4685,6 +4685,12 @@
           ],
           "returns": [],
           "summary": "Shows or hides one of the engine's built-in interfaces on this client: `Enum.CoreGuiType.PlayerList` is the player list (the one drawn today), `All` every kind at once; the other kinds are remembered for GetCoreGuiEnabled. The item, its name or its value; the flag cast the reflection's way (a number by zero/nonzero, \"true\"/\"false\" in any letter case). A server accepts and stores the call without drawing anything (measured)."
+        },
+        {
+          "decl": "boolean",
+          "kind": "ReadWrite",
+          "name": "ShowDevelopmentGui",
+          "summary": "Whether the editor draws StarterGui's UI in its edit view, as the place's starting screen: true by default. A run draws each player's copies whatever this says. Saved with the place, not replicated; a change fires Changed and its property signal."
         }
       ],
       "name": "StarterGui",

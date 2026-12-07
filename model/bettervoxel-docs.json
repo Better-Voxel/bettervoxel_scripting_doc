@@ -9326,7 +9326,8 @@
     "keys": {
       "GetCoreGuiEnabled": "@bettervoxel/globaltype/StarterGui.GetCoreGuiEnabled",
       "ResetPlayerGuiOnSpawn": "@bettervoxel/globaltype/StarterGui.ResetPlayerGuiOnSpawn",
-      "SetCoreGuiEnabled": "@bettervoxel/globaltype/StarterGui.SetCoreGuiEnabled"
+      "SetCoreGuiEnabled": "@bettervoxel/globaltype/StarterGui.SetCoreGuiEnabled",
+      "ShowDevelopmentGui": "@bettervoxel/globaltype/StarterGui.ShowDevelopmentGui"
     },
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/StarterGui.html"
   },
@@ -9350,7 +9351,7 @@
     "documentation": "`boolean`"
   },
   "@bettervoxel/globaltype/StarterGui.ResetPlayerGuiOnSpawn": {
-    "documentation": "Deprecated on the reference. Whether a respawn resets each player's PlayerGui — a player's first spawn copies every Archivable child of StarterGui and removes nothing, whatever this says: true (the default each run), a respawn destroys what the PlayerGui holds — a layer whose ResetOnSpawn is false aside — and copies StarterGui's Archivable children again; false, a respawn removes nothing and copies nothing. Read where characters spawn (the server, solo play); neither saved nor replicated, and no property signal fires for it.",
+    "documentation": "Deprecated on the reference. Whether a respawn resets each player's PlayerGui — a player's first spawn copies every Archivable child of StarterGui and removes nothing, whatever this says: true (the default), a respawn destroys what the PlayerGui holds — a layer whose ResetOnSpawn is false aside — and copies StarterGui's Archivable children again; false, a respawn removes nothing and copies nothing. A run starts with the place's value. Read where characters spawn (the server, solo play); saved with the place, not replicated; a change fires Changed and its property signal.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/StarterGui.html#resetplayerguionspawn"
   },
   "@bettervoxel/globaltype/StarterGui.SetCoreGuiEnabled": {
@@ -9373,6 +9374,10 @@
   },
   "@bettervoxel/globaltype/StarterGui.SetCoreGuiEnabled/param/1": {
     "documentation": "`enabled: boolean`"
+  },
+  "@bettervoxel/globaltype/StarterGui.ShowDevelopmentGui": {
+    "documentation": "Whether the editor draws StarterGui's UI in its edit view, as the place's starting screen: true by default. A run draws each player's copies whatever this says. Saved with the place, not replicated; a change fires Changed and its property signal.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/StarterGui.html#showdevelopmentgui"
   },
   "@bettervoxel/globaltype/StarterPlayerScripts": {
     "documentation": "The client scripts' container, directly under `game` here (the reference's sits under StarterPlayer): its contents replicate, and its LocalScripts run on each client.",

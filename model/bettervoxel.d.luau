@@ -971,6 +971,7 @@ declare extern type StarterGui extends BasePlayerGui with
     function GetCoreGuiEnabled(self, coreGuiType: EnumItem): boolean
     ResetPlayerGuiOnSpawn: boolean -- deprecated
     function SetCoreGuiEnabled(self, coreGuiType: EnumItem, enabled: boolean): ()
+    ShowDevelopmentGui: boolean
 end
 
 declare extern type StringValue extends ValueBase with
