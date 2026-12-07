@@ -346,6 +346,37 @@ declare extern type Attachment extends Instance with
     WorldPosition: Vector3
 end
 
+declare extern type AudioDeviceOutput extends Instance with
+    function GetConnectedWires(self, pin: string): {Wire}
+    function GetInputPins(self): {string}
+    function GetOutputPins(self): {string}
+    WiringChanged: BVScriptSignal -- fires (boolean, string, Instance, Instance)
+end
+
+declare extern type AudioPlayer extends Instance with
+    Asset: string
+    AssetId: string -- deprecated
+    AutoLoad: boolean
+    AutoPlay: boolean
+    Ended: BVScriptSignal -- fires ()
+    function GetConnectedWires(self, pin: string): {Wire}
+    function GetInputPins(self): {string}
+    function GetOutputPins(self): {string}
+    IsPlaying: boolean
+    IsReady: boolean
+    LoopRegion: NumberRange
+    Looped: BVScriptSignal -- fires ()
+    Looping: boolean
+    function Play(self, atTime: number?): number?
+    PlaybackRegion: NumberRange
+    PlaybackSpeed: number
+    function Stop(self, atTime: number?): number?
+    TimeLength: number
+    TimePosition: number
+    Volume: number
+    WiringChanged: BVScriptSignal -- fires (boolean, string, Instance, Instance)
+end
+
 declare extern type BasePlayerGui extends Instance with
 end
 
@@ -650,6 +681,10 @@ declare extern type SoundGroup extends Instance with
     Volume: number
 end
 
+declare extern type SoundService extends Instance with
+    function PlayLocalSound(self, sound: Instance): ()
+end
+
 declare extern type SurfaceAppearance extends Instance with
     AlphaMode: EnumItem
     Color: Color3
@@ -671,6 +706,14 @@ declare extern type WeldConstraint extends Instance with
     Enabled: boolean
     Part0: BasePart?
     Part1: BasePart?
+end
+
+declare extern type Wire extends Instance with
+    Connected: boolean
+    SourceInstance: Instance?
+    SourceName: string
+    TargetInstance: Instance?
+    TargetName: string
 end
 
 declare extern type AlignOrientation extends Constraint with
@@ -1358,13 +1401,6 @@ declare extern type UserInputService with
     Name: string
 end
 
-declare extern type SoundService with
-    ClassName: string
-    function IsA(self, className: string): boolean
-    Name: string
-    function PlayLocalSound(self, sound: Instance): ()
-end
-
 declare extern type Debris with
     function AddItem(self, item: Instance, lifetime: number?): ()
     ClassName: string
@@ -1425,8 +1461,17 @@ declare extern type MessagingService with
     function SubscribeAsync(self, topic: string, callback: (message: { Data: any, Sent: number }) -> ()): BVScriptConnection
 end
 
+declare extern type MarketplaceService with
+    ClassName: string
+    @deprecated
+    function GetProductInfo(self, assetId: number, infoType: EnumItem?): { [string]: any }
+    function GetProductInfoAsync(self, assetId: number, infoType: EnumItem?): { [string]: any }
+    function IsA(self, className: string): boolean
+    Name: string
+end
+
 declare extern type DataModel with
-    GetService: ((self: DataModel, service: "Workspace") -> Workspace) & ((self: DataModel, service: "Lighting") -> Lighting) & ((self: DataModel, service: "StarterGui") -> StarterGui) & ((self: DataModel, service: "RunService") -> RunService) & ((self: DataModel, service: "Players") -> Players) & ((self: DataModel, service: "UserInputService") -> UserInputService) & ((self: DataModel, service: "SoundService") -> SoundService) & ((self: DataModel, service: "Debris") -> Debris) & ((self: DataModel, service: "TweenService") -> TweenService) & ((self: DataModel, service: "CollectionService") -> CollectionService) & ((self: DataModel, service: "HttpService") -> HttpService) & ((self: DataModel, service: "DataStoreService") -> DataStoreService) & ((self: DataModel, service: "MessagingService") -> MessagingService) & ((self: DataModel, service: "ReplicatedStorage") -> ReplicatedStorage) & ((self: DataModel, service: "ServerStorage") -> ServerStorage) & ((self: DataModel, service: "ServerScriptService") -> ServerScriptService) & ((self: DataModel, service: "StarterPlayerScripts") -> StarterPlayerScripts) & ((self: DataModel, service: string) -> Instance)
+    GetService: ((self: DataModel, service: "Workspace") -> Workspace) & ((self: DataModel, service: "Lighting") -> Lighting) & ((self: DataModel, service: "StarterGui") -> StarterGui) & ((self: DataModel, service: "SoundService") -> SoundService) & ((self: DataModel, service: "RunService") -> RunService) & ((self: DataModel, service: "Players") -> Players) & ((self: DataModel, service: "UserInputService") -> UserInputService) & ((self: DataModel, service: "Debris") -> Debris) & ((self: DataModel, service: "TweenService") -> TweenService) & ((self: DataModel, service: "CollectionService") -> CollectionService) & ((self: DataModel, service: "HttpService") -> HttpService) & ((self: DataModel, service: "DataStoreService") -> DataStoreService) & ((self: DataModel, service: "MessagingService") -> MessagingService) & ((self: DataModel, service: "MarketplaceService") -> MarketplaceService) & ((self: DataModel, service: "ReplicatedStorage") -> ReplicatedStorage) & ((self: DataModel, service: "ServerStorage") -> ServerStorage) & ((self: DataModel, service: "ServerScriptService") -> ServerScriptService) & ((self: DataModel, service: "StarterPlayerScripts") -> StarterPlayerScripts) & ((self: DataModel, service: string) -> Instance)
     function BindToClose(self, callback: (reason: EnumItem) -> ()): ()
     ClassName: string
     CollectionService: CollectionService
@@ -1439,6 +1484,7 @@ declare extern type DataModel with
     function IsA(self, className: string): boolean
     JobId: string
     Lighting: Lighting
+    MarketplaceService: MarketplaceService
     MessagingService: MessagingService
     Name: string
     PlaceId: number
@@ -1509,7 +1555,7 @@ declare Font: {
 }
 
 declare Instance: {
-    new: ((className: "AlignOrientation") -> AlignOrientation) & ((className: "AlignPosition") -> AlignPosition) & ((className: "AngularVelocity") -> AngularVelocity) & ((className: "Atmosphere") -> Atmosphere) & ((className: "Attachment") -> Attachment) & ((className: "BallSocketConstraint") -> BallSocketConstraint) & ((className: "BillboardGui") -> BillboardGui) & ((className: "BindableEvent") -> BindableEvent) & ((className: "BindableFunction") -> BindableFunction) & ((className: "BloomEffect") -> BloomEffect) & ((className: "BoolValue") -> BoolValue) & ((className: "Camera") -> Camera) & ((className: "ClickDetector") -> ClickDetector) & ((className: "ColorCorrectionEffect") -> ColorCorrectionEffect) & ((className: "ColorGradingEffect") -> ColorGradingEffect) & ((className: "Configuration") -> Configuration) & ((className: "DataStoreGetOptions") -> DataStoreGetOptions) & ((className: "DataStoreIncrementOptions") -> DataStoreIncrementOptions) & ((className: "DataStoreOptions") -> DataStoreOptions) & ((className: "DataStoreSetOptions") -> DataStoreSetOptions) & ((className: "Folder") -> Folder) & ((className: "Frame") -> Frame) & ((className: "HingeConstraint") -> HingeConstraint) & ((className: "Humanoid") -> Humanoid) & ((className: "ImageLabel") -> ImageLabel) & ((className: "InputAction") -> InputAction) & ((className: "InputBinding") -> InputBinding) & ((className: "InputContext") -> InputContext) & ((className: "IntValue") -> IntValue) & ((className: "LinearVelocity") -> LinearVelocity) & ((className: "MeshPart") -> MeshPart) & ((className: "Model") -> Model) & ((className: "NumberValue") -> NumberValue) & ((className: "ObjectValue") -> ObjectValue) & ((className: "Part") -> Part) & ((className: "ParticleEmitter") -> ParticleEmitter) & ((className: "PointLight") -> PointLight) & ((className: "RemoteEvent") -> RemoteEvent) & ((className: "RemoteFunction") -> RemoteFunction) & ((className: "RodConstraint") -> RodConstraint) & ((className: "RopeConstraint") -> RopeConstraint) & ((className: "ScreenGui") -> ScreenGui) & ((className: "Sky") -> Sky) & ((className: "Sound") -> Sound) & ((className: "SoundGroup") -> SoundGroup) & ((className: "SpotLight") -> SpotLight) & ((className: "SpringConstraint") -> SpringConstraint) & ((className: "StringValue") -> StringValue) & ((className: "SurfaceAppearance") -> SurfaceAppearance) & ((className: "TextBox") -> TextBox) & ((className: "TextButton") -> TextButton) & ((className: "TextLabel") -> TextLabel) & ((className: "Torque") -> Torque) & ((className: "UICorner") -> UICorner) & ((className: "UIGradient") -> UIGradient) & ((className: "UIListLayout") -> UIListLayout) & ((className: "UIPadding") -> UIPadding) & ((className: "UIStroke") -> UIStroke) & ((className: "VectorForce") -> VectorForce) & ((className: "Weld") -> Weld) & ((className: "WeldConstraint") -> WeldConstraint) & ((className: string) -> Instance),
+    new: ((className: "AlignOrientation") -> AlignOrientation) & ((className: "AlignPosition") -> AlignPosition) & ((className: "AngularVelocity") -> AngularVelocity) & ((className: "Atmosphere") -> Atmosphere) & ((className: "Attachment") -> Attachment) & ((className: "AudioDeviceOutput") -> AudioDeviceOutput) & ((className: "AudioPlayer") -> AudioPlayer) & ((className: "BallSocketConstraint") -> BallSocketConstraint) & ((className: "BillboardGui") -> BillboardGui) & ((className: "BindableEvent") -> BindableEvent) & ((className: "BindableFunction") -> BindableFunction) & ((className: "BloomEffect") -> BloomEffect) & ((className: "BoolValue") -> BoolValue) & ((className: "Camera") -> Camera) & ((className: "ClickDetector") -> ClickDetector) & ((className: "ColorCorrectionEffect") -> ColorCorrectionEffect) & ((className: "ColorGradingEffect") -> ColorGradingEffect) & ((className: "Configuration") -> Configuration) & ((className: "DataStoreGetOptions") -> DataStoreGetOptions) & ((className: "DataStoreIncrementOptions") -> DataStoreIncrementOptions) & ((className: "DataStoreOptions") -> DataStoreOptions) & ((className: "DataStoreSetOptions") -> DataStoreSetOptions) & ((className: "Folder") -> Folder) & ((className: "Frame") -> Frame) & ((className: "HingeConstraint") -> HingeConstraint) & ((className: "Humanoid") -> Humanoid) & ((className: "ImageLabel") -> ImageLabel) & ((className: "InputAction") -> InputAction) & ((className: "InputBinding") -> InputBinding) & ((className: "InputContext") -> InputContext) & ((className: "IntValue") -> IntValue) & ((className: "LinearVelocity") -> LinearVelocity) & ((className: "MeshPart") -> MeshPart) & ((className: "Model") -> Model) & ((className: "NumberValue") -> NumberValue) & ((className: "ObjectValue") -> ObjectValue) & ((className: "Part") -> Part) & ((className: "ParticleEmitter") -> ParticleEmitter) & ((className: "PointLight") -> PointLight) & ((className: "RemoteEvent") -> RemoteEvent) & ((className: "RemoteFunction") -> RemoteFunction) & ((className: "RodConstraint") -> RodConstraint) & ((className: "RopeConstraint") -> RopeConstraint) & ((className: "ScreenGui") -> ScreenGui) & ((className: "Sky") -> Sky) & ((className: "Sound") -> Sound) & ((className: "SoundGroup") -> SoundGroup) & ((className: "SpotLight") -> SpotLight) & ((className: "SpringConstraint") -> SpringConstraint) & ((className: "StringValue") -> StringValue) & ((className: "SurfaceAppearance") -> SurfaceAppearance) & ((className: "TextBox") -> TextBox) & ((className: "TextButton") -> TextButton) & ((className: "TextLabel") -> TextLabel) & ((className: "Torque") -> Torque) & ((className: "UICorner") -> UICorner) & ((className: "UIGradient") -> UIGradient) & ((className: "UIListLayout") -> UIListLayout) & ((className: "UIPadding") -> UIPadding) & ((className: "UIStroke") -> UIStroke) & ((className: "VectorForce") -> VectorForce) & ((className: "Weld") -> Weld) & ((className: "WeldConstraint") -> WeldConstraint) & ((className: "Wire") -> Wire) & ((className: string) -> Instance),
 }
 
 declare NumberRange: {
@@ -1580,6 +1626,7 @@ declare Enum: {
     AlignType: Enum & { AllAxes: EnumItem, Parallel: EnumItem, Perpendicular: EnumItem, PrimaryAxisLookAt: EnumItem, PrimaryAxisParallel: EnumItem, PrimaryAxisPerpendicular: EnumItem },
     AlphaMode: Enum & { Opaque: EnumItem, Overlay: EnumItem, TintMask: EnumItem, Transparency: EnumItem },
     ApplyStrokeMode: Enum & { Border: EnumItem, Contextual: EnumItem },
+    AssetType: Enum & { AnimatedImage: EnumItem, Animation: EnumItem, Audio: EnumItem, AvatarBackground: EnumItem, BackAccessory: EnumItem, Badge: EnumItem, ClimbAnimation: EnumItem, ComputeFunction: EnumItem, DeathAnimation: EnumItem, Decal: EnumItem, DressSkirtAccessory: EnumItem, DynamicHead: EnumItem, EarAccessory: EnumItem, EmoteAnimation: EnumItem, EyeAccessory: EnumItem, EyeMakeup: EnumItem, EyebrowAccessory: EnumItem, EyelashAccessory: EnumItem, Face: EnumItem, FaceAccessory: EnumItem, FaceMakeup: EnumItem, FallAnimation: EnumItem, FontFamily: EnumItem, FrontAccessory: EnumItem, GamePass: EnumItem, Gear: EnumItem, HairAccessory: EnumItem, Hat: EnumItem, Head: EnumItem, IdleAnimation: EnumItem, Image: EnumItem, JacketAccessory: EnumItem, JumpAnimation: EnumItem, LeftArm: EnumItem, LeftLeg: EnumItem, LeftShoeAccessory: EnumItem, LipMakeup: EnumItem, Lua: EnumItem, Mesh: EnumItem, MeshPart: EnumItem, Model: EnumItem, MoodAnimation: EnumItem, NeckAccessory: EnumItem, Package: EnumItem, Pants: EnumItem, PantsAccessory: EnumItem, Place: EnumItem, Plugin: EnumItem, PoseAnimation: EnumItem, RightArm: EnumItem, RightLeg: EnumItem, RightShoeAccessory: EnumItem, RunAnimation: EnumItem, Shirt: EnumItem, ShirtAccessory: EnumItem, ShortsAccessory: EnumItem, ShoulderAccessory: EnumItem, SpawnEffect: EnumItem, SweaterAccessory: EnumItem, SwimAnimation: EnumItem, TShirt: EnumItem, TShirtAccessory: EnumItem, TextDocument: EnumItem, Torso: EnumItem, Video: EnumItem, WaistAccessory: EnumItem, WalkAnimation: EnumItem },
     AuthorityMode: Enum & { Automatic: EnumItem, Server: EnumItem },
     BorderMode: Enum & { Inset: EnumItem, Middle: EnumItem, Outline: EnumItem },
     CameraType: Enum & { Attach: EnumItem, Custom: EnumItem, Fixed: EnumItem, Follow: EnumItem, Orbital: EnumItem, Scriptable: EnumItem, Track: EnumItem, Watch: EnumItem },
@@ -1598,6 +1645,7 @@ declare Enum: {
     ForceLimitMode: Enum & { Magnitude: EnumItem, PerAxis: EnumItem },
     HorizontalAlignment: Enum & { Center: EnumItem, Left: EnumItem, Right: EnumItem },
     HumanoidStateType: Enum & { Climbing: EnumItem, Dead: EnumItem, FallingDown: EnumItem, Flying: EnumItem, Freefall: EnumItem, GettingUp: EnumItem, Jumping: EnumItem, Landed: EnumItem, None: EnumItem, Physics: EnumItem, PlatformStanding: EnumItem, Ragdoll: EnumItem, Running: EnumItem, RunningNoPhysics: EnumItem, Seated: EnumItem, StrafingNoPhysics: EnumItem, Swimming: EnumItem },
+    InfoType: Enum & { Asset: EnumItem, Bundle: EnumItem, GamePass: EnumItem, Product: EnumItem, Subscription: EnumItem },
     InputActionType: Enum & { Bool: EnumItem, Direction1D: EnumItem, Direction2D: EnumItem, Direction3D: EnumItem },
     KeyCode: Enum & { A: EnumItem, B: EnumItem, BackSlash: EnumItem, Backquote: EnumItem, Backspace: EnumItem, C: EnumItem, CapsLock: EnumItem, Comma: EnumItem, D: EnumItem, Delete: EnumItem, Down: EnumItem, E: EnumItem, Eight: EnumItem, End: EnumItem, Equals: EnumItem, Escape: EnumItem, F: EnumItem, F1: EnumItem, F10: EnumItem, F11: EnumItem, F12: EnumItem, F2: EnumItem, F3: EnumItem, F4: EnumItem, F5: EnumItem, F6: EnumItem, F7: EnumItem, F8: EnumItem, F9: EnumItem, Five: EnumItem, Four: EnumItem, G: EnumItem, H: EnumItem, Home: EnumItem, I: EnumItem, Insert: EnumItem, J: EnumItem, K: EnumItem, L: EnumItem, Left: EnumItem, LeftAlt: EnumItem, LeftBracket: EnumItem, LeftControl: EnumItem, LeftShift: EnumItem, M: EnumItem, Minus: EnumItem, N: EnumItem, Nine: EnumItem, None: EnumItem, O: EnumItem, One: EnumItem, P: EnumItem, PageDown: EnumItem, PageUp: EnumItem, Period: EnumItem, Q: EnumItem, Quote: EnumItem, R: EnumItem, Return: EnumItem, Right: EnumItem, RightAlt: EnumItem, RightBracket: EnumItem, RightControl: EnumItem, RightShift: EnumItem, S: EnumItem, Semicolon: EnumItem, Seven: EnumItem, Six: EnumItem, Slash: EnumItem, Space: EnumItem, T: EnumItem, Tab: EnumItem, Three: EnumItem, Two: EnumItem, U: EnumItem, Unknown: EnumItem, Up: EnumItem, V: EnumItem, W: EnumItem, X: EnumItem, Y: EnumItem, Z: EnumItem, Zero: EnumItem },
     Material: Enum & { Brick: EnumItem, Concrete: EnumItem, Glass: EnumItem, Grass: EnumItem, Metal: EnumItem, Neon: EnumItem, Plastic: EnumItem, Slate: EnumItem, SmoothPlastic: EnumItem, Wood: EnumItem },

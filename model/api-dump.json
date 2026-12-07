@@ -317,6 +317,261 @@
       "creatable": true,
       "members": [
         {
+          "decl": "(pin: string) -> {Wire}",
+          "kind": "Method",
+          "name": "GetConnectedWires",
+          "params": [
+            {
+              "name": "pin",
+              "optional": false,
+              "type": "string"
+            }
+          ],
+          "returns": [
+            {
+              "type": "{Wire}"
+            }
+          ],
+          "summary": "The wires connected at the output's pin, read at once; a pin nobody has answers an empty table (measured)."
+        },
+        {
+          "decl": "() -> {string}",
+          "kind": "Method",
+          "name": "GetInputPins",
+          "params": [],
+          "returns": [
+            {
+              "type": "{string}"
+            }
+          ],
+          "summary": "The pins a wire's TargetName may take into the output: Input (measured)."
+        },
+        {
+          "decl": "() -> {string}",
+          "kind": "Method",
+          "name": "GetOutputPins",
+          "params": [],
+          "returns": [
+            {
+              "type": "{string}"
+            }
+          ],
+          "summary": "The pins a wire's SourceName may take out of the output: none (measured)."
+        },
+        {
+          "decl": "BVScriptSignal<boolean, string, Instance, Instance>",
+          "kind": "Signal",
+          "name": "WiringChanged",
+          "payloads": [
+            "boolean",
+            "string",
+            "Instance",
+            "Instance"
+          ],
+          "summary": "Fires (connected, pin, wire, instance) when a wire at the output's pin starts or stops connecting, instance the wire's other end — a destroyed one too — deferred (measured); here, the frame after the change."
+        }
+      ],
+      "name": "AudioDeviceOutput",
+      "parent": "Instance",
+      "summary": "Where a stream wired into its one Input pin is heard. Its Player is not built: it would be heard by everyone."
+    },
+    {
+      "creatable": true,
+      "members": [
+        {
+          "decl": "string",
+          "kind": "ReadWrite",
+          "name": "Asset",
+          "summary": "The file the player plays, as a local asset path; \"\" names none. One value with AssetId (measured: a write of either reads back under both); a number written is taken as its text (measured)."
+        },
+        {
+          "decl": "string",
+          "kind": "ReadWrite",
+          "name": "AssetId",
+          "summary": "Deprecated: Asset under its retired name, one value with it.",
+          "tags": [
+            "Deprecated"
+          ]
+        },
+        {
+          "decl": "boolean",
+          "kind": "ReadWrite",
+          "name": "AutoLoad",
+          "summary": "Whether the file loads as soon as Asset names it; off, it loads at the first Play, and turned off on a loaded player it stays loaded (measured). True by default."
+        },
+        {
+          "decl": "boolean",
+          "kind": "ReadWrite",
+          "name": "AutoPlay",
+          "summary": "Whether the player starts as it enters the data model the first time — made by a script and parented, or spawned from the place — once ready, as a Play does; read at the entry, so set after it, even in the same slice, nothing starts, and a player taken out and put back starts nothing (measured). One that arrives over the wire starts nothing on that end. False by default."
+        },
+        {
+          "decl": "BVScriptSignal",
+          "kind": "Signal",
+          "name": "Ended",
+          "payloads": [],
+          "summary": "Fires (with no arguments) when a pass ends at the playback span's end, the playhead back at 0 and IsPlaying false — on every end, a server's included (measured); never on Stop and never while Looping."
+        },
+        {
+          "decl": "(pin: string) -> {Wire}",
+          "kind": "Method",
+          "name": "GetConnectedWires",
+          "params": [
+            {
+              "name": "pin",
+              "optional": false,
+              "type": "string"
+            }
+          ],
+          "returns": [
+            {
+              "type": "{Wire}"
+            }
+          ],
+          "summary": "The wires connected at the player's pin, read at once; a pin nobody has answers an empty table (measured)."
+        },
+        {
+          "decl": "() -> {string}",
+          "kind": "Method",
+          "name": "GetInputPins",
+          "params": [],
+          "returns": [
+            {
+              "type": "{string}"
+            }
+          ],
+          "summary": "The pins a wire's TargetName may take into the player: none (measured)."
+        },
+        {
+          "decl": "() -> {string}",
+          "kind": "Method",
+          "name": "GetOutputPins",
+          "params": [],
+          "returns": [
+            {
+              "type": "{string}"
+            }
+          ],
+          "summary": "The pins a wire's SourceName may take out of the player: Output (measured)."
+        },
+        {
+          "decl": "boolean",
+          "kind": "ReadOnly",
+          "name": "IsPlaying",
+          "summary": "Whether the player plays or waits for its file to: true at once from Play, false from Stop and at the natural end, whose change fires no signal (measured)."
+        },
+        {
+          "decl": "boolean",
+          "kind": "ReadOnly",
+          "name": "IsReady",
+          "summary": "Whether the player's file is loaded: a moment after Asset names a file the engine can read, the player in the data model and AutoLoad on or a Play having asked (measured); false at once when the player leaves the data model or a new Asset is written, the playhead kept (measured); a file no one can read never is."
+        },
+        {
+          "decl": "NumberRange",
+          "kind": "ReadWrite",
+          "name": "LoopRegion",
+          "summary": "The span a looping player repeats, in seconds, inside PlaybackRegion — always in force; the measured fresh range is 0..60000."
+        },
+        {
+          "decl": "BVScriptSignal",
+          "kind": "Signal",
+          "name": "Looped",
+          "payloads": [],
+          "summary": "Fires (with no arguments) each time the playhead wraps to the loop span's start — LoopRegion clipped to PlaybackRegion, the whole track by default — while Looping (measured); never on a TimePosition write that moves it back. Several wraps inside one frame fire once."
+        },
+        {
+          "decl": "boolean",
+          "kind": "ReadWrite",
+          "name": "Looping",
+          "summary": "Whether playback goes on from the loop span's start past its end; false by default."
+        },
+        {
+          "decl": "(atTime: number?) -> number?",
+          "kind": "Method",
+          "name": "Play",
+          "params": [
+            {
+              "name": "atTime",
+              "optional": true,
+              "type": "number?"
+            }
+          ],
+          "returns": [
+            {
+              "type": "number?"
+            }
+          ],
+          "summary": "Plays from wherever TimePosition stands, IsPlaying true at once and returning nil; nothing on a playing player (measured). A player not ready waits, standing. An atTime is refused: on a server as the reference refuses it, on a client because the engine has no mixer time to schedule against."
+        },
+        {
+          "decl": "NumberRange",
+          "kind": "ReadWrite",
+          "name": "PlaybackRegion",
+          "summary": "Where playback starts and ends, in seconds — always in force (the reference has no switch for it); the measured fresh range is 0..60000."
+        },
+        {
+          "decl": "number",
+          "kind": "ReadWrite",
+          "name": "PlaybackSpeed",
+          "summary": "The rate the playhead moves at, a double held on 0..20 (measured: 25 is stored 20, -1 is 0), a NaN stored 0; 1 by default. At 0 the playhead stands, IsPlaying staying true (measured)."
+        },
+        {
+          "decl": "(atTime: number?) -> number?",
+          "kind": "Method",
+          "name": "Stop",
+          "params": [
+            {
+              "name": "atTime",
+              "optional": true,
+              "type": "number?"
+            }
+          ],
+          "returns": [
+            {
+              "type": "number?"
+            }
+          ],
+          "summary": "Stops where TimePosition stands, which stays — Play resumes there — returning nil (measured). An atTime is refused as Play's is."
+        },
+        {
+          "decl": "number",
+          "kind": "ReadOnly",
+          "name": "TimeLength",
+          "summary": "The loaded file's length in seconds, a double read off its header under the host's asset root; 0 while not ready (measured: 0.3322902494331066 for a 0.33 s file)."
+        },
+        {
+          "decl": "number",
+          "kind": "ReadWrite",
+          "name": "TimePosition",
+          "summary": "The playhead, in seconds, a double stored as written while finite (measured: 99 and -5 on a stopped player are stored so); a NaN stores 0, an infinity the largest double of its sign (the engine's rule). 0 by default. It moves while the player plays and is ready; written while playing it seeks; its change signal fires on a write, never from the moving playhead (measured)."
+        },
+        {
+          "decl": "number",
+          "kind": "ReadWrite",
+          "name": "Volume",
+          "summary": "The gain the player's stream leaves its Output pin at, held on 0..10 (measured: 11 is stored 10, -1 is 0); 1 by default. Nothing is heard yet."
+        },
+        {
+          "decl": "BVScriptSignal<boolean, string, Instance, Instance>",
+          "kind": "Signal",
+          "name": "WiringChanged",
+          "payloads": [
+            "boolean",
+            "string",
+            "Instance",
+            "Instance"
+          ],
+          "summary": "Fires (connected, pin, wire, instance) when a wire at one of the player's pins starts or stops connecting, instance the wire's other end — a destroyed one too — deferred (measured); here, the frame after the change."
+        }
+      ],
+      "name": "AudioPlayer",
+      "parent": "Instance",
+      "summary": "Plays a file into its one Output pin, which a Wire carries to another instance's pin. A place keeps it, and the construct carries it; nothing is heard yet."
+    },
+    {
+      "creatable": true,
+      "members": [
+        {
           "decl": "boolean",
           "kind": "ReadOnly",
           "name": "Active",
@@ -4261,6 +4516,28 @@
     },
     {
       "creatable": false,
+      "members": [
+        {
+          "decl": "(sound: Instance) -> ()",
+          "kind": "Method",
+          "name": "PlayLocalSound",
+          "params": [
+            {
+              "name": "sound",
+              "optional": false,
+              "type": "Instance"
+            }
+          ],
+          "returns": [],
+          "summary": "Starts a Sound non-positionally, wherever it lives — storage included. Anything but a Sound instance errors."
+        }
+      ],
+      "name": "SoundService",
+      "parent": "Instance",
+      "summary": "A root of the tree that holds the place's audio objects: its children are saved with the place and replicate, what a client puts there staying its own, and they are data. A LocalScript or a legacy Script under it does not run; a Script whose RunContext is Server or Client does, where it stands. Its own method is non-positional playback: PlayLocalSound starts a Sound wherever it lives, storage included. The service's own properties (the listener, the reverb, the rolloff and doppler scales) are not served."
+    },
+    {
+      "creatable": false,
       "members": [],
       "name": "SpawnLocation",
       "parent": "Part",
@@ -5097,6 +5374,44 @@
       "name": "WeldConstraint",
       "parent": "Instance",
       "summary": "Rigidly binds Part0 to Part1: while Enabled the two parts move as one assembly."
+    },
+    {
+      "creatable": true,
+      "members": [
+        {
+          "decl": "boolean",
+          "kind": "ReadOnly",
+          "name": "Connected",
+          "summary": "Whether the wire carries its stream: the wire and both its ends in the data model, both ends set, alive and apart, SourceName a pin of the source's class and TargetName one of the target's, and no cycle closed among the connected wires (measured) — read at once. Its change signal fires once at a flip (where the reference fires it several times) and not at an end's destroy (measured)."
+        },
+        {
+          "decl": "Instance?",
+          "kind": "ReadWrite",
+          "name": "SourceInstance",
+          "summary": "The instance whose pin the stream leaves, or nil; any instance is taken (the engine's reading: the reference's measured ends were audio classes), a destroyed one staying referenced as TargetInstance's does; nil by default."
+        },
+        {
+          "decl": "string",
+          "kind": "ReadWrite",
+          "name": "SourceName",
+          "summary": "The source's pin the stream leaves by; \"Output\" by default (measured)."
+        },
+        {
+          "decl": "Instance?",
+          "kind": "ReadWrite",
+          "name": "TargetInstance",
+          "summary": "The instance whose pin the stream enters, or nil; any instance is taken (the engine's reading: the reference's measured ends were audio classes), a destroyed one staying referenced (measured: TargetInstance reads the destroyed instance); nil by default."
+        },
+        {
+          "decl": "string",
+          "kind": "ReadWrite",
+          "name": "TargetName",
+          "summary": "The target's pin the stream enters by; \"Input\" by default (measured)."
+        }
+      ],
+      "name": "Wire",
+      "parent": "Instance",
+      "summary": "Carries a stream from its SourceInstance's SourceName pin to its TargetInstance's TargetName pin. A place keeps its ends by id."
     },
     {
       "creatable": false,
@@ -8008,7 +8323,7 @@
           "decl": "number",
           "kind": "ReadOnly",
           "name": "Value",
-          "summary": "The item's numeric value: an engine-internal index, stable within a release but not a reference-engine value — except FontWeight (the reference's 100..900), RenderPriority (its 0..2000, the numbers BindToRenderStep takes) and Font (its 0..51 with Unknown 100, the api dump's)."
+          "summary": "The item's numeric value: an engine-internal index, stable within a release but not a reference-engine value — except FontWeight (the reference's 100..900), RenderPriority (its 0..2000, the numbers BindToRenderStep takes), Font (its 0..51 with Unknown 100, the api dump's) and AssetType (its 1..97 with their gaps, the numbers a product's AssetTypeId carries)."
         }
       ],
       "name": "EnumItem",
@@ -9914,6 +10229,75 @@
       "Border",
       "Contextual"
     ],
+    "AssetType": [
+      "AnimatedImage",
+      "Animation",
+      "Audio",
+      "AvatarBackground",
+      "BackAccessory",
+      "Badge",
+      "ClimbAnimation",
+      "ComputeFunction",
+      "DeathAnimation",
+      "Decal",
+      "DressSkirtAccessory",
+      "DynamicHead",
+      "EarAccessory",
+      "EmoteAnimation",
+      "EyeAccessory",
+      "EyeMakeup",
+      "EyebrowAccessory",
+      "EyelashAccessory",
+      "Face",
+      "FaceAccessory",
+      "FaceMakeup",
+      "FallAnimation",
+      "FontFamily",
+      "FrontAccessory",
+      "GamePass",
+      "Gear",
+      "HairAccessory",
+      "Hat",
+      "Head",
+      "IdleAnimation",
+      "Image",
+      "JacketAccessory",
+      "JumpAnimation",
+      "LeftArm",
+      "LeftLeg",
+      "LeftShoeAccessory",
+      "LipMakeup",
+      "Lua",
+      "Mesh",
+      "MeshPart",
+      "Model",
+      "MoodAnimation",
+      "NeckAccessory",
+      "Package",
+      "Pants",
+      "PantsAccessory",
+      "Place",
+      "Plugin",
+      "PoseAnimation",
+      "RightArm",
+      "RightLeg",
+      "RightShoeAccessory",
+      "RunAnimation",
+      "Shirt",
+      "ShirtAccessory",
+      "ShortsAccessory",
+      "ShoulderAccessory",
+      "SpawnEffect",
+      "SweaterAccessory",
+      "SwimAnimation",
+      "TShirt",
+      "TShirtAccessory",
+      "TextDocument",
+      "Torso",
+      "Video",
+      "WaistAccessory",
+      "WalkAnimation"
+    ],
     "AuthorityMode": [
       "Automatic",
       "Server"
@@ -10107,6 +10491,13 @@
       "Seated",
       "StrafingNoPhysics",
       "Swimming"
+    ],
+    "InfoType": [
+      "Asset",
+      "Bundle",
+      "GamePass",
+      "Product",
+      "Subscription"
     ],
     "InputActionType": [
       "Bool",
@@ -10557,6 +10948,12 @@
           "decl": "Lighting",
           "kind": "ReadOnly",
           "name": "Lighting",
+          "summary": "The service as a field — the same value GetService answers for the name (the reference allows both spellings)."
+        },
+        {
+          "decl": "MarketplaceService",
+          "kind": "ReadOnly",
+          "name": "MarketplaceService",
           "summary": "The service as a field — the same value GetService answers for the name (the reference allows both spellings)."
         },
         {
@@ -11296,56 +11693,6 @@
     {
       "members": [
         {
-          "decl": "string",
-          "kind": "ReadOnly",
-          "name": "ClassName",
-          "summary": "The class name — the first name IsA answers."
-        },
-        {
-          "decl": "(className: string) -> boolean",
-          "kind": "Method",
-          "name": "IsA",
-          "params": [
-            {
-              "name": "className",
-              "optional": false,
-              "type": "string"
-            }
-          ],
-          "returns": [
-            {
-              "type": "boolean"
-            }
-          ],
-          "summary": "The ancestry test: true for the class name, any measured base (the DataModel is a ServiceProvider, a Tween is a TweenBase) and \"Instance\"."
-        },
-        {
-          "decl": "string",
-          "kind": "ReadOnly",
-          "name": "Name",
-          "summary": "The display name: the class name again, except RunService (measured \"Run Service\") and the DataModel, whose Name is the place name (\"Game\" is the recorded stub until the engine carries one)."
-        },
-        {
-          "decl": "(sound: Instance) -> ()",
-          "kind": "Method",
-          "name": "PlayLocalSound",
-          "params": [
-            {
-              "name": "sound",
-              "optional": false,
-              "type": "Instance"
-            }
-          ],
-          "returns": [],
-          "summary": "Starts a Sound non-positionally, wherever it lives — storage included. Anything but a Sound instance errors."
-        }
-      ],
-      "name": "SoundService",
-      "summary": "Non-positional playback: PlayLocalSound starts a Sound wherever it lives, storage included."
-    },
-    {
-      "members": [
-        {
           "decl": "(item: Instance, lifetime: number?) -> ()",
           "kind": "Method",
           "name": "AddItem",
@@ -12061,6 +12408,91 @@
       ],
       "name": "MessagingService",
       "summary": "Topic messages within this server: SubscribeAsync connects a callback to a topic, PublishAsync sends a value to its subscribers, delivered on a later frame as one table { Data, Sent }. The engine runs one server per game, so a publish reaches no other server, and the reference's per-minute limits are not kept. The server's alone: a client side's call raises."
+    },
+    {
+      "members": [
+        {
+          "decl": "string",
+          "kind": "ReadOnly",
+          "name": "ClassName",
+          "summary": "The class name — the first name IsA answers."
+        },
+        {
+          "decl": "(assetId: number, infoType: Enum.InfoType?) -> { [string]: any }",
+          "kind": "Method",
+          "name": "GetProductInfo",
+          "params": [
+            {
+              "name": "assetId",
+              "optional": false,
+              "type": "number"
+            },
+            {
+              "name": "infoType",
+              "optional": true,
+              "type": "Enum.InfoType?"
+            }
+          ],
+          "returns": [
+            {
+              "type": "{ [string]: any }"
+            }
+          ],
+          "summary": "Deprecated: the superseded spelling of GetProductInfoAsync, answered the same way — use GetProductInfoAsync.",
+          "tags": [
+            "Deprecated"
+          ]
+        },
+        {
+          "decl": "(assetId: number, infoType: Enum.InfoType?) -> { [string]: any }",
+          "kind": "Method",
+          "name": "GetProductInfoAsync",
+          "params": [
+            {
+              "name": "assetId",
+              "optional": false,
+              "type": "number"
+            },
+            {
+              "name": "infoType",
+              "optional": true,
+              "type": "Enum.InfoType?"
+            }
+          ],
+          "returns": [
+            {
+              "type": "{ [string]: any }"
+            }
+          ],
+          "summary": "The product information of an asset, a developer product, a pass, a subscription or a bundle, by its id and its Enum.InfoType (Asset by default) — never answered: the engine has no marketplace, so every id above 0 raises `MarketplaceService:getProductInfo() failed because the engine has no marketplace`, in the frame of the reference's failed lookup (`… failed because HTTP 404` for an id that names nothing, measured), at the call where the reference yields first. An id of 0 or less raises `MarketplaceService:GetProductInfo() <id> is not a valid assetId` (measured). The id casts as an int64 (`Unable to cast string to int64`), the type as an Enum.InfoType item, its name or its value (`Unable to cast double to InfoType`), a missing id `Argument 1 missing or nil`."
+        },
+        {
+          "decl": "(className: string) -> boolean",
+          "kind": "Method",
+          "name": "IsA",
+          "params": [
+            {
+              "name": "className",
+              "optional": false,
+              "type": "string"
+            }
+          ],
+          "returns": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "summary": "The ancestry test: true for the class name, any measured base (the DataModel is a ServiceProvider, a Tween is a TweenBase) and \"Instance\"."
+        },
+        {
+          "decl": "string",
+          "kind": "ReadOnly",
+          "name": "Name",
+          "summary": "The display name: the class name again, except RunService (measured \"Run Service\") and the DataModel, whose Name is the place name (\"Game\" is the recorded stub until the engine carries one)."
+        }
+      ],
+      "name": "MarketplaceService",
+      "summary": "The product lookup alone: GetProductInfoAsync (and its deprecated spelling GetProductInfo) casts its arguments as the engine reads them, in the reference's refusal texts where they are measured, and raises for every id — the engine has no marketplace behind it, so a script's pcall around the lookup takes its failure branch, as on a lookup the reference could not serve. Purchases, ownership, receipts and subscriptions are not served. On both sides."
     },
     {
       "members": [],

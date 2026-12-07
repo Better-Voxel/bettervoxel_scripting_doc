@@ -1612,6 +1612,231 @@
     "documentation": "The attachment's world position (parent pose ∘ local). Writing it recomputes the LOCAL position against the current parent (§15).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Attachment.html#worldposition"
   },
+  "@bettervoxel/globaltype/AudioDeviceOutput": {
+    "documentation": "Where a stream wired into its one Input pin is heard. Its Player is not built: it would be heard by everyone.",
+    "keys": {
+      "GetConnectedWires": "@bettervoxel/globaltype/AudioDeviceOutput.GetConnectedWires",
+      "GetInputPins": "@bettervoxel/globaltype/AudioDeviceOutput.GetInputPins",
+      "GetOutputPins": "@bettervoxel/globaltype/AudioDeviceOutput.GetOutputPins",
+      "WiringChanged": "@bettervoxel/globaltype/AudioDeviceOutput.WiringChanged"
+    },
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioDeviceOutput.html"
+  },
+  "@bettervoxel/globaltype/AudioDeviceOutput.GetConnectedWires": {
+    "documentation": "The wires connected at the output's pin, read at once; a pin nobody has answers an empty table (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioDeviceOutput.html#getconnectedwires",
+    "params": [
+      {
+        "documentation": "@bettervoxel/globaltype/AudioDeviceOutput.GetConnectedWires/param/0",
+        "name": "pin"
+      }
+    ],
+    "returns": [
+      "@bettervoxel/globaltype/AudioDeviceOutput.GetConnectedWires/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioDeviceOutput.GetConnectedWires/param/0": {
+    "documentation": "`pin: string`"
+  },
+  "@bettervoxel/globaltype/AudioDeviceOutput.GetConnectedWires/return/0": {
+    "documentation": "`{Wire}`"
+  },
+  "@bettervoxel/globaltype/AudioDeviceOutput.GetInputPins": {
+    "documentation": "The pins a wire's TargetName may take into the output: Input (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioDeviceOutput.html#getinputpins",
+    "params": [],
+    "returns": [
+      "@bettervoxel/globaltype/AudioDeviceOutput.GetInputPins/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioDeviceOutput.GetInputPins/return/0": {
+    "documentation": "`{string}`"
+  },
+  "@bettervoxel/globaltype/AudioDeviceOutput.GetOutputPins": {
+    "documentation": "The pins a wire's SourceName may take out of the output: none (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioDeviceOutput.html#getoutputpins",
+    "params": [],
+    "returns": [
+      "@bettervoxel/globaltype/AudioDeviceOutput.GetOutputPins/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioDeviceOutput.GetOutputPins/return/0": {
+    "documentation": "`{string}`"
+  },
+  "@bettervoxel/globaltype/AudioDeviceOutput.WiringChanged": {
+    "documentation": "Fires (connected, pin, wire, instance) when a wire at the output's pin starts or stops connecting, instance the wire's other end — a destroyed one too — deferred (measured); here, the frame after the change.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioDeviceOutput.html#wiringchanged"
+  },
+  "@bettervoxel/globaltype/AudioPlayer": {
+    "documentation": "Plays a file into its one Output pin, which a Wire carries to another instance's pin. A place keeps it, and the construct carries it; nothing is heard yet.",
+    "keys": {
+      "Asset": "@bettervoxel/globaltype/AudioPlayer.Asset",
+      "AssetId": "@bettervoxel/globaltype/AudioPlayer.AssetId",
+      "AutoLoad": "@bettervoxel/globaltype/AudioPlayer.AutoLoad",
+      "AutoPlay": "@bettervoxel/globaltype/AudioPlayer.AutoPlay",
+      "Ended": "@bettervoxel/globaltype/AudioPlayer.Ended",
+      "GetConnectedWires": "@bettervoxel/globaltype/AudioPlayer.GetConnectedWires",
+      "GetInputPins": "@bettervoxel/globaltype/AudioPlayer.GetInputPins",
+      "GetOutputPins": "@bettervoxel/globaltype/AudioPlayer.GetOutputPins",
+      "IsPlaying": "@bettervoxel/globaltype/AudioPlayer.IsPlaying",
+      "IsReady": "@bettervoxel/globaltype/AudioPlayer.IsReady",
+      "LoopRegion": "@bettervoxel/globaltype/AudioPlayer.LoopRegion",
+      "Looped": "@bettervoxel/globaltype/AudioPlayer.Looped",
+      "Looping": "@bettervoxel/globaltype/AudioPlayer.Looping",
+      "Play": "@bettervoxel/globaltype/AudioPlayer.Play",
+      "PlaybackRegion": "@bettervoxel/globaltype/AudioPlayer.PlaybackRegion",
+      "PlaybackSpeed": "@bettervoxel/globaltype/AudioPlayer.PlaybackSpeed",
+      "Stop": "@bettervoxel/globaltype/AudioPlayer.Stop",
+      "TimeLength": "@bettervoxel/globaltype/AudioPlayer.TimeLength",
+      "TimePosition": "@bettervoxel/globaltype/AudioPlayer.TimePosition",
+      "Volume": "@bettervoxel/globaltype/AudioPlayer.Volume",
+      "WiringChanged": "@bettervoxel/globaltype/AudioPlayer.WiringChanged"
+    },
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.Asset": {
+    "documentation": "The file the player plays, as a local asset path; \"\" names none. One value with AssetId (measured: a write of either reads back under both); a number written is taken as its text (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#asset"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.AssetId": {
+    "documentation": "Deprecated: Asset under its retired name, one value with it.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#assetid"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.AutoLoad": {
+    "documentation": "Whether the file loads as soon as Asset names it; off, it loads at the first Play, and turned off on a loaded player it stays loaded (measured). True by default.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#autoload"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.AutoPlay": {
+    "documentation": "Whether the player starts as it enters the data model the first time — made by a script and parented, or spawned from the place — once ready, as a Play does; read at the entry, so set after it, even in the same slice, nothing starts, and a player taken out and put back starts nothing (measured). One that arrives over the wire starts nothing on that end. False by default.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#autoplay"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.Ended": {
+    "documentation": "Fires (with no arguments) when a pass ends at the playback span's end, the playhead back at 0 and IsPlaying false — on every end, a server's included (measured); never on Stop and never while Looping.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#ended"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.GetConnectedWires": {
+    "documentation": "The wires connected at the player's pin, read at once; a pin nobody has answers an empty table (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#getconnectedwires",
+    "params": [
+      {
+        "documentation": "@bettervoxel/globaltype/AudioPlayer.GetConnectedWires/param/0",
+        "name": "pin"
+      }
+    ],
+    "returns": [
+      "@bettervoxel/globaltype/AudioPlayer.GetConnectedWires/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioPlayer.GetConnectedWires/param/0": {
+    "documentation": "`pin: string`"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.GetConnectedWires/return/0": {
+    "documentation": "`{Wire}`"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.GetInputPins": {
+    "documentation": "The pins a wire's TargetName may take into the player: none (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#getinputpins",
+    "params": [],
+    "returns": [
+      "@bettervoxel/globaltype/AudioPlayer.GetInputPins/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioPlayer.GetInputPins/return/0": {
+    "documentation": "`{string}`"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.GetOutputPins": {
+    "documentation": "The pins a wire's SourceName may take out of the player: Output (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#getoutputpins",
+    "params": [],
+    "returns": [
+      "@bettervoxel/globaltype/AudioPlayer.GetOutputPins/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioPlayer.GetOutputPins/return/0": {
+    "documentation": "`{string}`"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.IsPlaying": {
+    "documentation": "Whether the player plays or waits for its file to: true at once from Play, false from Stop and at the natural end, whose change fires no signal (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#isplaying"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.IsReady": {
+    "documentation": "Whether the player's file is loaded: a moment after Asset names a file the engine can read, the player in the data model and AutoLoad on or a Play having asked (measured); false at once when the player leaves the data model or a new Asset is written, the playhead kept (measured); a file no one can read never is.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#isready"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.LoopRegion": {
+    "documentation": "The span a looping player repeats, in seconds, inside PlaybackRegion — always in force; the measured fresh range is 0..60000.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#loopregion"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.Looped": {
+    "documentation": "Fires (with no arguments) each time the playhead wraps to the loop span's start — LoopRegion clipped to PlaybackRegion, the whole track by default — while Looping (measured); never on a TimePosition write that moves it back. Several wraps inside one frame fire once.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#looped"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.Looping": {
+    "documentation": "Whether playback goes on from the loop span's start past its end; false by default.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#looping"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.Play": {
+    "documentation": "Plays from wherever TimePosition stands, IsPlaying true at once and returning nil; nothing on a playing player (measured). A player not ready waits, standing. An atTime is refused: on a server as the reference refuses it, on a client because the engine has no mixer time to schedule against.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#play",
+    "params": [
+      {
+        "documentation": "@bettervoxel/globaltype/AudioPlayer.Play/param/0",
+        "name": "atTime"
+      }
+    ],
+    "returns": [
+      "@bettervoxel/globaltype/AudioPlayer.Play/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioPlayer.Play/param/0": {
+    "documentation": "`atTime: number?`"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.Play/return/0": {
+    "documentation": "`number?`"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.PlaybackRegion": {
+    "documentation": "Where playback starts and ends, in seconds — always in force (the reference has no switch for it); the measured fresh range is 0..60000.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#playbackregion"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.PlaybackSpeed": {
+    "documentation": "The rate the playhead moves at, a double held on 0..20 (measured: 25 is stored 20, -1 is 0), a NaN stored 0; 1 by default. At 0 the playhead stands, IsPlaying staying true (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#playbackspeed"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.Stop": {
+    "documentation": "Stops where TimePosition stands, which stays — Play resumes there — returning nil (measured). An atTime is refused as Play's is.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#stop",
+    "params": [
+      {
+        "documentation": "@bettervoxel/globaltype/AudioPlayer.Stop/param/0",
+        "name": "atTime"
+      }
+    ],
+    "returns": [
+      "@bettervoxel/globaltype/AudioPlayer.Stop/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioPlayer.Stop/param/0": {
+    "documentation": "`atTime: number?`"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.Stop/return/0": {
+    "documentation": "`number?`"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.TimeLength": {
+    "documentation": "The loaded file's length in seconds, a double read off its header under the host's asset root; 0 while not ready (measured: 0.3322902494331066 for a 0.33 s file).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#timelength"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.TimePosition": {
+    "documentation": "The playhead, in seconds, a double stored as written while finite (measured: 99 and -5 on a stopped player are stored so); a NaN stores 0, an infinity the largest double of its sign (the engine's rule). 0 by default. It moves while the player plays and is ready; written while playing it seeks; its change signal fires on a write, never from the moving playhead (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#timeposition"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.Volume": {
+    "documentation": "The gain the player's stream leaves its Output pin at, held on 0..10 (measured: 11 is stored 10, -1 is 0); 1 by default. Nothing is heard yet.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#volume"
+  },
+  "@bettervoxel/globaltype/AudioPlayer.WiringChanged": {
+    "documentation": "Fires (connected, pin, wire, instance) when a wire at one of the player's pins starts or stops connecting, instance the wire's other end — a destroyed one too — deferred (measured); here, the frame after the change.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioPlayer.html#wiringchanged"
+  },
   "@bettervoxel/globaltype/BVScriptConnection": {
     "documentation": "One registered callback on a signal: Disconnect unregisters it, Connected reads back. Connections die with their creating script.",
     "keys": {
@@ -3720,6 +3945,7 @@
       "IsA": "@bettervoxel/globaltype/DataModel.IsA",
       "JobId": "@bettervoxel/globaltype/DataModel.JobId",
       "Lighting": "@bettervoxel/globaltype/DataModel.Lighting",
+      "MarketplaceService": "@bettervoxel/globaltype/DataModel.MarketplaceService",
       "MessagingService": "@bettervoxel/globaltype/DataModel.MessagingService",
       "Name": "@bettervoxel/globaltype/DataModel.Name",
       "PlaceId": "@bettervoxel/globaltype/DataModel.PlaceId",
@@ -3829,6 +4055,10 @@
   "@bettervoxel/globaltype/DataModel.Lighting": {
     "documentation": "The service as a field — the same value GetService answers for the name (the reference allows both spellings).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/DataModel.html#lighting"
+  },
+  "@bettervoxel/globaltype/DataModel.MarketplaceService": {
+    "documentation": "The service as a field — the same value GetService answers for the name (the reference allows both spellings).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/DataModel.html#marketplaceservice"
   },
   "@bettervoxel/globaltype/DataModel.MessagingService": {
     "documentation": "The service as a field — the same value GetService answers for the name (the reference allows both spellings).",
@@ -5030,7 +5260,7 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/datatypes/EnumItem.html#name"
   },
   "@bettervoxel/globaltype/EnumItem.Value": {
-    "documentation": "The item's numeric value: an engine-internal index, stable within a release but not a reference-engine value — except FontWeight (the reference's 100..900), RenderPriority (its 0..2000, the numbers BindToRenderStep takes) and Font (its 0..51 with Unknown 100, the api dump's).",
+    "documentation": "The item's numeric value: an engine-internal index, stable within a release but not a reference-engine value — except FontWeight (the reference's 100..900), RenderPriority (its 0..2000, the numbers BindToRenderStep takes), Font (its 0..51 with Unknown 100, the api dump's) and AssetType (its 1..97 with their gaps, the numbers a product's AssetTypeId carries).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/datatypes/EnumItem.html#value"
   },
   "@bettervoxel/globaltype/Enums": {
@@ -6711,6 +6941,96 @@
   "@bettervoxel/globaltype/LuaSourceContainer": {
     "documentation": "Anything that holds Luau source: the scripts and modules.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/LuaSourceContainer.html"
+  },
+  "@bettervoxel/globaltype/MarketplaceService": {
+    "documentation": "The product lookup alone: GetProductInfoAsync (and its deprecated spelling GetProductInfo) casts its arguments as the engine reads them, in the reference's refusal texts where they are measured, and raises for every id — the engine has no marketplace behind it, so a script's pcall around the lookup takes its failure branch, as on a lookup the reference could not serve. Purchases, ownership, receipts and subscriptions are not served. On both sides.",
+    "keys": {
+      "ClassName": "@bettervoxel/globaltype/MarketplaceService.ClassName",
+      "GetProductInfo": "@bettervoxel/globaltype/MarketplaceService.GetProductInfo",
+      "GetProductInfoAsync": "@bettervoxel/globaltype/MarketplaceService.GetProductInfoAsync",
+      "IsA": "@bettervoxel/globaltype/MarketplaceService.IsA",
+      "Name": "@bettervoxel/globaltype/MarketplaceService.Name"
+    },
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/MarketplaceService.html"
+  },
+  "@bettervoxel/globaltype/MarketplaceService.ClassName": {
+    "documentation": "The class name — the first name IsA answers.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/MarketplaceService.html#classname"
+  },
+  "@bettervoxel/globaltype/MarketplaceService.GetProductInfo": {
+    "documentation": "Deprecated: the superseded spelling of GetProductInfoAsync, answered the same way — use GetProductInfoAsync.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/MarketplaceService.html#getproductinfo",
+    "params": [
+      {
+        "documentation": "@bettervoxel/globaltype/MarketplaceService.GetProductInfo/param/0",
+        "name": "assetId"
+      },
+      {
+        "documentation": "@bettervoxel/globaltype/MarketplaceService.GetProductInfo/param/1",
+        "name": "infoType"
+      }
+    ],
+    "returns": [
+      "@bettervoxel/globaltype/MarketplaceService.GetProductInfo/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/MarketplaceService.GetProductInfo/param/0": {
+    "documentation": "`assetId: number`"
+  },
+  "@bettervoxel/globaltype/MarketplaceService.GetProductInfo/param/1": {
+    "documentation": "`infoType: Enum.InfoType?`"
+  },
+  "@bettervoxel/globaltype/MarketplaceService.GetProductInfo/return/0": {
+    "documentation": "`{ [string]: any }`"
+  },
+  "@bettervoxel/globaltype/MarketplaceService.GetProductInfoAsync": {
+    "documentation": "The product information of an asset, a developer product, a pass, a subscription or a bundle, by its id and its Enum.InfoType (Asset by default) — never answered: the engine has no marketplace, so every id above 0 raises `MarketplaceService:getProductInfo() failed because the engine has no marketplace`, in the frame of the reference's failed lookup (`… failed because HTTP 404` for an id that names nothing, measured), at the call where the reference yields first. An id of 0 or less raises `MarketplaceService:GetProductInfo() <id> is not a valid assetId` (measured). The id casts as an int64 (`Unable to cast string to int64`), the type as an Enum.InfoType item, its name or its value (`Unable to cast double to InfoType`), a missing id `Argument 1 missing or nil`.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/MarketplaceService.html#getproductinfoasync",
+    "params": [
+      {
+        "documentation": "@bettervoxel/globaltype/MarketplaceService.GetProductInfoAsync/param/0",
+        "name": "assetId"
+      },
+      {
+        "documentation": "@bettervoxel/globaltype/MarketplaceService.GetProductInfoAsync/param/1",
+        "name": "infoType"
+      }
+    ],
+    "returns": [
+      "@bettervoxel/globaltype/MarketplaceService.GetProductInfoAsync/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/MarketplaceService.GetProductInfoAsync/param/0": {
+    "documentation": "`assetId: number`"
+  },
+  "@bettervoxel/globaltype/MarketplaceService.GetProductInfoAsync/param/1": {
+    "documentation": "`infoType: Enum.InfoType?`"
+  },
+  "@bettervoxel/globaltype/MarketplaceService.GetProductInfoAsync/return/0": {
+    "documentation": "`{ [string]: any }`"
+  },
+  "@bettervoxel/globaltype/MarketplaceService.IsA": {
+    "documentation": "The ancestry test: true for the class name, any measured base (the DataModel is a ServiceProvider, a Tween is a TweenBase) and \"Instance\".",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/MarketplaceService.html#isa",
+    "params": [
+      {
+        "documentation": "@bettervoxel/globaltype/MarketplaceService.IsA/param/0",
+        "name": "className"
+      }
+    ],
+    "returns": [
+      "@bettervoxel/globaltype/MarketplaceService.IsA/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/MarketplaceService.IsA/param/0": {
+    "documentation": "`className: string`"
+  },
+  "@bettervoxel/globaltype/MarketplaceService.IsA/return/0": {
+    "documentation": "`boolean`"
+  },
+  "@bettervoxel/globaltype/MarketplaceService.Name": {
+    "documentation": "The display name: the class name again, except RunService (measured \"Run Service\") and the DataModel, whose Name is the place name (\"Game\" is the recorded stub until the engine carries one).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/MarketplaceService.html#name"
   },
   "@bettervoxel/globaltype/MeshPart": {
     "documentation": "A part whose geometry is an imported mesh. Size scales the mesh against its authored MeshSize; collision comes from the baked CollisionFidelity shapes; the mesh reference itself is immutable.",
@@ -8900,45 +9220,15 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/SoundGroup.html#volume"
   },
   "@bettervoxel/globaltype/SoundService": {
-    "documentation": "Non-positional playback: PlayLocalSound starts a Sound wherever it lives, storage included.",
+    "documentation": "A root of the tree that holds the place's audio objects: its children are saved with the place and replicate, what a client puts there staying its own, and they are data. A LocalScript or a legacy Script under it does not run; a Script whose RunContext is Server or Client does, where it stands. Its own method is non-positional playback: PlayLocalSound starts a Sound wherever it lives, storage included. The service's own properties (the listener, the reverb, the rolloff and doppler scales) are not served.",
     "keys": {
-      "ClassName": "@bettervoxel/globaltype/SoundService.ClassName",
-      "IsA": "@bettervoxel/globaltype/SoundService.IsA",
-      "Name": "@bettervoxel/globaltype/SoundService.Name",
       "PlayLocalSound": "@bettervoxel/globaltype/SoundService.PlayLocalSound"
     },
-    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/SoundService.html"
-  },
-  "@bettervoxel/globaltype/SoundService.ClassName": {
-    "documentation": "The class name — the first name IsA answers.",
-    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/SoundService.html#classname"
-  },
-  "@bettervoxel/globaltype/SoundService.IsA": {
-    "documentation": "The ancestry test: true for the class name, any measured base (the DataModel is a ServiceProvider, a Tween is a TweenBase) and \"Instance\".",
-    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/SoundService.html#isa",
-    "params": [
-      {
-        "documentation": "@bettervoxel/globaltype/SoundService.IsA/param/0",
-        "name": "className"
-      }
-    ],
-    "returns": [
-      "@bettervoxel/globaltype/SoundService.IsA/return/0"
-    ]
-  },
-  "@bettervoxel/globaltype/SoundService.IsA/param/0": {
-    "documentation": "`className: string`"
-  },
-  "@bettervoxel/globaltype/SoundService.IsA/return/0": {
-    "documentation": "`boolean`"
-  },
-  "@bettervoxel/globaltype/SoundService.Name": {
-    "documentation": "The display name: the class name again, except RunService (measured \"Run Service\") and the DataModel, whose Name is the place name (\"Game\" is the recorded stub until the engine carries one).",
-    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/SoundService.html#name"
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/SoundService.html"
   },
   "@bettervoxel/globaltype/SoundService.PlayLocalSound": {
     "documentation": "Starts a Sound non-positionally, wherever it lives — storage included. Anything but a Sound instance errors.",
-    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/SoundService.html#playlocalsound",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/SoundService.html#playlocalsound",
     "params": [
       {
         "documentation": "@bettervoxel/globaltype/SoundService.PlayLocalSound/param/0",
@@ -10623,6 +10913,37 @@
   "@bettervoxel/globaltype/WeldConstraint.Part1": {
     "documentation": "The other end of the weld: an Instance or nil.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/WeldConstraint.html#part1"
+  },
+  "@bettervoxel/globaltype/Wire": {
+    "documentation": "Carries a stream from its SourceInstance's SourceName pin to its TargetInstance's TargetName pin. A place keeps its ends by id.",
+    "keys": {
+      "Connected": "@bettervoxel/globaltype/Wire.Connected",
+      "SourceInstance": "@bettervoxel/globaltype/Wire.SourceInstance",
+      "SourceName": "@bettervoxel/globaltype/Wire.SourceName",
+      "TargetInstance": "@bettervoxel/globaltype/Wire.TargetInstance",
+      "TargetName": "@bettervoxel/globaltype/Wire.TargetName"
+    },
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Wire.html"
+  },
+  "@bettervoxel/globaltype/Wire.Connected": {
+    "documentation": "Whether the wire carries its stream: the wire and both its ends in the data model, both ends set, alive and apart, SourceName a pin of the source's class and TargetName one of the target's, and no cycle closed among the connected wires (measured) — read at once. Its change signal fires once at a flip (where the reference fires it several times) and not at an end's destroy (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Wire.html#connected"
+  },
+  "@bettervoxel/globaltype/Wire.SourceInstance": {
+    "documentation": "The instance whose pin the stream leaves, or nil; any instance is taken (the engine's reading: the reference's measured ends were audio classes), a destroyed one staying referenced as TargetInstance's does; nil by default.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Wire.html#sourceinstance"
+  },
+  "@bettervoxel/globaltype/Wire.SourceName": {
+    "documentation": "The source's pin the stream leaves by; \"Output\" by default (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Wire.html#sourcename"
+  },
+  "@bettervoxel/globaltype/Wire.TargetInstance": {
+    "documentation": "The instance whose pin the stream enters, or nil; any instance is taken (the engine's reading: the reference's measured ends were audio classes), a destroyed one staying referenced (measured: TargetInstance reads the destroyed instance); nil by default.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Wire.html#targetinstance"
+  },
+  "@bettervoxel/globaltype/Wire.TargetName": {
+    "documentation": "The target's pin the stream enters by; \"Input\" by default (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Wire.html#targetname"
   },
   "@bettervoxel/globaltype/Workspace": {
     "documentation": "The root every world object lives under — the `workspace` global. A real class with Model ancestry (measured): it answers PrimaryPart, GetPivot and GetBoundingBox like a Model, refuses the part pose surface, and carries the world-level members Gravity and Raycast.",
