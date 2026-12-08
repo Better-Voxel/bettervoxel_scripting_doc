@@ -457,9 +457,11 @@ declare extern type Humanoid extends Instance with
     Health: number
     HealthChanged: BVScriptSignal -- fires (number)
     Jump: boolean
+    JumpHeight: number
     JumpPower: number
     Jumping: BVScriptSignal -- fires (boolean)
     MaxHealth: number
+    MaxSlopeAngle: number
     function Move(self, direction: Vector3, relativeToCamera: boolean?): ()
     MoveDirection: Vector3
     function MoveTo(self, target: Vector3, part: Instance?): ()
@@ -474,6 +476,7 @@ declare extern type Humanoid extends Instance with
     StateChanged: BVScriptSignal -- fires (Enum.HumanoidStateType, Enum.HumanoidStateType)
     function TakeDamage(self, amount: number): ()
     Touched: BVScriptSignal -- fires (Instance, Instance)
+    UseJumpPower: boolean
     WalkSpeed: number
     WalkToPart: Instance?
     WalkToPoint: Vector3

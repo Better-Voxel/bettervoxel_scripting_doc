@@ -5755,7 +5755,7 @@
     "documentation": "`{ Success: boolean, StatusCode: number, StatusMessage: string, Headers: { [string]: string }, Body: string }`"
   },
   "@bettervoxel/globaltype/Humanoid": {
-    "documentation": "A character's brain, a child of the body it drives: Health and MaxHealth with Died and HealthChanged, WalkSpeed and JumpPower, the one-shot Jump, Sit and PlatformStand, MoveTo/Move with MoveDirection, WalkToPoint and MoveToFinished, and the state machine — GetState, StateChanged, Running, Jumping, FreeFalling, Seated, the SetStateEnabled gates. Spawned with every body; Instance.new makes a bodiless one (RootPart nil, state None) that parenting under a body brings alive. Destroying it leaves the body standing, and it never respawns (measured).",
+    "documentation": "A character's brain, a child of the body it drives: Health and MaxHealth with Died and HealthChanged, WalkSpeed and MaxSlopeAngle, the jump's JumpHeight, JumpPower and UseJumpPower, the one-shot Jump, Sit and PlatformStand, MoveTo/Move with MoveDirection, WalkToPoint and MoveToFinished, and the state machine — GetState, StateChanged, Running, Jumping, FreeFalling, Seated, the SetStateEnabled gates. Spawned with every body; Instance.new makes a bodiless one (RootPart nil, state None) that parenting under a body brings alive. Destroying it leaves the body standing, and it never respawns (measured).",
     "keys": {
       "Died": "@bettervoxel/globaltype/Humanoid.Died",
       "DisplayName": "@bettervoxel/globaltype/Humanoid.DisplayName",
@@ -5766,9 +5766,11 @@
       "Health": "@bettervoxel/globaltype/Humanoid.Health",
       "HealthChanged": "@bettervoxel/globaltype/Humanoid.HealthChanged",
       "Jump": "@bettervoxel/globaltype/Humanoid.Jump",
+      "JumpHeight": "@bettervoxel/globaltype/Humanoid.JumpHeight",
       "JumpPower": "@bettervoxel/globaltype/Humanoid.JumpPower",
       "Jumping": "@bettervoxel/globaltype/Humanoid.Jumping",
       "MaxHealth": "@bettervoxel/globaltype/Humanoid.MaxHealth",
+      "MaxSlopeAngle": "@bettervoxel/globaltype/Humanoid.MaxSlopeAngle",
       "Move": "@bettervoxel/globaltype/Humanoid.Move",
       "MoveDirection": "@bettervoxel/globaltype/Humanoid.MoveDirection",
       "MoveTo": "@bettervoxel/globaltype/Humanoid.MoveTo",
@@ -5783,6 +5785,7 @@
       "StateChanged": "@bettervoxel/globaltype/Humanoid.StateChanged",
       "TakeDamage": "@bettervoxel/globaltype/Humanoid.TakeDamage",
       "Touched": "@bettervoxel/globaltype/Humanoid.Touched",
+      "UseJumpPower": "@bettervoxel/globaltype/Humanoid.UseJumpPower",
       "WalkSpeed": "@bettervoxel/globaltype/Humanoid.WalkSpeed",
       "WalkToPart": "@bettervoxel/globaltype/Humanoid.WalkToPart",
       "WalkToPoint": "@bettervoxel/globaltype/Humanoid.WalkToPoint"
@@ -5854,8 +5857,12 @@
     "documentation": "A one-shot jump request: true makes the body take off on its next simulated tick (if grounded and Jumping is enabled) and reads back true until then; a seated humanoid stands up on it.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Humanoid.html#jump"
   },
+  "@bettervoxel/globaltype/Humanoid.JumpHeight": {
+    "documentation": "How high a jump rises, in studs, with UseJumpPower false: the body leaves the ground at √(2 × gravity × JumpHeight), the Workspace's gravity as it stands at the jump (measured: 53.15 studs per second for the default 7.2). With UseJumpPower false, a jump of 0, or under a gravity that does not pull down, is granted at no speed (not measured). A write is floored at 0, with no ceiling (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Humanoid.html#jumpheight"
+  },
   "@bettervoxel/globaltype/Humanoid.JumpPower": {
-    "documentation": "The upward velocity a jump imparts, floored at 0.",
+    "documentation": "The jump's speed under UseJumpPower: the body leaves the ground at 1.06 times it in studs per second, whatever the gravity (measured under the default gravity: 53 for the default 50; under a gravity of 0, or one that pulls up, the body does not come back, not measured). A spawned character's UseJumpPower is false, so its JumpPower moves no jump until a script sets UseJumpPower; the StarterPlayer members that would set it are not built. 50 by default; a write is held to 0 … 1000 (measured).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Humanoid.html#jumppower"
   },
   "@bettervoxel/globaltype/Humanoid.Jumping": {
@@ -5865,6 +5872,10 @@
   "@bettervoxel/globaltype/Humanoid.MaxHealth": {
     "documentation": "The ceiling the Health SETTER clamps to, floored at 0 (math.huge accepted). Lowering it leaves the current Health alone (measured: 100 over a MaxHealth of 50 stays 100) and fires HealthChanged with it.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Humanoid.html#maxhealth"
+  },
+  "@bettervoxel/globaltype/Humanoid.MaxSlopeAngle": {
+    "documentation": "The steepest slope the body walks, in degrees: a slope at the angle is walked, a steeper one is not stood on — the body is stopped at its foot as by a wall and slides down it. 89 by default; a write is held to 0 … 89.9 (measured: 90 and 120 read 89.9, −10 reads 0). However large, a ramp steeper than about 68° is not climbed from flat ground: the body's own reach stops it at the foot (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Humanoid.html#maxslopeangle"
   },
   "@bettervoxel/globaltype/Humanoid.Move": {
     "documentation": "Sets a persistent world-space walk direction: the body keeps walking until the next call, a zero vector stops it, and the length scales the speed (half a unit walks at half WalkSpeed — measured). The relativeToCamera flag is client presentation and is ignored here.",
@@ -5982,6 +5993,10 @@
   "@bettervoxel/globaltype/Humanoid.Touched": {
     "documentation": "Fires (touchingPart, humanoidPart) when a collider starts touching the body this humanoid drives — the toucher, then the one-part body (measured shape, once per contact start, silent at rest — relayed from the body's contacts).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Humanoid.html#touched"
+  },
+  "@bettervoxel/globaltype/Humanoid.UseJumpPower": {
+    "documentation": "Whether a jump leaves by JumpPower (true) or by JumpHeight (false). True on a humanoid Instance.new makes, false on a spawned character's (both measured, the latter what a fresh place's StarterPlayer gives it).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Humanoid.html#usejumppower"
   },
   "@bettervoxel/globaltype/Humanoid.WalkSpeed": {
     "documentation": "The body's walk speed in studs per second, floored at 0 (measured: a negative write reads 0).",

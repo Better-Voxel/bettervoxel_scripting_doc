@@ -2063,8 +2063,14 @@
         {
           "decl": "number",
           "kind": "ReadWrite",
+          "name": "JumpHeight",
+          "summary": "How high a jump rises, in studs, with UseJumpPower false: the body leaves the ground at √(2 × gravity × JumpHeight), the Workspace's gravity as it stands at the jump (measured: 53.15 studs per second for the default 7.2). With UseJumpPower false, a jump of 0, or under a gravity that does not pull down, is granted at no speed (not measured). A write is floored at 0, with no ceiling (measured)."
+        },
+        {
+          "decl": "number",
+          "kind": "ReadWrite",
           "name": "JumpPower",
-          "summary": "The upward velocity a jump imparts, floored at 0."
+          "summary": "The jump's speed under UseJumpPower: the body leaves the ground at 1.06 times it in studs per second, whatever the gravity (measured under the default gravity: 53 for the default 50; under a gravity of 0, or one that pulls up, the body does not come back, not measured). A spawned character's UseJumpPower is false, so its JumpPower moves no jump until a script sets UseJumpPower; the StarterPlayer members that would set it are not built. 50 by default; a write is held to 0 … 1000 (measured)."
         },
         {
           "decl": "BVScriptSignal<boolean>",
@@ -2080,6 +2086,12 @@
           "kind": "ReadWrite",
           "name": "MaxHealth",
           "summary": "The ceiling the Health SETTER clamps to, floored at 0 (math.huge accepted). Lowering it leaves the current Health alone (measured: 100 over a MaxHealth of 50 stays 100) and fires HealthChanged with it."
+        },
+        {
+          "decl": "number",
+          "kind": "ReadWrite",
+          "name": "MaxSlopeAngle",
+          "summary": "The steepest slope the body walks, in degrees: a slope at the angle is walked, a steeper one is not stood on — the body is stopped at its foot as by a wall and slides down it. 89 by default; a write is held to 0 … 89.9 (measured: 90 and 120 read 89.9, −10 reads 0). However large, a ramp steeper than about 68° is not climbed from flat ground: the body's own reach stops it at the foot (measured)."
         },
         {
           "decl": "(direction: Vector3, relativeToCamera: boolean?) -> ()",
@@ -2231,6 +2243,12 @@
           "summary": "Fires (touchingPart, humanoidPart) when a collider starts touching the body this humanoid drives — the toucher, then the one-part body (measured shape, once per contact start, silent at rest — relayed from the body's contacts)."
         },
         {
+          "decl": "boolean",
+          "kind": "ReadWrite",
+          "name": "UseJumpPower",
+          "summary": "Whether a jump leaves by JumpPower (true) or by JumpHeight (false). True on a humanoid Instance.new makes, false on a spawned character's (both measured, the latter what a fresh place's StarterPlayer gives it)."
+        },
+        {
           "decl": "number",
           "kind": "ReadWrite",
           "name": "WalkSpeed",
@@ -2251,7 +2269,7 @@
       ],
       "name": "Humanoid",
       "parent": "Instance",
-      "summary": "A character's brain, a child of the body it drives: Health and MaxHealth with Died and HealthChanged, WalkSpeed and JumpPower, the one-shot Jump, Sit and PlatformStand, MoveTo/Move with MoveDirection, WalkToPoint and MoveToFinished, and the state machine — GetState, StateChanged, Running, Jumping, FreeFalling, Seated, the SetStateEnabled gates. Spawned with every body; Instance.new makes a bodiless one (RootPart nil, state None) that parenting under a body brings alive. Destroying it leaves the body standing, and it never respawns (measured)."
+      "summary": "A character's brain, a child of the body it drives: Health and MaxHealth with Died and HealthChanged, WalkSpeed and MaxSlopeAngle, the jump's JumpHeight, JumpPower and UseJumpPower, the one-shot Jump, Sit and PlatformStand, MoveTo/Move with MoveDirection, WalkToPoint and MoveToFinished, and the state machine — GetState, StateChanged, Running, Jumping, FreeFalling, Seated, the SetStateEnabled gates. Spawned with every body; Instance.new makes a bodiless one (RootPart nil, state None) that parenting under a body brings alive. Destroying it leaves the body standing, and it never respawns (measured)."
     },
     {
       "creatable": true,
