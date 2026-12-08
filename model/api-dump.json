@@ -2430,13 +2430,13 @@
           "decl": "number",
           "kind": "ReadWrite",
           "name": "JumpHeight",
-          "summary": "How high a jump rises, in studs, with UseJumpPower false: the body leaves the ground at √(2 × gravity × JumpHeight), the Workspace's gravity as it stands at the jump (measured: 53.15 studs per second for the default 7.2). With UseJumpPower false, a jump of 0, or under a gravity that does not pull down, is granted at no speed (not measured). A write is floored at 0, with no ceiling (measured)."
+          "summary": "How high a jump rises, in studs, with UseJumpPower false: the body leaves the ground at √(2 × gravity × JumpHeight), the Workspace's gravity as it stands at the jump (measured: 53.15 studs per second for the default 7.2, 37.95 under a gravity of 100, 75.90 under 400). A JumpHeight of 0 takes no jump: the body stays and no state is told (measured) — nor does one under a gravity that does not pull down (not measured). A player's character spawns with StarterPlayer.CharacterJumpHeight. A write is floored at 0, with no ceiling (measured)."
         },
         {
           "decl": "number",
           "kind": "ReadWrite",
           "name": "JumpPower",
-          "summary": "The jump's speed under UseJumpPower: the body leaves the ground at 1.06 times it in studs per second, whatever the gravity (measured under the default gravity: 53 for the default 50; under a gravity of 0, or one that pulls up, the body does not come back, not measured). A spawned character's UseJumpPower is false, so its JumpPower moves no jump until a script sets UseJumpPower; the StarterPlayer members that would set it are not built. 50 by default; a write is held to 0 … 1000 (measured)."
+          "summary": "The jump's speed under UseJumpPower: the body leaves the ground at 1.06 times it in studs per second, whatever the gravity (measured: 53 for the default 50 under 196.2, 100, 400 and 0 — under 0 the body does not come back). A JumpPower of 0 takes no jump: the body stays and no state is told (measured). A player's character spawns with StarterPlayer's CharacterJumpPower and CharacterUseJumpPower — false on a new place, where its JumpPower moves no jump until a script sets UseJumpPower. 50 by default; a write is held to 0 … 1000 (measured)."
         },
         {
           "decl": "BVScriptSignal<boolean>",
@@ -2457,7 +2457,7 @@
           "decl": "number",
           "kind": "ReadWrite",
           "name": "MaxSlopeAngle",
-          "summary": "The steepest slope the body walks, in degrees: a slope at the angle is walked, a steeper one is not stood on — the body is stopped at its foot as by a wall and slides down it. 89 by default; a write is held to 0 … 89.9 (measured: 90 and 120 read 89.9, −10 reads 0). However large, a ramp steeper than about 68° is not climbed from flat ground: the body's own reach stops it at the foot (measured)."
+          "summary": "The steepest slope the body walks, in degrees: a slope at the angle is walked, a steeper one is not stood on — the body is stopped at its foot as by a wall and slides down it. 89 by default; a write is held to 0 … 89.9 (measured: 90 and 120 read 89.9, −10 reads 0); a player's character spawns with StarterPlayer.CharacterMaxSlopeAngle. However large, a ramp steeper than about 68° is not climbed from flat ground: the body's own reach stops it at the foot (measured)."
         },
         {
           "decl": "(direction: Vector3, relativeToCamera: boolean?) -> ()",
@@ -2612,13 +2612,13 @@
           "decl": "boolean",
           "kind": "ReadWrite",
           "name": "UseJumpPower",
-          "summary": "Whether a jump leaves by JumpPower (true) or by JumpHeight (false). True on a humanoid Instance.new makes, false on a spawned character's (both measured, the latter what a fresh place's StarterPlayer gives it)."
+          "summary": "Whether a jump leaves by JumpPower (true) or by JumpHeight (false). True on a humanoid Instance.new makes, whatever StarterPlayer says; a player's character spawns with StarterPlayer.CharacterUseJumpPower, false on a new place (both measured)."
         },
         {
           "decl": "number",
           "kind": "ReadWrite",
           "name": "WalkSpeed",
-          "summary": "The body's walk speed in studs per second, floored at 0 (measured: a negative write reads 0)."
+          "summary": "The body's walk speed in studs per second, held to 0 … 1e6 (measured: a negative write reads 0; the ceiling is the engine's, what the reference makes of an infinite write not measured), a NaN reading 0. 16 by default; a player's character spawns with StarterPlayer.CharacterWalkSpeed."
         },
         {
           "decl": "Instance?",
@@ -11426,6 +11426,12 @@
           "summary": "The service as a field — the same value GetService answers for the name (the reference allows both spellings)."
         },
         {
+          "decl": "StarterPlayer",
+          "kind": "ReadOnly",
+          "name": "StarterPlayer",
+          "summary": "The service as a field — the same value GetService answers for the name (the reference allows both spellings)."
+        },
+        {
           "decl": "StarterPlayerScripts",
           "kind": "ReadOnly",
           "name": "StarterPlayerScripts",
@@ -12904,6 +12910,78 @@
       "summary": "The product lookup alone: GetProductInfoAsync (and its deprecated spelling GetProductInfo) casts its arguments as the engine reads them, in the reference's refusal texts where they are measured, and raises for every id — the engine has no marketplace behind it, so a script's pcall around the lookup takes its failure branch, as on a lookup the reference could not serve. Purchases, ownership, receipts and subscriptions are not served. On both sides."
     },
     {
+      "members": [
+        {
+          "decl": "number",
+          "kind": "ReadWrite",
+          "name": "CharacterJumpHeight",
+          "summary": "The JumpHeight a player's character spawns with, in studs, 7.2 on a new place. Kept as written — −5 reads −5 — and floored at 0 at the spawn (measured). Read at each spawn on the end that spawns characters: a write reaches the next spawn and never a living character."
+        },
+        {
+          "decl": "number",
+          "kind": "ReadWrite",
+          "name": "CharacterJumpPower",
+          "summary": "The JumpPower a player's character spawns with, 50 on a new place. Kept as written — 5000 reads 5000 — and held to the humanoid's 0 … 1000 at the spawn (measured). Read at each spawn on the end that spawns characters: a write reaches the next spawn and never a living character."
+        },
+        {
+          "decl": "number",
+          "kind": "ReadWrite",
+          "name": "CharacterMaxSlopeAngle",
+          "summary": "The MaxSlopeAngle a player's character spawns with, in degrees, 89 on a new place. Kept as written — 120 reads 120 — and held to the humanoid's 0 … 89.9 at the spawn (measured). Read at each spawn on the end that spawns characters: a write reaches the next spawn and never a living character."
+        },
+        {
+          "decl": "boolean",
+          "kind": "ReadWrite",
+          "name": "CharacterUseJumpPower",
+          "summary": "The UseJumpPower a player's character spawns with: whether it jumps by JumpPower (true) or by JumpHeight (false). False on a new place (measured; the reference's docs say true). Read at each spawn on the end that spawns characters: a write reaches the next spawn — a respawn, LoadCharacter — and never a living character. A humanoid Instance.new makes reads true whatever it says."
+        },
+        {
+          "decl": "number",
+          "kind": "ReadWrite",
+          "name": "CharacterWalkSpeed",
+          "summary": "The WalkSpeed a player's character spawns with, in studs a second, 16 on a new place. Kept as written — −3 reads −3 — and floored at 0 at the spawn (measured), held under the humanoid's ceiling of 1e6 there (the engine's; not measured). Read at each spawn on the end that spawns characters: a write reaches the next spawn and never a living character."
+        },
+        {
+          "decl": "string",
+          "kind": "ReadOnly",
+          "name": "ClassName",
+          "summary": "The class name — the first name IsA answers."
+        },
+        {
+          "decl": "(className: string) -> boolean",
+          "kind": "Method",
+          "name": "IsA",
+          "params": [
+            {
+              "name": "className",
+              "optional": false,
+              "type": "string"
+            }
+          ],
+          "returns": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "summary": "The ancestry test: true for the class name, any measured base (the DataModel is a ServiceProvider, a Tween is a TweenBase) and \"Instance\"."
+        },
+        {
+          "decl": "string",
+          "kind": "ReadOnly",
+          "name": "Name",
+          "summary": "The display name: the class name again, except RunService (measured \"Run Service\") and the DataModel, whose Name is the place name (\"Game\" is the recorded stub until the engine carries one)."
+        },
+        {
+          "decl": "StarterPlayerScripts",
+          "kind": "ReadOnly",
+          "name": "StarterPlayerScripts",
+          "summary": "The client scripts' container — the same instance as game.StarterPlayerScripts, which stands under game here: its Parent reads nil, and the service's own FindFirstChild, WaitForChild and GetChildren are not served."
+        }
+      ],
+      "name": "StarterPlayer",
+      "summary": "What each player character's humanoid starts with: CharacterUseJumpPower, CharacterJumpPower, CharacterJumpHeight, CharacterMaxSlopeAngle and CharacterWalkSpeed, kept as written and taken at every spawn through the humanoid's own ranges — a write reaches the next spawn, never a living character. The place file holds them. A server's write is the server's alone: a client reads its own, the place's until one of its scripts writes. StarterPlayerScripts stands under `game` here; the service's field of that name answers it."
+    },
+    {
       "members": [],
       "name": "ReplicatedStorage",
       "summary": "The container whose contents replicate to every client: shared modules and the templates a script clones into the world, which neither draw nor simulate until parented into the Workspace."
@@ -12921,7 +12999,7 @@
     {
       "members": [],
       "name": "StarterPlayerScripts",
-      "summary": "The client scripts' container, directly under `game` here (the reference's sits under StarterPlayer): its contents replicate, and its LocalScripts run on each client."
+      "summary": "The client scripts' container, directly under `game` here (the reference's sits under StarterPlayer, whose field of this name answers it): its contents replicate, and its LocalScripts run on each client."
     }
   ]
 }

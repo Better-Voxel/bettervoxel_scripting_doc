@@ -1512,8 +1512,20 @@ declare extern type MarketplaceService with
     Name: string
 end
 
+declare extern type StarterPlayer with
+    CharacterJumpHeight: number
+    CharacterJumpPower: number
+    CharacterMaxSlopeAngle: number
+    CharacterUseJumpPower: boolean
+    CharacterWalkSpeed: number
+    ClassName: string
+    function IsA(self, className: string): boolean
+    Name: string
+    StarterPlayerScripts: StarterPlayerScripts
+end
+
 declare extern type DataModel with
-    GetService: ((self: DataModel, service: "Workspace") -> Workspace) & ((self: DataModel, service: "Lighting") -> Lighting) & ((self: DataModel, service: "StarterGui") -> StarterGui) & ((self: DataModel, service: "SoundService") -> SoundService) & ((self: DataModel, service: "RunService") -> RunService) & ((self: DataModel, service: "Players") -> Players) & ((self: DataModel, service: "UserInputService") -> UserInputService) & ((self: DataModel, service: "Debris") -> Debris) & ((self: DataModel, service: "TweenService") -> TweenService) & ((self: DataModel, service: "CollectionService") -> CollectionService) & ((self: DataModel, service: "HttpService") -> HttpService) & ((self: DataModel, service: "DataStoreService") -> DataStoreService) & ((self: DataModel, service: "MessagingService") -> MessagingService) & ((self: DataModel, service: "MarketplaceService") -> MarketplaceService) & ((self: DataModel, service: "ReplicatedStorage") -> ReplicatedStorage) & ((self: DataModel, service: "ServerStorage") -> ServerStorage) & ((self: DataModel, service: "ServerScriptService") -> ServerScriptService) & ((self: DataModel, service: "StarterPlayerScripts") -> StarterPlayerScripts) & ((self: DataModel, service: string) -> Instance)
+    GetService: ((self: DataModel, service: "Workspace") -> Workspace) & ((self: DataModel, service: "Lighting") -> Lighting) & ((self: DataModel, service: "StarterGui") -> StarterGui) & ((self: DataModel, service: "SoundService") -> SoundService) & ((self: DataModel, service: "RunService") -> RunService) & ((self: DataModel, service: "Players") -> Players) & ((self: DataModel, service: "UserInputService") -> UserInputService) & ((self: DataModel, service: "Debris") -> Debris) & ((self: DataModel, service: "TweenService") -> TweenService) & ((self: DataModel, service: "CollectionService") -> CollectionService) & ((self: DataModel, service: "HttpService") -> HttpService) & ((self: DataModel, service: "DataStoreService") -> DataStoreService) & ((self: DataModel, service: "MessagingService") -> MessagingService) & ((self: DataModel, service: "MarketplaceService") -> MarketplaceService) & ((self: DataModel, service: "StarterPlayer") -> StarterPlayer) & ((self: DataModel, service: "ReplicatedStorage") -> ReplicatedStorage) & ((self: DataModel, service: "ServerStorage") -> ServerStorage) & ((self: DataModel, service: "ServerScriptService") -> ServerScriptService) & ((self: DataModel, service: "StarterPlayerScripts") -> StarterPlayerScripts) & ((self: DataModel, service: string) -> Instance)
     function BindToClose(self, callback: (reason: EnumItem) -> ()): ()
     ClassName: string
     CollectionService: CollectionService
@@ -1537,6 +1549,7 @@ declare extern type DataModel with
     ServerStorage: ServerStorage
     SoundService: SoundService
     StarterGui: StarterGui
+    StarterPlayer: StarterPlayer
     StarterPlayerScripts: StarterPlayerScripts
     TweenService: TweenService
     UserInputService: UserInputService

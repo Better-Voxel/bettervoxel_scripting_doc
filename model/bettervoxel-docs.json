@@ -4298,6 +4298,7 @@
       "ServerStorage": "@bettervoxel/globaltype/DataModel.ServerStorage",
       "SoundService": "@bettervoxel/globaltype/DataModel.SoundService",
       "StarterGui": "@bettervoxel/globaltype/DataModel.StarterGui",
+      "StarterPlayer": "@bettervoxel/globaltype/DataModel.StarterPlayer",
       "StarterPlayerScripts": "@bettervoxel/globaltype/DataModel.StarterPlayerScripts",
       "TweenService": "@bettervoxel/globaltype/DataModel.TweenService",
       "UserInputService": "@bettervoxel/globaltype/DataModel.UserInputService",
@@ -4441,6 +4442,10 @@
   "@bettervoxel/globaltype/DataModel.StarterGui": {
     "documentation": "The service as a field — the same value GetService answers for the name (the reference allows both spellings).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/DataModel.html#startergui"
+  },
+  "@bettervoxel/globaltype/DataModel.StarterPlayer": {
+    "documentation": "The service as a field — the same value GetService answers for the name (the reference allows both spellings).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/DataModel.html#starterplayer"
   },
   "@bettervoxel/globaltype/DataModel.StarterPlayerScripts": {
     "documentation": "The service as a field — the same value GetService answers for the name (the reference allows both spellings).",
@@ -6200,11 +6205,11 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Humanoid.html#jump"
   },
   "@bettervoxel/globaltype/Humanoid.JumpHeight": {
-    "documentation": "How high a jump rises, in studs, with UseJumpPower false: the body leaves the ground at √(2 × gravity × JumpHeight), the Workspace's gravity as it stands at the jump (measured: 53.15 studs per second for the default 7.2). With UseJumpPower false, a jump of 0, or under a gravity that does not pull down, is granted at no speed (not measured). A write is floored at 0, with no ceiling (measured).",
+    "documentation": "How high a jump rises, in studs, with UseJumpPower false: the body leaves the ground at √(2 × gravity × JumpHeight), the Workspace's gravity as it stands at the jump (measured: 53.15 studs per second for the default 7.2, 37.95 under a gravity of 100, 75.90 under 400). A JumpHeight of 0 takes no jump: the body stays and no state is told (measured) — nor does one under a gravity that does not pull down (not measured). A player's character spawns with StarterPlayer.CharacterJumpHeight. A write is floored at 0, with no ceiling (measured).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Humanoid.html#jumpheight"
   },
   "@bettervoxel/globaltype/Humanoid.JumpPower": {
-    "documentation": "The jump's speed under UseJumpPower: the body leaves the ground at 1.06 times it in studs per second, whatever the gravity (measured under the default gravity: 53 for the default 50; under a gravity of 0, or one that pulls up, the body does not come back, not measured). A spawned character's UseJumpPower is false, so its JumpPower moves no jump until a script sets UseJumpPower; the StarterPlayer members that would set it are not built. 50 by default; a write is held to 0 … 1000 (measured).",
+    "documentation": "The jump's speed under UseJumpPower: the body leaves the ground at 1.06 times it in studs per second, whatever the gravity (measured: 53 for the default 50 under 196.2, 100, 400 and 0 — under 0 the body does not come back). A JumpPower of 0 takes no jump: the body stays and no state is told (measured). A player's character spawns with StarterPlayer's CharacterJumpPower and CharacterUseJumpPower — false on a new place, where its JumpPower moves no jump until a script sets UseJumpPower. 50 by default; a write is held to 0 … 1000 (measured).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Humanoid.html#jumppower"
   },
   "@bettervoxel/globaltype/Humanoid.Jumping": {
@@ -6216,7 +6221,7 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Humanoid.html#maxhealth"
   },
   "@bettervoxel/globaltype/Humanoid.MaxSlopeAngle": {
-    "documentation": "The steepest slope the body walks, in degrees: a slope at the angle is walked, a steeper one is not stood on — the body is stopped at its foot as by a wall and slides down it. 89 by default; a write is held to 0 … 89.9 (measured: 90 and 120 read 89.9, −10 reads 0). However large, a ramp steeper than about 68° is not climbed from flat ground: the body's own reach stops it at the foot (measured).",
+    "documentation": "The steepest slope the body walks, in degrees: a slope at the angle is walked, a steeper one is not stood on — the body is stopped at its foot as by a wall and slides down it. 89 by default; a write is held to 0 … 89.9 (measured: 90 and 120 read 89.9, −10 reads 0); a player's character spawns with StarterPlayer.CharacterMaxSlopeAngle. However large, a ramp steeper than about 68° is not climbed from flat ground: the body's own reach stops it at the foot (measured).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Humanoid.html#maxslopeangle"
   },
   "@bettervoxel/globaltype/Humanoid.Move": {
@@ -6337,11 +6342,11 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Humanoid.html#touched"
   },
   "@bettervoxel/globaltype/Humanoid.UseJumpPower": {
-    "documentation": "Whether a jump leaves by JumpPower (true) or by JumpHeight (false). True on a humanoid Instance.new makes, false on a spawned character's (both measured, the latter what a fresh place's StarterPlayer gives it).",
+    "documentation": "Whether a jump leaves by JumpPower (true) or by JumpHeight (false). True on a humanoid Instance.new makes, whatever StarterPlayer says; a player's character spawns with StarterPlayer.CharacterUseJumpPower, false on a new place (both measured).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Humanoid.html#usejumppower"
   },
   "@bettervoxel/globaltype/Humanoid.WalkSpeed": {
-    "documentation": "The body's walk speed in studs per second, floored at 0 (measured: a negative write reads 0).",
+    "documentation": "The body's walk speed in studs per second, held to 0 … 1e6 (measured: a negative write reads 0; the ceiling is the engine's, what the reference makes of an infinite write not measured), a NaN reading 0. 16 by default; a player's character spawns with StarterPlayer.CharacterWalkSpeed.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Humanoid.html#walkspeed"
   },
   "@bettervoxel/globaltype/Humanoid.WalkToPart": {
@@ -9736,8 +9741,74 @@
     "documentation": "Whether the editor draws StarterGui's UI in its edit view, as the place's starting screen: true by default. A run draws each player's copies whatever this says. Saved with the place, not replicated; a change fires Changed and its property signal.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/StarterGui.html#showdevelopmentgui"
   },
+  "@bettervoxel/globaltype/StarterPlayer": {
+    "documentation": "What each player character's humanoid starts with: CharacterUseJumpPower, CharacterJumpPower, CharacterJumpHeight, CharacterMaxSlopeAngle and CharacterWalkSpeed, kept as written and taken at every spawn through the humanoid's own ranges — a write reaches the next spawn, never a living character. The place file holds them. A server's write is the server's alone: a client reads its own, the place's until one of its scripts writes. StarterPlayerScripts stands under `game` here; the service's field of that name answers it.",
+    "keys": {
+      "CharacterJumpHeight": "@bettervoxel/globaltype/StarterPlayer.CharacterJumpHeight",
+      "CharacterJumpPower": "@bettervoxel/globaltype/StarterPlayer.CharacterJumpPower",
+      "CharacterMaxSlopeAngle": "@bettervoxel/globaltype/StarterPlayer.CharacterMaxSlopeAngle",
+      "CharacterUseJumpPower": "@bettervoxel/globaltype/StarterPlayer.CharacterUseJumpPower",
+      "CharacterWalkSpeed": "@bettervoxel/globaltype/StarterPlayer.CharacterWalkSpeed",
+      "ClassName": "@bettervoxel/globaltype/StarterPlayer.ClassName",
+      "IsA": "@bettervoxel/globaltype/StarterPlayer.IsA",
+      "Name": "@bettervoxel/globaltype/StarterPlayer.Name",
+      "StarterPlayerScripts": "@bettervoxel/globaltype/StarterPlayer.StarterPlayerScripts"
+    },
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/StarterPlayer.html"
+  },
+  "@bettervoxel/globaltype/StarterPlayer.CharacterJumpHeight": {
+    "documentation": "The JumpHeight a player's character spawns with, in studs, 7.2 on a new place. Kept as written — −5 reads −5 — and floored at 0 at the spawn (measured). Read at each spawn on the end that spawns characters: a write reaches the next spawn and never a living character.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/StarterPlayer.html#characterjumpheight"
+  },
+  "@bettervoxel/globaltype/StarterPlayer.CharacterJumpPower": {
+    "documentation": "The JumpPower a player's character spawns with, 50 on a new place. Kept as written — 5000 reads 5000 — and held to the humanoid's 0 … 1000 at the spawn (measured). Read at each spawn on the end that spawns characters: a write reaches the next spawn and never a living character.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/StarterPlayer.html#characterjumppower"
+  },
+  "@bettervoxel/globaltype/StarterPlayer.CharacterMaxSlopeAngle": {
+    "documentation": "The MaxSlopeAngle a player's character spawns with, in degrees, 89 on a new place. Kept as written — 120 reads 120 — and held to the humanoid's 0 … 89.9 at the spawn (measured). Read at each spawn on the end that spawns characters: a write reaches the next spawn and never a living character.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/StarterPlayer.html#charactermaxslopeangle"
+  },
+  "@bettervoxel/globaltype/StarterPlayer.CharacterUseJumpPower": {
+    "documentation": "The UseJumpPower a player's character spawns with: whether it jumps by JumpPower (true) or by JumpHeight (false). False on a new place (measured; the reference's docs say true). Read at each spawn on the end that spawns characters: a write reaches the next spawn — a respawn, LoadCharacter — and never a living character. A humanoid Instance.new makes reads true whatever it says.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/StarterPlayer.html#characterusejumppower"
+  },
+  "@bettervoxel/globaltype/StarterPlayer.CharacterWalkSpeed": {
+    "documentation": "The WalkSpeed a player's character spawns with, in studs a second, 16 on a new place. Kept as written — −3 reads −3 — and floored at 0 at the spawn (measured), held under the humanoid's ceiling of 1e6 there (the engine's; not measured). Read at each spawn on the end that spawns characters: a write reaches the next spawn and never a living character.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/StarterPlayer.html#characterwalkspeed"
+  },
+  "@bettervoxel/globaltype/StarterPlayer.ClassName": {
+    "documentation": "The class name — the first name IsA answers.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/StarterPlayer.html#classname"
+  },
+  "@bettervoxel/globaltype/StarterPlayer.IsA": {
+    "documentation": "The ancestry test: true for the class name, any measured base (the DataModel is a ServiceProvider, a Tween is a TweenBase) and \"Instance\".",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/StarterPlayer.html#isa",
+    "params": [
+      {
+        "documentation": "@bettervoxel/globaltype/StarterPlayer.IsA/param/0",
+        "name": "className"
+      }
+    ],
+    "returns": [
+      "@bettervoxel/globaltype/StarterPlayer.IsA/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/StarterPlayer.IsA/param/0": {
+    "documentation": "`className: string`"
+  },
+  "@bettervoxel/globaltype/StarterPlayer.IsA/return/0": {
+    "documentation": "`boolean`"
+  },
+  "@bettervoxel/globaltype/StarterPlayer.Name": {
+    "documentation": "The display name: the class name again, except RunService (measured \"Run Service\") and the DataModel, whose Name is the place name (\"Game\" is the recorded stub until the engine carries one).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/StarterPlayer.html#name"
+  },
+  "@bettervoxel/globaltype/StarterPlayer.StarterPlayerScripts": {
+    "documentation": "The client scripts' container — the same instance as game.StarterPlayerScripts, which stands under game here: its Parent reads nil, and the service's own FindFirstChild, WaitForChild and GetChildren are not served.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/StarterPlayer.html#starterplayerscripts"
+  },
   "@bettervoxel/globaltype/StarterPlayerScripts": {
-    "documentation": "The client scripts' container, directly under `game` here (the reference's sits under StarterPlayer): its contents replicate, and its LocalScripts run on each client.",
+    "documentation": "The client scripts' container, directly under `game` here (the reference's sits under StarterPlayer, whose field of this name answers it): its contents replicate, and its LocalScripts run on each client.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/StarterPlayerScripts.html"
   },
   "@bettervoxel/globaltype/StringValue": {
