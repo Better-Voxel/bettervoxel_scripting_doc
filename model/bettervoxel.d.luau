@@ -353,6 +353,44 @@ declare extern type AudioDeviceOutput extends Instance with
     WiringChanged: BVScriptSignal -- fires (boolean, string, Instance, Instance)
 end
 
+declare extern type AudioEmitter extends Instance with
+    AcousticSimulationEnabled: boolean
+    AudioInteractionGroup: string
+    DistanceAttenuationBounds: NumberRange
+    DistanceAttenuationMode: EnumItem
+    function GetAngleAttenuation(self): {[number]: number}
+    function GetAudibilityFor(self, listener: AudioListener?): number
+    function GetConnectedWires(self, pin: string): {Wire}
+    function GetDistanceAttenuation(self): {[number]: number}
+    function GetInputPins(self): {string}
+    function GetInteractingListeners(self): {AudioListener}
+    function GetOutputPins(self): {string}
+    PositionInstance: Instance?
+    PositionType: EnumItem
+    function SetAngleAttenuation(self, curve: {[number]: number}?): ()
+    function SetDistanceAttenuation(self, curve: {[number]: number}?): ()
+    SimulationFidelity: EnumItem -- deprecated
+    WiringChanged: BVScriptSignal -- fires (boolean, string, Instance, Instance)
+end
+
+declare extern type AudioListener extends Instance with
+    AcousticSimulationEnabled: boolean
+    AudioInteractionGroup: string
+    function GetAngleAttenuation(self): {[number]: number}
+    function GetAudibilityFor(self, emitter: AudioEmitter?): number
+    function GetConnectedWires(self, pin: string): {Wire}
+    function GetDistanceAttenuation(self): {[number]: number}
+    function GetInputPins(self): {string}
+    function GetInteractingEmitters(self): {AudioEmitter}
+    function GetOutputPins(self): {string}
+    PositionInstance: Instance?
+    PositionType: EnumItem
+    function SetAngleAttenuation(self, curve: {[number]: number}?): ()
+    function SetDistanceAttenuation(self, curve: {[number]: number}?): ()
+    SimulationFidelity: EnumItem -- deprecated
+    WiringChanged: BVScriptSignal -- fires (boolean, string, Instance, Instance)
+end
+
 declare extern type AudioPlayer extends Instance with
     Asset: string
     AssetId: string -- deprecated
@@ -1559,7 +1597,7 @@ declare Font: {
 }
 
 declare Instance: {
-    new: ((className: "AlignOrientation") -> AlignOrientation) & ((className: "AlignPosition") -> AlignPosition) & ((className: "AngularVelocity") -> AngularVelocity) & ((className: "Atmosphere") -> Atmosphere) & ((className: "Attachment") -> Attachment) & ((className: "AudioDeviceOutput") -> AudioDeviceOutput) & ((className: "AudioPlayer") -> AudioPlayer) & ((className: "BallSocketConstraint") -> BallSocketConstraint) & ((className: "BillboardGui") -> BillboardGui) & ((className: "BindableEvent") -> BindableEvent) & ((className: "BindableFunction") -> BindableFunction) & ((className: "BloomEffect") -> BloomEffect) & ((className: "BoolValue") -> BoolValue) & ((className: "Camera") -> Camera) & ((className: "ClickDetector") -> ClickDetector) & ((className: "ColorCorrectionEffect") -> ColorCorrectionEffect) & ((className: "ColorGradingEffect") -> ColorGradingEffect) & ((className: "Configuration") -> Configuration) & ((className: "DataStoreGetOptions") -> DataStoreGetOptions) & ((className: "DataStoreIncrementOptions") -> DataStoreIncrementOptions) & ((className: "DataStoreOptions") -> DataStoreOptions) & ((className: "DataStoreSetOptions") -> DataStoreSetOptions) & ((className: "Folder") -> Folder) & ((className: "Frame") -> Frame) & ((className: "HingeConstraint") -> HingeConstraint) & ((className: "Humanoid") -> Humanoid) & ((className: "ImageLabel") -> ImageLabel) & ((className: "InputAction") -> InputAction) & ((className: "InputBinding") -> InputBinding) & ((className: "InputContext") -> InputContext) & ((className: "IntValue") -> IntValue) & ((className: "LinearVelocity") -> LinearVelocity) & ((className: "MeshPart") -> MeshPart) & ((className: "Model") -> Model) & ((className: "NumberValue") -> NumberValue) & ((className: "ObjectValue") -> ObjectValue) & ((className: "Part") -> Part) & ((className: "ParticleEmitter") -> ParticleEmitter) & ((className: "PointLight") -> PointLight) & ((className: "RemoteEvent") -> RemoteEvent) & ((className: "RemoteFunction") -> RemoteFunction) & ((className: "RodConstraint") -> RodConstraint) & ((className: "RopeConstraint") -> RopeConstraint) & ((className: "ScreenGui") -> ScreenGui) & ((className: "Sky") -> Sky) & ((className: "Sound") -> Sound) & ((className: "SoundGroup") -> SoundGroup) & ((className: "SpotLight") -> SpotLight) & ((className: "SpringConstraint") -> SpringConstraint) & ((className: "StringValue") -> StringValue) & ((className: "SurfaceAppearance") -> SurfaceAppearance) & ((className: "TextBox") -> TextBox) & ((className: "TextButton") -> TextButton) & ((className: "TextLabel") -> TextLabel) & ((className: "Torque") -> Torque) & ((className: "UICorner") -> UICorner) & ((className: "UIGradient") -> UIGradient) & ((className: "UIListLayout") -> UIListLayout) & ((className: "UIPadding") -> UIPadding) & ((className: "UIStroke") -> UIStroke) & ((className: "VectorForce") -> VectorForce) & ((className: "Weld") -> Weld) & ((className: "WeldConstraint") -> WeldConstraint) & ((className: "Wire") -> Wire) & ((className: string) -> Instance),
+    new: ((className: "AlignOrientation") -> AlignOrientation) & ((className: "AlignPosition") -> AlignPosition) & ((className: "AngularVelocity") -> AngularVelocity) & ((className: "Atmosphere") -> Atmosphere) & ((className: "Attachment") -> Attachment) & ((className: "AudioDeviceOutput") -> AudioDeviceOutput) & ((className: "AudioEmitter") -> AudioEmitter) & ((className: "AudioListener") -> AudioListener) & ((className: "AudioPlayer") -> AudioPlayer) & ((className: "BallSocketConstraint") -> BallSocketConstraint) & ((className: "BillboardGui") -> BillboardGui) & ((className: "BindableEvent") -> BindableEvent) & ((className: "BindableFunction") -> BindableFunction) & ((className: "BloomEffect") -> BloomEffect) & ((className: "BoolValue") -> BoolValue) & ((className: "Camera") -> Camera) & ((className: "ClickDetector") -> ClickDetector) & ((className: "ColorCorrectionEffect") -> ColorCorrectionEffect) & ((className: "ColorGradingEffect") -> ColorGradingEffect) & ((className: "Configuration") -> Configuration) & ((className: "DataStoreGetOptions") -> DataStoreGetOptions) & ((className: "DataStoreIncrementOptions") -> DataStoreIncrementOptions) & ((className: "DataStoreOptions") -> DataStoreOptions) & ((className: "DataStoreSetOptions") -> DataStoreSetOptions) & ((className: "Folder") -> Folder) & ((className: "Frame") -> Frame) & ((className: "HingeConstraint") -> HingeConstraint) & ((className: "Humanoid") -> Humanoid) & ((className: "ImageLabel") -> ImageLabel) & ((className: "InputAction") -> InputAction) & ((className: "InputBinding") -> InputBinding) & ((className: "InputContext") -> InputContext) & ((className: "IntValue") -> IntValue) & ((className: "LinearVelocity") -> LinearVelocity) & ((className: "MeshPart") -> MeshPart) & ((className: "Model") -> Model) & ((className: "NumberValue") -> NumberValue) & ((className: "ObjectValue") -> ObjectValue) & ((className: "Part") -> Part) & ((className: "ParticleEmitter") -> ParticleEmitter) & ((className: "PointLight") -> PointLight) & ((className: "RemoteEvent") -> RemoteEvent) & ((className: "RemoteFunction") -> RemoteFunction) & ((className: "RodConstraint") -> RodConstraint) & ((className: "RopeConstraint") -> RopeConstraint) & ((className: "ScreenGui") -> ScreenGui) & ((className: "Sky") -> Sky) & ((className: "Sound") -> Sound) & ((className: "SoundGroup") -> SoundGroup) & ((className: "SpotLight") -> SpotLight) & ((className: "SpringConstraint") -> SpringConstraint) & ((className: "StringValue") -> StringValue) & ((className: "SurfaceAppearance") -> SurfaceAppearance) & ((className: "TextBox") -> TextBox) & ((className: "TextButton") -> TextButton) & ((className: "TextLabel") -> TextLabel) & ((className: "Torque") -> Torque) & ((className: "UICorner") -> UICorner) & ((className: "UIGradient") -> UIGradient) & ((className: "UIListLayout") -> UIListLayout) & ((className: "UIPadding") -> UIPadding) & ((className: "UIStroke") -> UIStroke) & ((className: "VectorForce") -> VectorForce) & ((className: "Weld") -> Weld) & ((className: "WeldConstraint") -> WeldConstraint) & ((className: "Wire") -> Wire) & ((className: string) -> Instance),
 }
 
 declare NumberRange: {
@@ -1631,6 +1669,7 @@ declare Enum: {
     AlphaMode: Enum & { Opaque: EnumItem, Overlay: EnumItem, TintMask: EnumItem, Transparency: EnumItem },
     ApplyStrokeMode: Enum & { Border: EnumItem, Contextual: EnumItem },
     AssetType: Enum & { AnimatedImage: EnumItem, Animation: EnumItem, Audio: EnumItem, AvatarBackground: EnumItem, BackAccessory: EnumItem, Badge: EnumItem, ClimbAnimation: EnumItem, ComputeFunction: EnumItem, DeathAnimation: EnumItem, Decal: EnumItem, DressSkirtAccessory: EnumItem, DynamicHead: EnumItem, EarAccessory: EnumItem, EmoteAnimation: EnumItem, EyeAccessory: EnumItem, EyeMakeup: EnumItem, EyebrowAccessory: EnumItem, EyelashAccessory: EnumItem, Face: EnumItem, FaceAccessory: EnumItem, FaceMakeup: EnumItem, FallAnimation: EnumItem, FontFamily: EnumItem, FrontAccessory: EnumItem, GamePass: EnumItem, Gear: EnumItem, HairAccessory: EnumItem, Hat: EnumItem, Head: EnumItem, IdleAnimation: EnumItem, Image: EnumItem, JacketAccessory: EnumItem, JumpAnimation: EnumItem, LeftArm: EnumItem, LeftLeg: EnumItem, LeftShoeAccessory: EnumItem, LipMakeup: EnumItem, Lua: EnumItem, Mesh: EnumItem, MeshPart: EnumItem, Model: EnumItem, MoodAnimation: EnumItem, NeckAccessory: EnumItem, Package: EnumItem, Pants: EnumItem, PantsAccessory: EnumItem, Place: EnumItem, Plugin: EnumItem, PoseAnimation: EnumItem, RightArm: EnumItem, RightLeg: EnumItem, RightShoeAccessory: EnumItem, RunAnimation: EnumItem, Shirt: EnumItem, ShirtAccessory: EnumItem, ShortsAccessory: EnumItem, ShoulderAccessory: EnumItem, SpawnEffect: EnumItem, SweaterAccessory: EnumItem, SwimAnimation: EnumItem, TShirt: EnumItem, TShirtAccessory: EnumItem, TextDocument: EnumItem, Torso: EnumItem, Video: EnumItem, WaistAccessory: EnumItem, WalkAnimation: EnumItem },
+    AudioSimulationFidelity: Enum & { Automatic: EnumItem, None: EnumItem },
     AuthorityMode: Enum & { Automatic: EnumItem, Server: EnumItem },
     BorderMode: Enum & { Inset: EnumItem, Middle: EnumItem, Outline: EnumItem },
     CameraType: Enum & { Attach: EnumItem, Custom: EnumItem, Fixed: EnumItem, Follow: EnumItem, Orbital: EnumItem, Scriptable: EnumItem, Track: EnumItem, Watch: EnumItem },
@@ -1639,8 +1678,10 @@ declare Enum: {
     CoreGuiType: Enum & { All: EnumItem, AvatarSwitcher: EnumItem, Backpack: EnumItem, Captures: EnumItem, Chat: EnumItem, EmotesMenu: EnumItem, ExperienceShop: EnumItem, Health: EnumItem, PlayerList: EnumItem, SelfView: EnumItem },
     CreatorType: Enum & { Group: EnumItem, User: EnumItem },
     DataStoreRequestType: Enum & { GetAsync: EnumItem, GetSortedAsync: EnumItem, GetVersionAsync: EnumItem, ListAsync: EnumItem, OnUpdate: EnumItem, OrderedList: EnumItem, OrderedRead: EnumItem, OrderedRemove: EnumItem, OrderedWrite: EnumItem, RemoveVersionAsync: EnumItem, SetIncrementAsync: EnumItem, SetIncrementSortedAsync: EnumItem, StandardList: EnumItem, StandardRead: EnumItem, StandardRemove: EnumItem, StandardWrite: EnumItem, UpdateAsync: EnumItem },
+    DistanceAttenuationMode: Enum & { Custom: EnumItem, Inverse: EnumItem, InverseTapered: EnumItem, Linear: EnumItem, LinearSquared: EnumItem },
     EasingDirection: Enum & { In: EnumItem, InOut: EnumItem, Out: EnumItem },
     EasingStyle: Enum & { Back: EnumItem, Bounce: EnumItem, Circular: EnumItem, Cubic: EnumItem, Elastic: EnumItem, Exponential: EnumItem, Linear: EnumItem, Quad: EnumItem, Quart: EnumItem, Quint: EnumItem, Sine: EnumItem },
+    EmitterPositionType: Enum & { Instance: EnumItem, Parent: EnumItem },
     FieldOfViewMode: Enum & { Diagonal: EnumItem, MaxAxis: EnumItem, Vertical: EnumItem },
     FillDirection: Enum & { Horizontal: EnumItem, Vertical: EnumItem },
     Font: Enum & { AmaticSC: EnumItem, Antique: EnumItem, Arcade: EnumItem, Arial: EnumItem, ArialBold: EnumItem, Arimo: EnumItem, ArimoBold: EnumItem, Bangers: EnumItem, Bodoni: EnumItem, BuilderSans: EnumItem, BuilderSansBold: EnumItem, BuilderSansExtraBold: EnumItem, BuilderSansMedium: EnumItem, Cartoon: EnumItem, Code: EnumItem, Creepster: EnumItem, DenkOne: EnumItem, Fantasy: EnumItem, Fondamento: EnumItem, FredokaOne: EnumItem, Garamond: EnumItem, Gotham: EnumItem, GothamBlack: EnumItem, GothamBold: EnumItem, GothamMedium: EnumItem, GrenzeGotisch: EnumItem, Highway: EnumItem, IndieFlower: EnumItem, JosefinSans: EnumItem, Jura: EnumItem, Kalam: EnumItem, Legacy: EnumItem, LuckiestGuy: EnumItem, Merriweather: EnumItem, Michroma: EnumItem, Nunito: EnumItem, Oswald: EnumItem, PatrickHand: EnumItem, PermanentMarker: EnumItem, Roboto: EnumItem, RobotoCondensed: EnumItem, RobotoMono: EnumItem, Sarpanch: EnumItem, SciFi: EnumItem, SourceSans: EnumItem, SourceSansBold: EnumItem, SourceSansItalic: EnumItem, SourceSansLight: EnumItem, SourceSansSemibold: EnumItem, SpecialElite: EnumItem, TitilliumWeb: EnumItem, Ubuntu: EnumItem, Unknown: EnumItem },
@@ -1652,6 +1693,7 @@ declare Enum: {
     InfoType: Enum & { Asset: EnumItem, Bundle: EnumItem, GamePass: EnumItem, Product: EnumItem, Subscription: EnumItem },
     InputActionType: Enum & { Bool: EnumItem, Direction1D: EnumItem, Direction2D: EnumItem, Direction3D: EnumItem },
     KeyCode: Enum & { A: EnumItem, B: EnumItem, BackSlash: EnumItem, Backquote: EnumItem, Backspace: EnumItem, C: EnumItem, CapsLock: EnumItem, Comma: EnumItem, D: EnumItem, Delete: EnumItem, Down: EnumItem, E: EnumItem, Eight: EnumItem, End: EnumItem, Equals: EnumItem, Escape: EnumItem, F: EnumItem, F1: EnumItem, F10: EnumItem, F11: EnumItem, F12: EnumItem, F2: EnumItem, F3: EnumItem, F4: EnumItem, F5: EnumItem, F6: EnumItem, F7: EnumItem, F8: EnumItem, F9: EnumItem, Five: EnumItem, Four: EnumItem, G: EnumItem, H: EnumItem, Home: EnumItem, I: EnumItem, Insert: EnumItem, J: EnumItem, K: EnumItem, L: EnumItem, Left: EnumItem, LeftAlt: EnumItem, LeftBracket: EnumItem, LeftControl: EnumItem, LeftShift: EnumItem, M: EnumItem, Minus: EnumItem, N: EnumItem, Nine: EnumItem, None: EnumItem, O: EnumItem, One: EnumItem, P: EnumItem, PageDown: EnumItem, PageUp: EnumItem, Period: EnumItem, Q: EnumItem, Quote: EnumItem, R: EnumItem, Return: EnumItem, Right: EnumItem, RightAlt: EnumItem, RightBracket: EnumItem, RightControl: EnumItem, RightShift: EnumItem, S: EnumItem, Semicolon: EnumItem, Seven: EnumItem, Six: EnumItem, Slash: EnumItem, Space: EnumItem, T: EnumItem, Tab: EnumItem, Three: EnumItem, Two: EnumItem, U: EnumItem, Unknown: EnumItem, Up: EnumItem, V: EnumItem, W: EnumItem, X: EnumItem, Y: EnumItem, Z: EnumItem, Zero: EnumItem },
+    ListenerPositionType: Enum & { Instance: EnumItem, Parent: EnumItem },
     Material: Enum & { Brick: EnumItem, Concrete: EnumItem, Glass: EnumItem, Grass: EnumItem, Metal: EnumItem, Neon: EnumItem, Plastic: EnumItem, Slate: EnumItem, SmoothPlastic: EnumItem, Wood: EnumItem },
     MouseBehavior: Enum & { Default: EnumItem, LockCenter: EnumItem, LockCurrentPosition: EnumItem },
     NormalId: Enum & { Back: EnumItem, Bottom: EnumItem, Front: EnumItem, Left: EnumItem, Right: EnumItem, Top: EnumItem },

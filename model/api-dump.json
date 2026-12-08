@@ -379,6 +379,372 @@
       "creatable": true,
       "members": [
         {
+          "decl": "boolean",
+          "kind": "ReadWrite",
+          "name": "AcousticSimulationEnabled",
+          "summary": "Kept, saved and replicated; nothing reads it — no acoustic simulation is built. True by default (measured)."
+        },
+        {
+          "decl": "string",
+          "kind": "ReadWrite",
+          "name": "AudioInteractionGroup",
+          "summary": "The group whose listeners hear the emitter: the two interact only where their texts are equal, case and all — \"\" is a group like another (measured). \"\" by default. Stored up to 1024 bytes, a longer text cut there on a character's edge (the engine's own; the reference kept 300 characters)."
+        },
+        {
+          "decl": "NumberRange",
+          "kind": "ReadWrite",
+          "name": "DistanceAttenuationBounds",
+          "summary": "The span, in studs, a preset mode runs over: full gain up to its min, none from its max (measured); unread under Custom. (4, 10000) by default. Stored as written (a negative, a zero and equal ends among them, measured) but a NaN, which stores the default, and an infinity, the largest float of its sign (the engine's rule: the reference keeps either and hears NaN)."
+        },
+        {
+          "decl": "Enum.DistanceAttenuationMode",
+          "kind": "ReadWrite",
+          "name": "DistanceAttenuationMode",
+          "summary": "How the emitter's gain falls with distance: Custom (the default) reads its distance curve, or where none is set min(1, 4/d) tapered to nothing at 10000 studs whatever the bounds; the presets — Inverse, Linear, LinearSquared, InverseTapered — run over DistanceAttenuationBounds, the curve kept and unused (measured). Writes take the item, its name or its value."
+        },
+        {
+          "decl": "() -> {[number]: number}",
+          "kind": "Method",
+          "name": "GetAngleAttenuation",
+          "params": [],
+          "returns": [
+            {
+              "type": "{[number]: number}"
+            }
+          ],
+          "summary": "The angle curve as a table of key to gain, {} for none (measured)."
+        },
+        {
+          "decl": "(listener: AudioListener?) -> number",
+          "kind": "Method",
+          "name": "GetAudibilityFor",
+          "params": [
+            {
+              "name": "listener",
+              "optional": true,
+              "type": "AudioListener?"
+            }
+          ],
+          "returns": [
+            {
+              "type": "number"
+            }
+          ],
+          "summary": "How well the listener hears the emitter, 0..1, read now: 0 across two AudioInteractionGroups, where either end is out of the data model (the engine's reading) or where either end's parent has no place, else the emitter's distance rule times the listener's distance curve times each one's angle curve (measured); 0 for nil and for an instance that is no AudioListener — a Part, another emitter (measured), game, the Players service; a service the engine serves as no instance is refused as a cast (the engine's own). Never NaN (the engine's rule)."
+        },
+        {
+          "decl": "(pin: string) -> {Wire}",
+          "kind": "Method",
+          "name": "GetConnectedWires",
+          "params": [
+            {
+              "name": "pin",
+              "optional": false,
+              "type": "string"
+            }
+          ],
+          "returns": [
+            {
+              "type": "{Wire}"
+            }
+          ],
+          "summary": "The wires connected at the emitter's pin, read at once; a pin nobody has answers an empty table."
+        },
+        {
+          "decl": "() -> {[number]: number}",
+          "kind": "Method",
+          "name": "GetDistanceAttenuation",
+          "params": [],
+          "returns": [
+            {
+              "type": "{[number]: number}"
+            }
+          ],
+          "summary": "The distance curve as a table of key to gain, {} for none (measured)."
+        },
+        {
+          "decl": "() -> {string}",
+          "kind": "Method",
+          "name": "GetInputPins",
+          "params": [],
+          "returns": [
+            {
+              "type": "{string}"
+            }
+          ],
+          "summary": "The pins a wire's TargetName may take into the emitter: Input (measured)."
+        },
+        {
+          "decl": "() -> {AudioListener}",
+          "kind": "Method",
+          "name": "GetInteractingListeners",
+          "params": [],
+          "returns": [
+            {
+              "type": "{AudioListener}"
+            }
+          ],
+          "summary": "Every listener of the emitter's AudioInteractionGroup in the data model, audible or not (measured: the group's list); an emitter out of the data model lists none (the engine's reading)."
+        },
+        {
+          "decl": "() -> {string}",
+          "kind": "Method",
+          "name": "GetOutputPins",
+          "params": [],
+          "returns": [
+            {
+              "type": "{string}"
+            }
+          ],
+          "summary": "The pins a wire's SourceName may take out of the emitter: none (measured)."
+        },
+        {
+          "decl": "Instance?",
+          "kind": "ReadWrite",
+          "name": "PositionInstance",
+          "summary": "Any instance or nil, a destroyed one staying referenced as a Wire's end does; kept, saved and replicated, and read by nothing — the emitter stands at its parent (measured). Nil by default."
+        },
+        {
+          "decl": "Enum.EmitterPositionType",
+          "kind": "ReadWrite",
+          "name": "PositionType",
+          "summary": "Kept, saved and replicated; the emitter stands at its parent either way (measured: Instance moves nothing). Parent by default. Writes take the item, its name or its value."
+        },
+        {
+          "decl": "(curve: {[number]: number}?) -> ()",
+          "kind": "Method",
+          "name": "SetAngleAttenuation",
+          "params": [
+            {
+              "name": "curve",
+              "optional": true,
+              "type": "{[number]: number}?"
+            }
+          ],
+          "returns": [],
+          "summary": "Sets the angle curve, key (degrees, 0..180, between the parent's look and the direction to a listener) to gain, read linearly between keys and flat past either end; 1 everywhere while none is set. Values held on 0..1, keys on 0..180; at most 400 points; {} or nil sets none. Fires no signal (measured)."
+        },
+        {
+          "decl": "(curve: {[number]: number}?) -> ()",
+          "kind": "Method",
+          "name": "SetDistanceAttenuation",
+          "params": [
+            {
+              "name": "curve",
+              "optional": true,
+              "type": "{[number]: number}?"
+            }
+          ],
+          "returns": [],
+          "summary": "Sets the distance curve, key (studs) to gain, read linearly between keys and flat past either end — under Custom the emitter's distance rule. Each value is held on 0..1, each key to 0 and up; at most 400 points; a key or a value that is no number refuses the call; {} or nil sets none. Fires no signal (measured)."
+        },
+        {
+          "decl": "Enum.AudioSimulationFidelity",
+          "kind": "ReadWrite",
+          "name": "SimulationFidelity",
+          "summary": "Deprecated, as the reference tags it: kept, saved and replicated; nothing reads it. Automatic by default (measured). Writes take the item, its name or its value.",
+          "tags": [
+            "Deprecated"
+          ]
+        },
+        {
+          "decl": "BVScriptSignal<boolean, string, Instance, Instance>",
+          "kind": "Signal",
+          "name": "WiringChanged",
+          "payloads": [
+            "boolean",
+            "string",
+            "Instance",
+            "Instance"
+          ],
+          "summary": "Fires (connected, pin, wire, instance) when a wire at the emitter's Input starts or stops connecting, instance the wire's other end — a destroyed one too — deferred; here, the frame after the change."
+        }
+      ],
+      "name": "AudioEmitter",
+      "parent": "Instance",
+      "summary": "Gives a stream wired into its one Input pin its parent's place in the world — a part's, an attachment's, a model's pivot, the camera's — where the AudioListeners of its AudioInteractionGroup hear it: its distance rolloff and its curves weighing it (GetAudibilityFor), its place in each listener's frame panning it between the two channels."
+    },
+    {
+      "creatable": true,
+      "members": [
+        {
+          "decl": "boolean",
+          "kind": "ReadWrite",
+          "name": "AcousticSimulationEnabled",
+          "summary": "Kept, saved and replicated; nothing reads it — no acoustic simulation is built. True by default (measured)."
+        },
+        {
+          "decl": "string",
+          "kind": "ReadWrite",
+          "name": "AudioInteractionGroup",
+          "summary": "The group whose emitters the listener hears: the two interact only where their texts are equal, case and all — \"\" is a group like another (measured). \"\" by default. Stored up to 1024 bytes, a longer text cut there on a character's edge (the engine's own; the reference kept 300 characters)."
+        },
+        {
+          "decl": "() -> {[number]: number}",
+          "kind": "Method",
+          "name": "GetAngleAttenuation",
+          "params": [],
+          "returns": [
+            {
+              "type": "{[number]: number}"
+            }
+          ],
+          "summary": "The angle curve as a table of key to gain, {} for none (measured)."
+        },
+        {
+          "decl": "(emitter: AudioEmitter?) -> number",
+          "kind": "Method",
+          "name": "GetAudibilityFor",
+          "params": [
+            {
+              "name": "emitter",
+              "optional": true,
+              "type": "AudioEmitter?"
+            }
+          ],
+          "returns": [
+            {
+              "type": "number"
+            }
+          ],
+          "summary": "How well the listener hears the emitter, 0..1, read now — the emitter's GetAudibilityFor read from this end (measured); 0 for nil and for an instance that is no AudioEmitter — a Part, another listener, game, the Players service; a service the engine serves as no instance is refused as a cast (the engine's own)."
+        },
+        {
+          "decl": "(pin: string) -> {Wire}",
+          "kind": "Method",
+          "name": "GetConnectedWires",
+          "params": [
+            {
+              "name": "pin",
+              "optional": false,
+              "type": "string"
+            }
+          ],
+          "returns": [
+            {
+              "type": "{Wire}"
+            }
+          ],
+          "summary": "The wires connected at the listener's pin, read at once; a pin nobody has answers an empty table."
+        },
+        {
+          "decl": "() -> {[number]: number}",
+          "kind": "Method",
+          "name": "GetDistanceAttenuation",
+          "params": [],
+          "returns": [
+            {
+              "type": "{[number]: number}"
+            }
+          ],
+          "summary": "The distance curve as a table of key to gain, {} for none (measured)."
+        },
+        {
+          "decl": "() -> {string}",
+          "kind": "Method",
+          "name": "GetInputPins",
+          "params": [],
+          "returns": [
+            {
+              "type": "{string}"
+            }
+          ],
+          "summary": "The pins a wire's TargetName may take into the listener: none (measured)."
+        },
+        {
+          "decl": "() -> {AudioEmitter}",
+          "kind": "Method",
+          "name": "GetInteractingEmitters",
+          "params": [],
+          "returns": [
+            {
+              "type": "{AudioEmitter}"
+            }
+          ],
+          "summary": "Every emitter of the listener's AudioInteractionGroup in the data model, audible or not (measured: the group's list); a listener out of the data model lists none (the engine's reading)."
+        },
+        {
+          "decl": "() -> {string}",
+          "kind": "Method",
+          "name": "GetOutputPins",
+          "params": [],
+          "returns": [
+            {
+              "type": "{string}"
+            }
+          ],
+          "summary": "The pins a wire's SourceName may take out of the listener: Output (measured)."
+        },
+        {
+          "decl": "Instance?",
+          "kind": "ReadWrite",
+          "name": "PositionInstance",
+          "summary": "Any instance or nil, a destroyed one staying referenced as a Wire's end does; kept, saved and replicated, and read by nothing — the listener stands at its parent (measured). Nil by default."
+        },
+        {
+          "decl": "Enum.ListenerPositionType",
+          "kind": "ReadWrite",
+          "name": "PositionType",
+          "summary": "Kept, saved and replicated; the listener stands at its parent either way (measured: Instance moves nothing). Parent by default. Writes take the item, its name or its value."
+        },
+        {
+          "decl": "(curve: {[number]: number}?) -> ()",
+          "kind": "Method",
+          "name": "SetAngleAttenuation",
+          "params": [
+            {
+              "name": "curve",
+              "optional": true,
+              "type": "{[number]: number}?"
+            }
+          ],
+          "returns": [],
+          "summary": "Sets the angle curve, key (degrees, 0..180, between the parent's look and the direction to an emitter) to gain, read linearly between keys and flat past either end; 1 everywhere while none is set. Values held on 0..1, keys on 0..180; at most 400 points; {} or nil sets none. Fires no signal (measured)."
+        },
+        {
+          "decl": "(curve: {[number]: number}?) -> ()",
+          "kind": "Method",
+          "name": "SetDistanceAttenuation",
+          "params": [
+            {
+              "name": "curve",
+              "optional": true,
+              "type": "{[number]: number}?"
+            }
+          ],
+          "returns": [],
+          "summary": "Sets the listener's distance curve, key (studs) to gain, read linearly between keys and flat past either end, multiplying what each emitter's rule gives. Each value is held on 0..1, each key to 0 and up; at most 400 points; a key or a value that is no number refuses the call; {} or nil sets none. Fires no signal (measured)."
+        },
+        {
+          "decl": "Enum.AudioSimulationFidelity",
+          "kind": "ReadWrite",
+          "name": "SimulationFidelity",
+          "summary": "Deprecated, as the reference tags it: kept, saved and replicated; nothing reads it. Automatic by default (measured). Writes take the item, its name or its value.",
+          "tags": [
+            "Deprecated"
+          ]
+        },
+        {
+          "decl": "BVScriptSignal<boolean, string, Instance, Instance>",
+          "kind": "Signal",
+          "name": "WiringChanged",
+          "payloads": [
+            "boolean",
+            "string",
+            "Instance",
+            "Instance"
+          ],
+          "summary": "Fires (connected, pin, wire, instance) when a wire at the listener's Output starts or stops connecting, instance the wire's other end — a destroyed one too — deferred; here, the frame after the change."
+        }
+      ],
+      "name": "AudioListener",
+      "parent": "Instance",
+      "summary": "An ear at its parent's place, in its parent's frame, that hears the AudioEmitters of its AudioInteractionGroup, its own curves weighing each (GetAudibilityFor), and carries what it hears out of its one Output pin into the AudioDeviceOutputs a Wire takes it to. A client has one by default, under its camera, wired into an AudioDeviceOutput under SoundService."
+    },
+    {
+      "creatable": true,
+      "members": [
+        {
           "decl": "string",
           "kind": "ReadWrite",
           "name": "Asset",
@@ -566,7 +932,7 @@
       ],
       "name": "AudioPlayer",
       "parent": "Instance",
-      "summary": "Plays a file into its one Output pin, which a Wire carries to another instance's pin. A place keeps it, and the construct carries it; nothing is heard yet."
+      "summary": "Plays a file into its one Output pin, which a Wire carries to another instance's pin: into an AudioDeviceOutput it is heard, into an AudioEmitter it is heard where the emitter stands. A place keeps it, and the construct carries it."
     },
     {
       "creatable": true,
@@ -10322,6 +10688,10 @@
       "WaistAccessory",
       "WalkAnimation"
     ],
+    "AudioSimulationFidelity": [
+      "Automatic",
+      "None"
+    ],
     "AuthorityMode": [
       "Automatic",
       "Server"
@@ -10391,6 +10761,13 @@
       "StandardWrite",
       "UpdateAsync"
     ],
+    "DistanceAttenuationMode": [
+      "Custom",
+      "Inverse",
+      "InverseTapered",
+      "Linear",
+      "LinearSquared"
+    ],
     "EasingDirection": [
       "In",
       "InOut",
@@ -10408,6 +10785,10 @@
       "Quart",
       "Quint",
       "Sine"
+    ],
+    "EmitterPositionType": [
+      "Instance",
+      "Parent"
     ],
     "FieldOfViewMode": [
       "Diagonal",
@@ -10613,6 +10994,10 @@
       "Y",
       "Z",
       "Zero"
+    ],
+    "ListenerPositionType": [
+      "Instance",
+      "Parent"
     ],
     "Material": [
       "Brick",

@@ -1667,8 +1667,350 @@
     "documentation": "Fires (connected, pin, wire, instance) when a wire at the output's pin starts or stops connecting, instance the wire's other end — a destroyed one too — deferred (measured); here, the frame after the change.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioDeviceOutput.html#wiringchanged"
   },
+  "@bettervoxel/globaltype/AudioEmitter": {
+    "documentation": "Gives a stream wired into its one Input pin its parent's place in the world — a part's, an attachment's, a model's pivot, the camera's — where the AudioListeners of its AudioInteractionGroup hear it: its distance rolloff and its curves weighing it (GetAudibilityFor), its place in each listener's frame panning it between the two channels.",
+    "keys": {
+      "AcousticSimulationEnabled": "@bettervoxel/globaltype/AudioEmitter.AcousticSimulationEnabled",
+      "AudioInteractionGroup": "@bettervoxel/globaltype/AudioEmitter.AudioInteractionGroup",
+      "DistanceAttenuationBounds": "@bettervoxel/globaltype/AudioEmitter.DistanceAttenuationBounds",
+      "DistanceAttenuationMode": "@bettervoxel/globaltype/AudioEmitter.DistanceAttenuationMode",
+      "GetAngleAttenuation": "@bettervoxel/globaltype/AudioEmitter.GetAngleAttenuation",
+      "GetAudibilityFor": "@bettervoxel/globaltype/AudioEmitter.GetAudibilityFor",
+      "GetConnectedWires": "@bettervoxel/globaltype/AudioEmitter.GetConnectedWires",
+      "GetDistanceAttenuation": "@bettervoxel/globaltype/AudioEmitter.GetDistanceAttenuation",
+      "GetInputPins": "@bettervoxel/globaltype/AudioEmitter.GetInputPins",
+      "GetInteractingListeners": "@bettervoxel/globaltype/AudioEmitter.GetInteractingListeners",
+      "GetOutputPins": "@bettervoxel/globaltype/AudioEmitter.GetOutputPins",
+      "PositionInstance": "@bettervoxel/globaltype/AudioEmitter.PositionInstance",
+      "PositionType": "@bettervoxel/globaltype/AudioEmitter.PositionType",
+      "SetAngleAttenuation": "@bettervoxel/globaltype/AudioEmitter.SetAngleAttenuation",
+      "SetDistanceAttenuation": "@bettervoxel/globaltype/AudioEmitter.SetDistanceAttenuation",
+      "SimulationFidelity": "@bettervoxel/globaltype/AudioEmitter.SimulationFidelity",
+      "WiringChanged": "@bettervoxel/globaltype/AudioEmitter.WiringChanged"
+    },
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioEmitter.html"
+  },
+  "@bettervoxel/globaltype/AudioEmitter.AcousticSimulationEnabled": {
+    "documentation": "Kept, saved and replicated; nothing reads it — no acoustic simulation is built. True by default (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioEmitter.html#acousticsimulationenabled"
+  },
+  "@bettervoxel/globaltype/AudioEmitter.AudioInteractionGroup": {
+    "documentation": "The group whose listeners hear the emitter: the two interact only where their texts are equal, case and all — \"\" is a group like another (measured). \"\" by default. Stored up to 1024 bytes, a longer text cut there on a character's edge (the engine's own; the reference kept 300 characters).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioEmitter.html#audiointeractiongroup"
+  },
+  "@bettervoxel/globaltype/AudioEmitter.DistanceAttenuationBounds": {
+    "documentation": "The span, in studs, a preset mode runs over: full gain up to its min, none from its max (measured); unread under Custom. (4, 10000) by default. Stored as written (a negative, a zero and equal ends among them, measured) but a NaN, which stores the default, and an infinity, the largest float of its sign (the engine's rule: the reference keeps either and hears NaN).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioEmitter.html#distanceattenuationbounds"
+  },
+  "@bettervoxel/globaltype/AudioEmitter.DistanceAttenuationMode": {
+    "documentation": "How the emitter's gain falls with distance: Custom (the default) reads its distance curve, or where none is set min(1, 4/d) tapered to nothing at 10000 studs whatever the bounds; the presets — Inverse, Linear, LinearSquared, InverseTapered — run over DistanceAttenuationBounds, the curve kept and unused (measured). Writes take the item, its name or its value.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioEmitter.html#distanceattenuationmode"
+  },
+  "@bettervoxel/globaltype/AudioEmitter.GetAngleAttenuation": {
+    "documentation": "The angle curve as a table of key to gain, {} for none (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioEmitter.html#getangleattenuation",
+    "params": [],
+    "returns": [
+      "@bettervoxel/globaltype/AudioEmitter.GetAngleAttenuation/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioEmitter.GetAngleAttenuation/return/0": {
+    "documentation": "`{[number]: number}`"
+  },
+  "@bettervoxel/globaltype/AudioEmitter.GetAudibilityFor": {
+    "documentation": "How well the listener hears the emitter, 0..1, read now: 0 across two AudioInteractionGroups, where either end is out of the data model (the engine's reading) or where either end's parent has no place, else the emitter's distance rule times the listener's distance curve times each one's angle curve (measured); 0 for nil and for an instance that is no AudioListener — a Part, another emitter (measured), game, the Players service; a service the engine serves as no instance is refused as a cast (the engine's own). Never NaN (the engine's rule).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioEmitter.html#getaudibilityfor",
+    "params": [
+      {
+        "documentation": "@bettervoxel/globaltype/AudioEmitter.GetAudibilityFor/param/0",
+        "name": "listener"
+      }
+    ],
+    "returns": [
+      "@bettervoxel/globaltype/AudioEmitter.GetAudibilityFor/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioEmitter.GetAudibilityFor/param/0": {
+    "documentation": "`listener: AudioListener?`"
+  },
+  "@bettervoxel/globaltype/AudioEmitter.GetAudibilityFor/return/0": {
+    "documentation": "`number`"
+  },
+  "@bettervoxel/globaltype/AudioEmitter.GetConnectedWires": {
+    "documentation": "The wires connected at the emitter's pin, read at once; a pin nobody has answers an empty table.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioEmitter.html#getconnectedwires",
+    "params": [
+      {
+        "documentation": "@bettervoxel/globaltype/AudioEmitter.GetConnectedWires/param/0",
+        "name": "pin"
+      }
+    ],
+    "returns": [
+      "@bettervoxel/globaltype/AudioEmitter.GetConnectedWires/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioEmitter.GetConnectedWires/param/0": {
+    "documentation": "`pin: string`"
+  },
+  "@bettervoxel/globaltype/AudioEmitter.GetConnectedWires/return/0": {
+    "documentation": "`{Wire}`"
+  },
+  "@bettervoxel/globaltype/AudioEmitter.GetDistanceAttenuation": {
+    "documentation": "The distance curve as a table of key to gain, {} for none (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioEmitter.html#getdistanceattenuation",
+    "params": [],
+    "returns": [
+      "@bettervoxel/globaltype/AudioEmitter.GetDistanceAttenuation/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioEmitter.GetDistanceAttenuation/return/0": {
+    "documentation": "`{[number]: number}`"
+  },
+  "@bettervoxel/globaltype/AudioEmitter.GetInputPins": {
+    "documentation": "The pins a wire's TargetName may take into the emitter: Input (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioEmitter.html#getinputpins",
+    "params": [],
+    "returns": [
+      "@bettervoxel/globaltype/AudioEmitter.GetInputPins/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioEmitter.GetInputPins/return/0": {
+    "documentation": "`{string}`"
+  },
+  "@bettervoxel/globaltype/AudioEmitter.GetInteractingListeners": {
+    "documentation": "Every listener of the emitter's AudioInteractionGroup in the data model, audible or not (measured: the group's list); an emitter out of the data model lists none (the engine's reading).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioEmitter.html#getinteractinglisteners",
+    "params": [],
+    "returns": [
+      "@bettervoxel/globaltype/AudioEmitter.GetInteractingListeners/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioEmitter.GetInteractingListeners/return/0": {
+    "documentation": "`{AudioListener}`"
+  },
+  "@bettervoxel/globaltype/AudioEmitter.GetOutputPins": {
+    "documentation": "The pins a wire's SourceName may take out of the emitter: none (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioEmitter.html#getoutputpins",
+    "params": [],
+    "returns": [
+      "@bettervoxel/globaltype/AudioEmitter.GetOutputPins/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioEmitter.GetOutputPins/return/0": {
+    "documentation": "`{string}`"
+  },
+  "@bettervoxel/globaltype/AudioEmitter.PositionInstance": {
+    "documentation": "Any instance or nil, a destroyed one staying referenced as a Wire's end does; kept, saved and replicated, and read by nothing — the emitter stands at its parent (measured). Nil by default.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioEmitter.html#positioninstance"
+  },
+  "@bettervoxel/globaltype/AudioEmitter.PositionType": {
+    "documentation": "Kept, saved and replicated; the emitter stands at its parent either way (measured: Instance moves nothing). Parent by default. Writes take the item, its name or its value.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioEmitter.html#positiontype"
+  },
+  "@bettervoxel/globaltype/AudioEmitter.SetAngleAttenuation": {
+    "documentation": "Sets the angle curve, key (degrees, 0..180, between the parent's look and the direction to a listener) to gain, read linearly between keys and flat past either end; 1 everywhere while none is set. Values held on 0..1, keys on 0..180; at most 400 points; {} or nil sets none. Fires no signal (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioEmitter.html#setangleattenuation",
+    "params": [
+      {
+        "documentation": "@bettervoxel/globaltype/AudioEmitter.SetAngleAttenuation/param/0",
+        "name": "curve"
+      }
+    ],
+    "returns": []
+  },
+  "@bettervoxel/globaltype/AudioEmitter.SetAngleAttenuation/param/0": {
+    "documentation": "`curve: {[number]: number}?`"
+  },
+  "@bettervoxel/globaltype/AudioEmitter.SetDistanceAttenuation": {
+    "documentation": "Sets the distance curve, key (studs) to gain, read linearly between keys and flat past either end — under Custom the emitter's distance rule. Each value is held on 0..1, each key to 0 and up; at most 400 points; a key or a value that is no number refuses the call; {} or nil sets none. Fires no signal (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioEmitter.html#setdistanceattenuation",
+    "params": [
+      {
+        "documentation": "@bettervoxel/globaltype/AudioEmitter.SetDistanceAttenuation/param/0",
+        "name": "curve"
+      }
+    ],
+    "returns": []
+  },
+  "@bettervoxel/globaltype/AudioEmitter.SetDistanceAttenuation/param/0": {
+    "documentation": "`curve: {[number]: number}?`"
+  },
+  "@bettervoxel/globaltype/AudioEmitter.SimulationFidelity": {
+    "documentation": "Deprecated, as the reference tags it: kept, saved and replicated; nothing reads it. Automatic by default (measured). Writes take the item, its name or its value.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioEmitter.html#simulationfidelity"
+  },
+  "@bettervoxel/globaltype/AudioEmitter.WiringChanged": {
+    "documentation": "Fires (connected, pin, wire, instance) when a wire at the emitter's Input starts or stops connecting, instance the wire's other end — a destroyed one too — deferred; here, the frame after the change.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioEmitter.html#wiringchanged"
+  },
+  "@bettervoxel/globaltype/AudioListener": {
+    "documentation": "An ear at its parent's place, in its parent's frame, that hears the AudioEmitters of its AudioInteractionGroup, its own curves weighing each (GetAudibilityFor), and carries what it hears out of its one Output pin into the AudioDeviceOutputs a Wire takes it to. A client has one by default, under its camera, wired into an AudioDeviceOutput under SoundService.",
+    "keys": {
+      "AcousticSimulationEnabled": "@bettervoxel/globaltype/AudioListener.AcousticSimulationEnabled",
+      "AudioInteractionGroup": "@bettervoxel/globaltype/AudioListener.AudioInteractionGroup",
+      "GetAngleAttenuation": "@bettervoxel/globaltype/AudioListener.GetAngleAttenuation",
+      "GetAudibilityFor": "@bettervoxel/globaltype/AudioListener.GetAudibilityFor",
+      "GetConnectedWires": "@bettervoxel/globaltype/AudioListener.GetConnectedWires",
+      "GetDistanceAttenuation": "@bettervoxel/globaltype/AudioListener.GetDistanceAttenuation",
+      "GetInputPins": "@bettervoxel/globaltype/AudioListener.GetInputPins",
+      "GetInteractingEmitters": "@bettervoxel/globaltype/AudioListener.GetInteractingEmitters",
+      "GetOutputPins": "@bettervoxel/globaltype/AudioListener.GetOutputPins",
+      "PositionInstance": "@bettervoxel/globaltype/AudioListener.PositionInstance",
+      "PositionType": "@bettervoxel/globaltype/AudioListener.PositionType",
+      "SetAngleAttenuation": "@bettervoxel/globaltype/AudioListener.SetAngleAttenuation",
+      "SetDistanceAttenuation": "@bettervoxel/globaltype/AudioListener.SetDistanceAttenuation",
+      "SimulationFidelity": "@bettervoxel/globaltype/AudioListener.SimulationFidelity",
+      "WiringChanged": "@bettervoxel/globaltype/AudioListener.WiringChanged"
+    },
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioListener.html"
+  },
+  "@bettervoxel/globaltype/AudioListener.AcousticSimulationEnabled": {
+    "documentation": "Kept, saved and replicated; nothing reads it — no acoustic simulation is built. True by default (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioListener.html#acousticsimulationenabled"
+  },
+  "@bettervoxel/globaltype/AudioListener.AudioInteractionGroup": {
+    "documentation": "The group whose emitters the listener hears: the two interact only where their texts are equal, case and all — \"\" is a group like another (measured). \"\" by default. Stored up to 1024 bytes, a longer text cut there on a character's edge (the engine's own; the reference kept 300 characters).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioListener.html#audiointeractiongroup"
+  },
+  "@bettervoxel/globaltype/AudioListener.GetAngleAttenuation": {
+    "documentation": "The angle curve as a table of key to gain, {} for none (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioListener.html#getangleattenuation",
+    "params": [],
+    "returns": [
+      "@bettervoxel/globaltype/AudioListener.GetAngleAttenuation/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioListener.GetAngleAttenuation/return/0": {
+    "documentation": "`{[number]: number}`"
+  },
+  "@bettervoxel/globaltype/AudioListener.GetAudibilityFor": {
+    "documentation": "How well the listener hears the emitter, 0..1, read now — the emitter's GetAudibilityFor read from this end (measured); 0 for nil and for an instance that is no AudioEmitter — a Part, another listener, game, the Players service; a service the engine serves as no instance is refused as a cast (the engine's own).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioListener.html#getaudibilityfor",
+    "params": [
+      {
+        "documentation": "@bettervoxel/globaltype/AudioListener.GetAudibilityFor/param/0",
+        "name": "emitter"
+      }
+    ],
+    "returns": [
+      "@bettervoxel/globaltype/AudioListener.GetAudibilityFor/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioListener.GetAudibilityFor/param/0": {
+    "documentation": "`emitter: AudioEmitter?`"
+  },
+  "@bettervoxel/globaltype/AudioListener.GetAudibilityFor/return/0": {
+    "documentation": "`number`"
+  },
+  "@bettervoxel/globaltype/AudioListener.GetConnectedWires": {
+    "documentation": "The wires connected at the listener's pin, read at once; a pin nobody has answers an empty table.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioListener.html#getconnectedwires",
+    "params": [
+      {
+        "documentation": "@bettervoxel/globaltype/AudioListener.GetConnectedWires/param/0",
+        "name": "pin"
+      }
+    ],
+    "returns": [
+      "@bettervoxel/globaltype/AudioListener.GetConnectedWires/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioListener.GetConnectedWires/param/0": {
+    "documentation": "`pin: string`"
+  },
+  "@bettervoxel/globaltype/AudioListener.GetConnectedWires/return/0": {
+    "documentation": "`{Wire}`"
+  },
+  "@bettervoxel/globaltype/AudioListener.GetDistanceAttenuation": {
+    "documentation": "The distance curve as a table of key to gain, {} for none (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioListener.html#getdistanceattenuation",
+    "params": [],
+    "returns": [
+      "@bettervoxel/globaltype/AudioListener.GetDistanceAttenuation/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioListener.GetDistanceAttenuation/return/0": {
+    "documentation": "`{[number]: number}`"
+  },
+  "@bettervoxel/globaltype/AudioListener.GetInputPins": {
+    "documentation": "The pins a wire's TargetName may take into the listener: none (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioListener.html#getinputpins",
+    "params": [],
+    "returns": [
+      "@bettervoxel/globaltype/AudioListener.GetInputPins/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioListener.GetInputPins/return/0": {
+    "documentation": "`{string}`"
+  },
+  "@bettervoxel/globaltype/AudioListener.GetInteractingEmitters": {
+    "documentation": "Every emitter of the listener's AudioInteractionGroup in the data model, audible or not (measured: the group's list); a listener out of the data model lists none (the engine's reading).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioListener.html#getinteractingemitters",
+    "params": [],
+    "returns": [
+      "@bettervoxel/globaltype/AudioListener.GetInteractingEmitters/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioListener.GetInteractingEmitters/return/0": {
+    "documentation": "`{AudioEmitter}`"
+  },
+  "@bettervoxel/globaltype/AudioListener.GetOutputPins": {
+    "documentation": "The pins a wire's SourceName may take out of the listener: Output (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioListener.html#getoutputpins",
+    "params": [],
+    "returns": [
+      "@bettervoxel/globaltype/AudioListener.GetOutputPins/return/0"
+    ]
+  },
+  "@bettervoxel/globaltype/AudioListener.GetOutputPins/return/0": {
+    "documentation": "`{string}`"
+  },
+  "@bettervoxel/globaltype/AudioListener.PositionInstance": {
+    "documentation": "Any instance or nil, a destroyed one staying referenced as a Wire's end does; kept, saved and replicated, and read by nothing — the listener stands at its parent (measured). Nil by default.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioListener.html#positioninstance"
+  },
+  "@bettervoxel/globaltype/AudioListener.PositionType": {
+    "documentation": "Kept, saved and replicated; the listener stands at its parent either way (measured: Instance moves nothing). Parent by default. Writes take the item, its name or its value.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioListener.html#positiontype"
+  },
+  "@bettervoxel/globaltype/AudioListener.SetAngleAttenuation": {
+    "documentation": "Sets the angle curve, key (degrees, 0..180, between the parent's look and the direction to an emitter) to gain, read linearly between keys and flat past either end; 1 everywhere while none is set. Values held on 0..1, keys on 0..180; at most 400 points; {} or nil sets none. Fires no signal (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioListener.html#setangleattenuation",
+    "params": [
+      {
+        "documentation": "@bettervoxel/globaltype/AudioListener.SetAngleAttenuation/param/0",
+        "name": "curve"
+      }
+    ],
+    "returns": []
+  },
+  "@bettervoxel/globaltype/AudioListener.SetAngleAttenuation/param/0": {
+    "documentation": "`curve: {[number]: number}?`"
+  },
+  "@bettervoxel/globaltype/AudioListener.SetDistanceAttenuation": {
+    "documentation": "Sets the listener's distance curve, key (studs) to gain, read linearly between keys and flat past either end, multiplying what each emitter's rule gives. Each value is held on 0..1, each key to 0 and up; at most 400 points; a key or a value that is no number refuses the call; {} or nil sets none. Fires no signal (measured).",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioListener.html#setdistanceattenuation",
+    "params": [
+      {
+        "documentation": "@bettervoxel/globaltype/AudioListener.SetDistanceAttenuation/param/0",
+        "name": "curve"
+      }
+    ],
+    "returns": []
+  },
+  "@bettervoxel/globaltype/AudioListener.SetDistanceAttenuation/param/0": {
+    "documentation": "`curve: {[number]: number}?`"
+  },
+  "@bettervoxel/globaltype/AudioListener.SimulationFidelity": {
+    "documentation": "Deprecated, as the reference tags it: kept, saved and replicated; nothing reads it. Automatic by default (measured). Writes take the item, its name or its value.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioListener.html#simulationfidelity"
+  },
+  "@bettervoxel/globaltype/AudioListener.WiringChanged": {
+    "documentation": "Fires (connected, pin, wire, instance) when a wire at the listener's Output starts or stops connecting, instance the wire's other end — a destroyed one too — deferred; here, the frame after the change.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/AudioListener.html#wiringchanged"
+  },
   "@bettervoxel/globaltype/AudioPlayer": {
-    "documentation": "Plays a file into its one Output pin, which a Wire carries to another instance's pin. A place keeps it, and the construct carries it; nothing is heard yet.",
+    "documentation": "Plays a file into its one Output pin, which a Wire carries to another instance's pin: into an AudioDeviceOutput it is heard, into an AudioEmitter it is heard where the emitter stands. A place keeps it, and the construct carries it.",
     "keys": {
       "Asset": "@bettervoxel/globaltype/AudioPlayer.Asset",
       "AssetId": "@bettervoxel/globaltype/AudioPlayer.AssetId",
