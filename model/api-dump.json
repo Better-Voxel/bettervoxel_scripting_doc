@@ -5918,10 +5918,10 @@
           "summary": "The place's networking model for this run: Server (the server simulates everything, clients send inputs, predict and roll back) or Automatic (the classic model, an owner per assembly). Authored in the place file's world section; read-only here as in the reference."
         },
         {
-          "decl": "Camera?",
+          "decl": "Camera",
           "kind": "ReadWrite",
           "name": "CurrentCamera",
-          "summary": "The camera the eye renders through — nil where there is none (a dedicated server). Assigning a Camera parented under the workspace makes it current and DETACHES the previous one (Parent nil, alive); an assignee parented elsewhere is replaced the next frame by a fresh Fixed camera, as is a destroyed current camera (measured). Fires its property signal on every change, the engine's included."
+          "summary": "The camera the eye renders through — nil where no local player's eye, nor the host's under Run, keeps one and no script assigned one (a dedicated server, before the local player joins), though declared a Camera, as the reference declares it. Assigning a Camera parented under the workspace makes it current and DETACHES the previous one (Parent nil, alive); an assignee parented elsewhere is replaced the next frame by a fresh Fixed camera, as is a destroyed current camera (measured). Fires its property signal on every change, the engine's included."
         },
         {
           "decl": "() -> number",
@@ -11351,7 +11351,7 @@
     "workspace",
     "xpcall"
   ],
-  "model_stamp": "7f4e5a7a607ad83e",
+  "model_stamp": "f6b8a43f6a991bcb",
   "services": [
     {
       "members": [
@@ -12023,10 +12023,10 @@
           "summary": "The ancestry test: true for the class name, any measured base (the DataModel is a ServiceProvider, a Tween is a TweenBase) and \"Instance\"."
         },
         {
-          "decl": "Player?",
+          "decl": "Player",
           "kind": "ReadOnly",
           "name": "LocalPlayer",
-          "summary": "This process's own player — nil until they join, and always nil on a dedicated server."
+          "summary": "This process's own player — nil until they join, under Run, which has no player, and always on a dedicated server. Declared a Player, as the reference declares it, so the type checker asks no guard: a script that can run then checks for nil itself."
         },
         {
           "decl": "number",

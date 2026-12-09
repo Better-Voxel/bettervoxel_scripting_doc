@@ -1,7 +1,7 @@
 -- bettervoxel.d.luau — the BetterVoxel scripting API, generated from the live
 -- engine's pinned model. Do not edit: regenerate with
 --   cargo test -p bv_engine_core --features docgen --test api_surface
--- model_stamp: 7f4e5a7a607ad83e
+-- model_stamp: f6b8a43f6a991bcb
 -- model_stamp names this generation of the three generated files —
 -- this one, api-dump.json, bettervoxel-docs.json — and moves with
 -- what they say and nothing else.
@@ -18,6 +18,9 @@
 -- Its retired connect and wait ride a trailing comment, as a
 -- deprecated property does. RBXScriptSignal, the reference's name,
 -- names the same type; at run time typeof says BVScriptSignal.
+-- Each enum's items are a type of their own, Enum<Name>, an EnumItem,
+-- and the enum Enum<Name>_INTERNAL, as luau-lsp's Roblox definitions
+-- name them; its Roblox platform reads both as Enum.<Name>.
 
 declare extern type Vector3 with
     function Abs(self): Vector3
@@ -78,10 +81,1026 @@ declare extern type EnumItem with
     Value: number
 end
 
+declare extern type Enum with
+    function FromName(self, name: string): EnumItem?
+    function FromValue(self, value: number): EnumItem?
+    function GetEnumItems(self): {EnumItem}
+end
+
+declare extern type EnumActuatorRelativeTo extends EnumItem with
+end
+
+declare extern type EnumActuatorRelativeTo_INTERNAL extends Enum with
+    Attachment0: EnumActuatorRelativeTo
+    Attachment1: EnumActuatorRelativeTo
+    World: EnumActuatorRelativeTo
+    function FromName(self, name: string): EnumActuatorRelativeTo?
+    function FromValue(self, value: number): EnumActuatorRelativeTo?
+    function GetEnumItems(self): {EnumActuatorRelativeTo}
+end
+
+declare extern type EnumActuatorType extends EnumItem with
+end
+
+declare extern type EnumActuatorType_INTERNAL extends Enum with
+    Motor: EnumActuatorType
+    None: EnumActuatorType
+    Servo: EnumActuatorType
+    function FromName(self, name: string): EnumActuatorType?
+    function FromValue(self, value: number): EnumActuatorType?
+    function GetEnumItems(self): {EnumActuatorType}
+end
+
+declare extern type EnumAlignType extends EnumItem with
+end
+
+declare extern type EnumAlignType_INTERNAL extends Enum with
+    AllAxes: EnumAlignType
+    Parallel: EnumAlignType
+    Perpendicular: EnumAlignType
+    PrimaryAxisLookAt: EnumAlignType
+    PrimaryAxisParallel: EnumAlignType
+    PrimaryAxisPerpendicular: EnumAlignType
+    function FromName(self, name: string): EnumAlignType?
+    function FromValue(self, value: number): EnumAlignType?
+    function GetEnumItems(self): {EnumAlignType}
+end
+
+declare extern type EnumAlphaMode extends EnumItem with
+end
+
+declare extern type EnumAlphaMode_INTERNAL extends Enum with
+    Opaque: EnumAlphaMode
+    Overlay: EnumAlphaMode
+    TintMask: EnumAlphaMode
+    Transparency: EnumAlphaMode
+    function FromName(self, name: string): EnumAlphaMode?
+    function FromValue(self, value: number): EnumAlphaMode?
+    function GetEnumItems(self): {EnumAlphaMode}
+end
+
+declare extern type EnumApplyStrokeMode extends EnumItem with
+end
+
+declare extern type EnumApplyStrokeMode_INTERNAL extends Enum with
+    Border: EnumApplyStrokeMode
+    Contextual: EnumApplyStrokeMode
+    function FromName(self, name: string): EnumApplyStrokeMode?
+    function FromValue(self, value: number): EnumApplyStrokeMode?
+    function GetEnumItems(self): {EnumApplyStrokeMode}
+end
+
+declare extern type EnumAssetType extends EnumItem with
+end
+
+declare extern type EnumAssetType_INTERNAL extends Enum with
+    AnimatedImage: EnumAssetType
+    Animation: EnumAssetType
+    Audio: EnumAssetType
+    AvatarBackground: EnumAssetType
+    BackAccessory: EnumAssetType
+    Badge: EnumAssetType
+    ClimbAnimation: EnumAssetType
+    ComputeFunction: EnumAssetType
+    DeathAnimation: EnumAssetType
+    Decal: EnumAssetType
+    DressSkirtAccessory: EnumAssetType
+    DynamicHead: EnumAssetType
+    EarAccessory: EnumAssetType
+    EmoteAnimation: EnumAssetType
+    EyeAccessory: EnumAssetType
+    EyeMakeup: EnumAssetType
+    EyebrowAccessory: EnumAssetType
+    EyelashAccessory: EnumAssetType
+    Face: EnumAssetType
+    FaceAccessory: EnumAssetType
+    FaceMakeup: EnumAssetType
+    FallAnimation: EnumAssetType
+    FontFamily: EnumAssetType
+    FrontAccessory: EnumAssetType
+    GamePass: EnumAssetType
+    Gear: EnumAssetType
+    HairAccessory: EnumAssetType
+    Hat: EnumAssetType
+    Head: EnumAssetType
+    IdleAnimation: EnumAssetType
+    Image: EnumAssetType
+    JacketAccessory: EnumAssetType
+    JumpAnimation: EnumAssetType
+    LeftArm: EnumAssetType
+    LeftLeg: EnumAssetType
+    LeftShoeAccessory: EnumAssetType
+    LipMakeup: EnumAssetType
+    Lua: EnumAssetType
+    Mesh: EnumAssetType
+    MeshPart: EnumAssetType
+    Model: EnumAssetType
+    MoodAnimation: EnumAssetType
+    NeckAccessory: EnumAssetType
+    Package: EnumAssetType
+    Pants: EnumAssetType
+    PantsAccessory: EnumAssetType
+    Place: EnumAssetType
+    Plugin: EnumAssetType
+    PoseAnimation: EnumAssetType
+    RightArm: EnumAssetType
+    RightLeg: EnumAssetType
+    RightShoeAccessory: EnumAssetType
+    RunAnimation: EnumAssetType
+    Shirt: EnumAssetType
+    ShirtAccessory: EnumAssetType
+    ShortsAccessory: EnumAssetType
+    ShoulderAccessory: EnumAssetType
+    SpawnEffect: EnumAssetType
+    SweaterAccessory: EnumAssetType
+    SwimAnimation: EnumAssetType
+    TShirt: EnumAssetType
+    TShirtAccessory: EnumAssetType
+    TextDocument: EnumAssetType
+    Torso: EnumAssetType
+    Video: EnumAssetType
+    WaistAccessory: EnumAssetType
+    WalkAnimation: EnumAssetType
+    function FromName(self, name: string): EnumAssetType?
+    function FromValue(self, value: number): EnumAssetType?
+    function GetEnumItems(self): {EnumAssetType}
+end
+
+declare extern type EnumAudioSimulationFidelity extends EnumItem with
+end
+
+declare extern type EnumAudioSimulationFidelity_INTERNAL extends Enum with
+    Automatic: EnumAudioSimulationFidelity
+    None: EnumAudioSimulationFidelity
+    function FromName(self, name: string): EnumAudioSimulationFidelity?
+    function FromValue(self, value: number): EnumAudioSimulationFidelity?
+    function GetEnumItems(self): {EnumAudioSimulationFidelity}
+end
+
+declare extern type EnumAuthorityMode extends EnumItem with
+end
+
+declare extern type EnumAuthorityMode_INTERNAL extends Enum with
+    Automatic: EnumAuthorityMode
+    Server: EnumAuthorityMode
+    function FromName(self, name: string): EnumAuthorityMode?
+    function FromValue(self, value: number): EnumAuthorityMode?
+    function GetEnumItems(self): {EnumAuthorityMode}
+end
+
+declare extern type EnumBorderMode extends EnumItem with
+end
+
+declare extern type EnumBorderMode_INTERNAL extends Enum with
+    Inset: EnumBorderMode
+    Middle: EnumBorderMode
+    Outline: EnumBorderMode
+    function FromName(self, name: string): EnumBorderMode?
+    function FromValue(self, value: number): EnumBorderMode?
+    function GetEnumItems(self): {EnumBorderMode}
+end
+
+declare extern type EnumCameraType extends EnumItem with
+end
+
+declare extern type EnumCameraType_INTERNAL extends Enum with
+    Attach: EnumCameraType
+    Custom: EnumCameraType
+    Fixed: EnumCameraType
+    Follow: EnumCameraType
+    Orbital: EnumCameraType
+    Scriptable: EnumCameraType
+    Track: EnumCameraType
+    Watch: EnumCameraType
+    function FromName(self, name: string): EnumCameraType?
+    function FromValue(self, value: number): EnumCameraType?
+    function GetEnumItems(self): {EnumCameraType}
+end
+
+declare extern type EnumCloseReason extends EnumItem with
+end
+
+declare extern type EnumCloseReason_INTERNAL extends Enum with
+    DeveloperShutdown: EnumCloseReason
+    DeveloperUpdate: EnumCloseReason
+    Moderation: EnumCloseReason
+    OutOfMemory: EnumCloseReason
+    RobloxMaintenance: EnumCloseReason
+    ServerEmpty: EnumCloseReason
+    Unknown: EnumCloseReason
+    function FromName(self, name: string): EnumCloseReason?
+    function FromValue(self, value: number): EnumCloseReason?
+    function GetEnumItems(self): {EnumCloseReason}
+end
+
+declare extern type EnumCollisionFidelity extends EnumItem with
+end
+
+declare extern type EnumCollisionFidelity_INTERNAL extends Enum with
+    Box: EnumCollisionFidelity
+    Default: EnumCollisionFidelity
+    Hull: EnumCollisionFidelity
+    PreciseConvexDecomposition: EnumCollisionFidelity
+    function FromName(self, name: string): EnumCollisionFidelity?
+    function FromValue(self, value: number): EnumCollisionFidelity?
+    function GetEnumItems(self): {EnumCollisionFidelity}
+end
+
+declare extern type EnumCoreGuiType extends EnumItem with
+end
+
+declare extern type EnumCoreGuiType_INTERNAL extends Enum with
+    All: EnumCoreGuiType
+    AvatarSwitcher: EnumCoreGuiType
+    Backpack: EnumCoreGuiType
+    Captures: EnumCoreGuiType
+    Chat: EnumCoreGuiType
+    EmotesMenu: EnumCoreGuiType
+    ExperienceShop: EnumCoreGuiType
+    Health: EnumCoreGuiType
+    PlayerList: EnumCoreGuiType
+    SelfView: EnumCoreGuiType
+    function FromName(self, name: string): EnumCoreGuiType?
+    function FromValue(self, value: number): EnumCoreGuiType?
+    function GetEnumItems(self): {EnumCoreGuiType}
+end
+
+declare extern type EnumCreatorType extends EnumItem with
+end
+
+declare extern type EnumCreatorType_INTERNAL extends Enum with
+    Group: EnumCreatorType
+    User: EnumCreatorType
+    function FromName(self, name: string): EnumCreatorType?
+    function FromValue(self, value: number): EnumCreatorType?
+    function GetEnumItems(self): {EnumCreatorType}
+end
+
+declare extern type EnumDataStoreRequestType extends EnumItem with
+end
+
+declare extern type EnumDataStoreRequestType_INTERNAL extends Enum with
+    GetAsync: EnumDataStoreRequestType
+    GetSortedAsync: EnumDataStoreRequestType
+    GetVersionAsync: EnumDataStoreRequestType
+    ListAsync: EnumDataStoreRequestType
+    OnUpdate: EnumDataStoreRequestType
+    OrderedList: EnumDataStoreRequestType
+    OrderedRead: EnumDataStoreRequestType
+    OrderedRemove: EnumDataStoreRequestType
+    OrderedWrite: EnumDataStoreRequestType
+    RemoveVersionAsync: EnumDataStoreRequestType
+    SetIncrementAsync: EnumDataStoreRequestType
+    SetIncrementSortedAsync: EnumDataStoreRequestType
+    StandardList: EnumDataStoreRequestType
+    StandardRead: EnumDataStoreRequestType
+    StandardRemove: EnumDataStoreRequestType
+    StandardWrite: EnumDataStoreRequestType
+    UpdateAsync: EnumDataStoreRequestType
+    function FromName(self, name: string): EnumDataStoreRequestType?
+    function FromValue(self, value: number): EnumDataStoreRequestType?
+    function GetEnumItems(self): {EnumDataStoreRequestType}
+end
+
+declare extern type EnumDistanceAttenuationMode extends EnumItem with
+end
+
+declare extern type EnumDistanceAttenuationMode_INTERNAL extends Enum with
+    Custom: EnumDistanceAttenuationMode
+    Inverse: EnumDistanceAttenuationMode
+    InverseTapered: EnumDistanceAttenuationMode
+    Linear: EnumDistanceAttenuationMode
+    LinearSquared: EnumDistanceAttenuationMode
+    function FromName(self, name: string): EnumDistanceAttenuationMode?
+    function FromValue(self, value: number): EnumDistanceAttenuationMode?
+    function GetEnumItems(self): {EnumDistanceAttenuationMode}
+end
+
+declare extern type EnumEasingDirection extends EnumItem with
+end
+
+declare extern type EnumEasingDirection_INTERNAL extends Enum with
+    In: EnumEasingDirection
+    InOut: EnumEasingDirection
+    Out: EnumEasingDirection
+    function FromName(self, name: string): EnumEasingDirection?
+    function FromValue(self, value: number): EnumEasingDirection?
+    function GetEnumItems(self): {EnumEasingDirection}
+end
+
+declare extern type EnumEasingStyle extends EnumItem with
+end
+
+declare extern type EnumEasingStyle_INTERNAL extends Enum with
+    Back: EnumEasingStyle
+    Bounce: EnumEasingStyle
+    Circular: EnumEasingStyle
+    Cubic: EnumEasingStyle
+    Elastic: EnumEasingStyle
+    Exponential: EnumEasingStyle
+    Linear: EnumEasingStyle
+    Quad: EnumEasingStyle
+    Quart: EnumEasingStyle
+    Quint: EnumEasingStyle
+    Sine: EnumEasingStyle
+    function FromName(self, name: string): EnumEasingStyle?
+    function FromValue(self, value: number): EnumEasingStyle?
+    function GetEnumItems(self): {EnumEasingStyle}
+end
+
+declare extern type EnumEmitterPositionType extends EnumItem with
+end
+
+declare extern type EnumEmitterPositionType_INTERNAL extends Enum with
+    Instance: EnumEmitterPositionType
+    Parent: EnumEmitterPositionType
+    function FromName(self, name: string): EnumEmitterPositionType?
+    function FromValue(self, value: number): EnumEmitterPositionType?
+    function GetEnumItems(self): {EnumEmitterPositionType}
+end
+
+declare extern type EnumFieldOfViewMode extends EnumItem with
+end
+
+declare extern type EnumFieldOfViewMode_INTERNAL extends Enum with
+    Diagonal: EnumFieldOfViewMode
+    MaxAxis: EnumFieldOfViewMode
+    Vertical: EnumFieldOfViewMode
+    function FromName(self, name: string): EnumFieldOfViewMode?
+    function FromValue(self, value: number): EnumFieldOfViewMode?
+    function GetEnumItems(self): {EnumFieldOfViewMode}
+end
+
+declare extern type EnumFillDirection extends EnumItem with
+end
+
+declare extern type EnumFillDirection_INTERNAL extends Enum with
+    Horizontal: EnumFillDirection
+    Vertical: EnumFillDirection
+    function FromName(self, name: string): EnumFillDirection?
+    function FromValue(self, value: number): EnumFillDirection?
+    function GetEnumItems(self): {EnumFillDirection}
+end
+
+declare extern type EnumFont extends EnumItem with
+end
+
+declare extern type EnumFont_INTERNAL extends Enum with
+    AmaticSC: EnumFont
+    Antique: EnumFont
+    Arcade: EnumFont
+    Arial: EnumFont
+    ArialBold: EnumFont
+    Arimo: EnumFont
+    ArimoBold: EnumFont
+    Bangers: EnumFont
+    Bodoni: EnumFont
+    BuilderSans: EnumFont
+    BuilderSansBold: EnumFont
+    BuilderSansExtraBold: EnumFont
+    BuilderSansMedium: EnumFont
+    Cartoon: EnumFont
+    Code: EnumFont
+    Creepster: EnumFont
+    DenkOne: EnumFont
+    Fantasy: EnumFont
+    Fondamento: EnumFont
+    FredokaOne: EnumFont
+    Garamond: EnumFont
+    Gotham: EnumFont
+    GothamBlack: EnumFont
+    GothamBold: EnumFont
+    GothamMedium: EnumFont
+    GrenzeGotisch: EnumFont
+    Highway: EnumFont
+    IndieFlower: EnumFont
+    JosefinSans: EnumFont
+    Jura: EnumFont
+    Kalam: EnumFont
+    Legacy: EnumFont
+    LuckiestGuy: EnumFont
+    Merriweather: EnumFont
+    Michroma: EnumFont
+    Nunito: EnumFont
+    Oswald: EnumFont
+    PatrickHand: EnumFont
+    PermanentMarker: EnumFont
+    Roboto: EnumFont
+    RobotoCondensed: EnumFont
+    RobotoMono: EnumFont
+    Sarpanch: EnumFont
+    SciFi: EnumFont
+    SourceSans: EnumFont
+    SourceSansBold: EnumFont
+    SourceSansItalic: EnumFont
+    SourceSansLight: EnumFont
+    SourceSansSemibold: EnumFont
+    SpecialElite: EnumFont
+    TitilliumWeb: EnumFont
+    Ubuntu: EnumFont
+    Unknown: EnumFont
+    function FromName(self, name: string): EnumFont?
+    function FromValue(self, value: number): EnumFont?
+    function GetEnumItems(self): {EnumFont}
+end
+
+declare extern type EnumFontStyle extends EnumItem with
+end
+
+declare extern type EnumFontStyle_INTERNAL extends Enum with
+    Italic: EnumFontStyle
+    Normal: EnumFontStyle
+    function FromName(self, name: string): EnumFontStyle?
+    function FromValue(self, value: number): EnumFontStyle?
+    function GetEnumItems(self): {EnumFontStyle}
+end
+
+declare extern type EnumFontWeight extends EnumItem with
+end
+
+declare extern type EnumFontWeight_INTERNAL extends Enum with
+    Bold: EnumFontWeight
+    ExtraBold: EnumFontWeight
+    ExtraLight: EnumFontWeight
+    Heavy: EnumFontWeight
+    Light: EnumFontWeight
+    Medium: EnumFontWeight
+    Regular: EnumFontWeight
+    SemiBold: EnumFontWeight
+    Thin: EnumFontWeight
+    function FromName(self, name: string): EnumFontWeight?
+    function FromValue(self, value: number): EnumFontWeight?
+    function GetEnumItems(self): {EnumFontWeight}
+end
+
+declare extern type EnumForceLimitMode extends EnumItem with
+end
+
+declare extern type EnumForceLimitMode_INTERNAL extends Enum with
+    Magnitude: EnumForceLimitMode
+    PerAxis: EnumForceLimitMode
+    function FromName(self, name: string): EnumForceLimitMode?
+    function FromValue(self, value: number): EnumForceLimitMode?
+    function GetEnumItems(self): {EnumForceLimitMode}
+end
+
+declare extern type EnumHorizontalAlignment extends EnumItem with
+end
+
+declare extern type EnumHorizontalAlignment_INTERNAL extends Enum with
+    Center: EnumHorizontalAlignment
+    Left: EnumHorizontalAlignment
+    Right: EnumHorizontalAlignment
+    function FromName(self, name: string): EnumHorizontalAlignment?
+    function FromValue(self, value: number): EnumHorizontalAlignment?
+    function GetEnumItems(self): {EnumHorizontalAlignment}
+end
+
+declare extern type EnumHumanoidStateType extends EnumItem with
+end
+
+declare extern type EnumHumanoidStateType_INTERNAL extends Enum with
+    Climbing: EnumHumanoidStateType
+    Dead: EnumHumanoidStateType
+    FallingDown: EnumHumanoidStateType
+    Flying: EnumHumanoidStateType
+    Freefall: EnumHumanoidStateType
+    GettingUp: EnumHumanoidStateType
+    Jumping: EnumHumanoidStateType
+    Landed: EnumHumanoidStateType
+    None: EnumHumanoidStateType
+    Physics: EnumHumanoidStateType
+    PlatformStanding: EnumHumanoidStateType
+    Ragdoll: EnumHumanoidStateType
+    Running: EnumHumanoidStateType
+    RunningNoPhysics: EnumHumanoidStateType
+    Seated: EnumHumanoidStateType
+    StrafingNoPhysics: EnumHumanoidStateType
+    Swimming: EnumHumanoidStateType
+    function FromName(self, name: string): EnumHumanoidStateType?
+    function FromValue(self, value: number): EnumHumanoidStateType?
+    function GetEnumItems(self): {EnumHumanoidStateType}
+end
+
+declare extern type EnumInfoType extends EnumItem with
+end
+
+declare extern type EnumInfoType_INTERNAL extends Enum with
+    Asset: EnumInfoType
+    Bundle: EnumInfoType
+    GamePass: EnumInfoType
+    Product: EnumInfoType
+    Subscription: EnumInfoType
+    function FromName(self, name: string): EnumInfoType?
+    function FromValue(self, value: number): EnumInfoType?
+    function GetEnumItems(self): {EnumInfoType}
+end
+
+declare extern type EnumInputActionType extends EnumItem with
+end
+
+declare extern type EnumInputActionType_INTERNAL extends Enum with
+    Bool: EnumInputActionType
+    Direction1D: EnumInputActionType
+    Direction2D: EnumInputActionType
+    Direction3D: EnumInputActionType
+    function FromName(self, name: string): EnumInputActionType?
+    function FromValue(self, value: number): EnumInputActionType?
+    function GetEnumItems(self): {EnumInputActionType}
+end
+
+declare extern type EnumKeyCode extends EnumItem with
+end
+
+declare extern type EnumKeyCode_INTERNAL extends Enum with
+    A: EnumKeyCode
+    B: EnumKeyCode
+    BackSlash: EnumKeyCode
+    Backquote: EnumKeyCode
+    Backspace: EnumKeyCode
+    C: EnumKeyCode
+    CapsLock: EnumKeyCode
+    Comma: EnumKeyCode
+    D: EnumKeyCode
+    Delete: EnumKeyCode
+    Down: EnumKeyCode
+    E: EnumKeyCode
+    Eight: EnumKeyCode
+    End: EnumKeyCode
+    Equals: EnumKeyCode
+    Escape: EnumKeyCode
+    F: EnumKeyCode
+    F1: EnumKeyCode
+    F10: EnumKeyCode
+    F11: EnumKeyCode
+    F12: EnumKeyCode
+    F2: EnumKeyCode
+    F3: EnumKeyCode
+    F4: EnumKeyCode
+    F5: EnumKeyCode
+    F6: EnumKeyCode
+    F7: EnumKeyCode
+    F8: EnumKeyCode
+    F9: EnumKeyCode
+    Five: EnumKeyCode
+    Four: EnumKeyCode
+    G: EnumKeyCode
+    H: EnumKeyCode
+    Home: EnumKeyCode
+    I: EnumKeyCode
+    Insert: EnumKeyCode
+    J: EnumKeyCode
+    K: EnumKeyCode
+    L: EnumKeyCode
+    Left: EnumKeyCode
+    LeftAlt: EnumKeyCode
+    LeftBracket: EnumKeyCode
+    LeftControl: EnumKeyCode
+    LeftShift: EnumKeyCode
+    M: EnumKeyCode
+    Minus: EnumKeyCode
+    N: EnumKeyCode
+    Nine: EnumKeyCode
+    None: EnumKeyCode
+    O: EnumKeyCode
+    One: EnumKeyCode
+    P: EnumKeyCode
+    PageDown: EnumKeyCode
+    PageUp: EnumKeyCode
+    Period: EnumKeyCode
+    Q: EnumKeyCode
+    Quote: EnumKeyCode
+    R: EnumKeyCode
+    Return: EnumKeyCode
+    Right: EnumKeyCode
+    RightAlt: EnumKeyCode
+    RightBracket: EnumKeyCode
+    RightControl: EnumKeyCode
+    RightShift: EnumKeyCode
+    S: EnumKeyCode
+    Semicolon: EnumKeyCode
+    Seven: EnumKeyCode
+    Six: EnumKeyCode
+    Slash: EnumKeyCode
+    Space: EnumKeyCode
+    T: EnumKeyCode
+    Tab: EnumKeyCode
+    Three: EnumKeyCode
+    Two: EnumKeyCode
+    U: EnumKeyCode
+    Unknown: EnumKeyCode
+    Up: EnumKeyCode
+    V: EnumKeyCode
+    W: EnumKeyCode
+    X: EnumKeyCode
+    Y: EnumKeyCode
+    Z: EnumKeyCode
+    Zero: EnumKeyCode
+    function FromName(self, name: string): EnumKeyCode?
+    function FromValue(self, value: number): EnumKeyCode?
+    function GetEnumItems(self): {EnumKeyCode}
+end
+
+declare extern type EnumListenerPositionType extends EnumItem with
+end
+
+declare extern type EnumListenerPositionType_INTERNAL extends Enum with
+    Instance: EnumListenerPositionType
+    Parent: EnumListenerPositionType
+    function FromName(self, name: string): EnumListenerPositionType?
+    function FromValue(self, value: number): EnumListenerPositionType?
+    function GetEnumItems(self): {EnumListenerPositionType}
+end
+
+declare extern type EnumMaterial extends EnumItem with
+end
+
+declare extern type EnumMaterial_INTERNAL extends Enum with
+    Brick: EnumMaterial
+    Concrete: EnumMaterial
+    Glass: EnumMaterial
+    Grass: EnumMaterial
+    Metal: EnumMaterial
+    Neon: EnumMaterial
+    Plastic: EnumMaterial
+    Slate: EnumMaterial
+    SmoothPlastic: EnumMaterial
+    Wood: EnumMaterial
+    function FromName(self, name: string): EnumMaterial?
+    function FromValue(self, value: number): EnumMaterial?
+    function GetEnumItems(self): {EnumMaterial}
+end
+
+declare extern type EnumMouseBehavior extends EnumItem with
+end
+
+declare extern type EnumMouseBehavior_INTERNAL extends Enum with
+    Default: EnumMouseBehavior
+    LockCenter: EnumMouseBehavior
+    LockCurrentPosition: EnumMouseBehavior
+    function FromName(self, name: string): EnumMouseBehavior?
+    function FromValue(self, value: number): EnumMouseBehavior?
+    function GetEnumItems(self): {EnumMouseBehavior}
+end
+
+declare extern type EnumNormalId extends EnumItem with
+end
+
+declare extern type EnumNormalId_INTERNAL extends Enum with
+    Back: EnumNormalId
+    Bottom: EnumNormalId
+    Front: EnumNormalId
+    Left: EnumNormalId
+    Right: EnumNormalId
+    Top: EnumNormalId
+    function FromName(self, name: string): EnumNormalId?
+    function FromValue(self, value: number): EnumNormalId?
+    function GetEnumItems(self): {EnumNormalId}
+end
+
+declare extern type EnumOrientationAlignmentMode extends EnumItem with
+end
+
+declare extern type EnumOrientationAlignmentMode_INTERNAL extends Enum with
+    OneAttachment: EnumOrientationAlignmentMode
+    TwoAttachment: EnumOrientationAlignmentMode
+    function FromName(self, name: string): EnumOrientationAlignmentMode?
+    function FromValue(self, value: number): EnumOrientationAlignmentMode?
+    function GetEnumItems(self): {EnumOrientationAlignmentMode}
+end
+
+declare extern type EnumPartType extends EnumItem with
+end
+
+declare extern type EnumPartType_INTERNAL extends Enum with
+    Ball: EnumPartType
+    Block: EnumPartType
+    CornerWedge: EnumPartType
+    Cylinder: EnumPartType
+    Wedge: EnumPartType
+    function FromName(self, name: string): EnumPartType?
+    function FromValue(self, value: number): EnumPartType?
+    function GetEnumItems(self): {EnumPartType}
+end
+
+declare extern type EnumParticleEmitterShape extends EnumItem with
+end
+
+declare extern type EnumParticleEmitterShape_INTERNAL extends Enum with
+    Box: EnumParticleEmitterShape
+    Cylinder: EnumParticleEmitterShape
+    Disc: EnumParticleEmitterShape
+    Sphere: EnumParticleEmitterShape
+    function FromName(self, name: string): EnumParticleEmitterShape?
+    function FromValue(self, value: number): EnumParticleEmitterShape?
+    function GetEnumItems(self): {EnumParticleEmitterShape}
+end
+
+declare extern type EnumParticleEmitterShapeInOut extends EnumItem with
+end
+
+declare extern type EnumParticleEmitterShapeInOut_INTERNAL extends Enum with
+    InAndOut: EnumParticleEmitterShapeInOut
+    Inward: EnumParticleEmitterShapeInOut
+    Outward: EnumParticleEmitterShapeInOut
+    function FromName(self, name: string): EnumParticleEmitterShapeInOut?
+    function FromValue(self, value: number): EnumParticleEmitterShapeInOut?
+    function GetEnumItems(self): {EnumParticleEmitterShapeInOut}
+end
+
+declare extern type EnumParticleEmitterShapeStyle extends EnumItem with
+end
+
+declare extern type EnumParticleEmitterShapeStyle_INTERNAL extends Enum with
+    Surface: EnumParticleEmitterShapeStyle
+    Volume: EnumParticleEmitterShapeStyle
+    function FromName(self, name: string): EnumParticleEmitterShapeStyle?
+    function FromValue(self, value: number): EnumParticleEmitterShapeStyle?
+    function GetEnumItems(self): {EnumParticleEmitterShapeStyle}
+end
+
+declare extern type EnumParticleFlipbookLayout extends EnumItem with
+end
+
+declare extern type EnumParticleFlipbookLayout_INTERNAL extends Enum with
+    Custom: EnumParticleFlipbookLayout
+    Grid2x2: EnumParticleFlipbookLayout
+    Grid4x4: EnumParticleFlipbookLayout
+    Grid8x8: EnumParticleFlipbookLayout
+    None: EnumParticleFlipbookLayout
+    function FromName(self, name: string): EnumParticleFlipbookLayout?
+    function FromValue(self, value: number): EnumParticleFlipbookLayout?
+    function GetEnumItems(self): {EnumParticleFlipbookLayout}
+end
+
+declare extern type EnumParticleFlipbookMode extends EnumItem with
+end
+
+declare extern type EnumParticleFlipbookMode_INTERNAL extends Enum with
+    Loop: EnumParticleFlipbookMode
+    OneShot: EnumParticleFlipbookMode
+    PingPong: EnumParticleFlipbookMode
+    Random: EnumParticleFlipbookMode
+    function FromName(self, name: string): EnumParticleFlipbookMode?
+    function FromValue(self, value: number): EnumParticleFlipbookMode?
+    function GetEnumItems(self): {EnumParticleFlipbookMode}
+end
+
+declare extern type EnumParticleOrientation extends EnumItem with
+end
+
+declare extern type EnumParticleOrientation_INTERNAL extends Enum with
+    FacingCamera: EnumParticleOrientation
+    FacingCameraWorldUp: EnumParticleOrientation
+    VelocityParallel: EnumParticleOrientation
+    VelocityPerpendicular: EnumParticleOrientation
+    function FromName(self, name: string): EnumParticleOrientation?
+    function FromValue(self, value: number): EnumParticleOrientation?
+    function GetEnumItems(self): {EnumParticleOrientation}
+end
+
+declare extern type EnumPlaybackState extends EnumItem with
+end
+
+declare extern type EnumPlaybackState_INTERNAL extends Enum with
+    Begin: EnumPlaybackState
+    Cancelled: EnumPlaybackState
+    Completed: EnumPlaybackState
+    Delayed: EnumPlaybackState
+    Paused: EnumPlaybackState
+    Playing: EnumPlaybackState
+    function FromName(self, name: string): EnumPlaybackState?
+    function FromValue(self, value: number): EnumPlaybackState?
+    function GetEnumItems(self): {EnumPlaybackState}
+end
+
+declare extern type EnumPositionAlignmentMode extends EnumItem with
+end
+
+declare extern type EnumPositionAlignmentMode_INTERNAL extends Enum with
+    OneAttachment: EnumPositionAlignmentMode
+    TwoAttachment: EnumPositionAlignmentMode
+    function FromName(self, name: string): EnumPositionAlignmentMode?
+    function FromValue(self, value: number): EnumPositionAlignmentMode?
+    function GetEnumItems(self): {EnumPositionAlignmentMode}
+end
+
+declare extern type EnumPredictionMode extends EnumItem with
+end
+
+declare extern type EnumPredictionMode_INTERNAL extends Enum with
+    Automatic: EnumPredictionMode
+    Off: EnumPredictionMode
+    On: EnumPredictionMode
+    function FromName(self, name: string): EnumPredictionMode?
+    function FromValue(self, value: number): EnumPredictionMode?
+    function GetEnumItems(self): {EnumPredictionMode}
+end
+
+declare extern type EnumPredictionStatus extends EnumItem with
+end
+
+declare extern type EnumPredictionStatus_INTERNAL extends Enum with
+    Authoritative: EnumPredictionStatus
+    None: EnumPredictionStatus
+    Predicted: EnumPredictionStatus
+    function FromName(self, name: string): EnumPredictionStatus?
+    function FromValue(self, value: number): EnumPredictionStatus?
+    function GetEnumItems(self): {EnumPredictionStatus}
+end
+
+declare extern type EnumRaycastFilterType extends EnumItem with
+end
+
+declare extern type EnumRaycastFilterType_INTERNAL extends Enum with
+    Blacklist: EnumRaycastFilterType
+    Exclude: EnumRaycastFilterType
+    Include: EnumRaycastFilterType
+    Whitelist: EnumRaycastFilterType
+    function FromName(self, name: string): EnumRaycastFilterType?
+    function FromValue(self, value: number): EnumRaycastFilterType?
+    function GetEnumItems(self): {EnumRaycastFilterType}
+end
+
+declare extern type EnumRenderPriority extends EnumItem with
+end
+
+declare extern type EnumRenderPriority_INTERNAL extends Enum with
+    Camera: EnumRenderPriority
+    Character: EnumRenderPriority
+    First: EnumRenderPriority
+    Input: EnumRenderPriority
+    Last: EnumRenderPriority
+    function FromName(self, name: string): EnumRenderPriority?
+    function FromValue(self, value: number): EnumRenderPriority?
+    function GetEnumItems(self): {EnumRenderPriority}
+end
+
+declare extern type EnumRollOffMode extends EnumItem with
+end
+
+declare extern type EnumRollOffMode_INTERNAL extends Enum with
+    Inverse: EnumRollOffMode
+    InverseTapered: EnumRollOffMode
+    Linear: EnumRollOffMode
+    LinearSquare: EnumRollOffMode
+    function FromName(self, name: string): EnumRollOffMode?
+    function FromValue(self, value: number): EnumRollOffMode?
+    function GetEnumItems(self): {EnumRollOffMode}
+end
+
+declare extern type EnumRotationOrder extends EnumItem with
+end
+
+declare extern type EnumRotationOrder_INTERNAL extends Enum with
+    XYZ: EnumRotationOrder
+    XZY: EnumRotationOrder
+    YXZ: EnumRotationOrder
+    YZX: EnumRotationOrder
+    ZXY: EnumRotationOrder
+    ZYX: EnumRotationOrder
+    function FromName(self, name: string): EnumRotationOrder?
+    function FromValue(self, value: number): EnumRotationOrder?
+    function GetEnumItems(self): {EnumRotationOrder}
+end
+
+declare extern type EnumRunContext extends EnumItem with
+end
+
+declare extern type EnumRunContext_INTERNAL extends Enum with
+    Client: EnumRunContext
+    Legacy: EnumRunContext
+    Server: EnumRunContext
+    function FromName(self, name: string): EnumRunContext?
+    function FromValue(self, value: number): EnumRunContext?
+    function GetEnumItems(self): {EnumRunContext}
+end
+
+declare extern type EnumSortDirection extends EnumItem with
+end
+
+declare extern type EnumSortDirection_INTERNAL extends Enum with
+    Ascending: EnumSortDirection
+    Descending: EnumSortDirection
+    function FromName(self, name: string): EnumSortDirection?
+    function FromValue(self, value: number): EnumSortDirection?
+    function GetEnumItems(self): {EnumSortDirection}
+end
+
+declare extern type EnumSortOrder extends EnumItem with
+end
+
+declare extern type EnumSortOrder_INTERNAL extends Enum with
+    Custom: EnumSortOrder
+    LayoutOrder: EnumSortOrder
+    Name: EnumSortOrder
+    function FromName(self, name: string): EnumSortOrder?
+    function FromValue(self, value: number): EnumSortOrder?
+    function GetEnumItems(self): {EnumSortOrder}
+end
+
+declare extern type EnumStepFrequency extends EnumItem with
+end
+
+declare extern type EnumStepFrequency_INTERNAL extends Enum with
+    Hz1: EnumStepFrequency
+    Hz10: EnumStepFrequency
+    Hz15: EnumStepFrequency
+    Hz30: EnumStepFrequency
+    Hz5: EnumStepFrequency
+    Hz60: EnumStepFrequency
+    function FromName(self, name: string): EnumStepFrequency?
+    function FromValue(self, value: number): EnumStepFrequency?
+    function GetEnumItems(self): {EnumStepFrequency}
+end
+
+declare extern type EnumTextXAlignment extends EnumItem with
+end
+
+declare extern type EnumTextXAlignment_INTERNAL extends Enum with
+    Center: EnumTextXAlignment
+    Left: EnumTextXAlignment
+    Right: EnumTextXAlignment
+    function FromName(self, name: string): EnumTextXAlignment?
+    function FromValue(self, value: number): EnumTextXAlignment?
+    function GetEnumItems(self): {EnumTextXAlignment}
+end
+
+declare extern type EnumTextYAlignment extends EnumItem with
+end
+
+declare extern type EnumTextYAlignment_INTERNAL extends Enum with
+    Bottom: EnumTextYAlignment
+    Center: EnumTextYAlignment
+    Top: EnumTextYAlignment
+    function FromName(self, name: string): EnumTextYAlignment?
+    function FromValue(self, value: number): EnumTextYAlignment?
+    function GetEnumItems(self): {EnumTextYAlignment}
+end
+
+declare extern type EnumTonemapperPreset extends EnumItem with
+end
+
+declare extern type EnumTonemapperPreset_INTERNAL extends Enum with
+    Default: EnumTonemapperPreset
+    Retro: EnumTonemapperPreset
+    function FromName(self, name: string): EnumTonemapperPreset?
+    function FromValue(self, value: number): EnumTonemapperPreset?
+    function GetEnumItems(self): {EnumTonemapperPreset}
+end
+
+declare extern type EnumUserInputType extends EnumItem with
+end
+
+declare extern type EnumUserInputType_INTERNAL extends Enum with
+    Keyboard: EnumUserInputType
+    MouseButton1: EnumUserInputType
+    MouseButton2: EnumUserInputType
+    MouseButton3: EnumUserInputType
+    function FromName(self, name: string): EnumUserInputType?
+    function FromValue(self, value: number): EnumUserInputType?
+    function GetEnumItems(self): {EnumUserInputType}
+end
+
+declare extern type EnumVelocityConstraintMode extends EnumItem with
+end
+
+declare extern type EnumVelocityConstraintMode_INTERNAL extends Enum with
+    Line: EnumVelocityConstraintMode
+    Plane: EnumVelocityConstraintMode
+    Vector: EnumVelocityConstraintMode
+    function FromName(self, name: string): EnumVelocityConstraintMode?
+    function FromValue(self, value: number): EnumVelocityConstraintMode?
+    function GetEnumItems(self): {EnumVelocityConstraintMode}
+end
+
+declare extern type EnumVerticalAlignment extends EnumItem with
+end
+
+declare extern type EnumVerticalAlignment_INTERNAL extends Enum with
+    Bottom: EnumVerticalAlignment
+    Center: EnumVerticalAlignment
+    Top: EnumVerticalAlignment
+    function FromName(self, name: string): EnumVerticalAlignment?
+    function FromValue(self, value: number): EnumVerticalAlignment?
+    function GetEnumItems(self): {EnumVerticalAlignment}
+end
+
+declare extern type EnumZIndexBehavior extends EnumItem with
+end
+
+declare extern type EnumZIndexBehavior_INTERNAL extends Enum with
+    Global: EnumZIndexBehavior
+    Sibling: EnumZIndexBehavior
+    function FromName(self, name: string): EnumZIndexBehavior?
+    function FromValue(self, value: number): EnumZIndexBehavior?
+    function GetEnumItems(self): {EnumZIndexBehavior}
+end
+
 declare extern type TweenInfo with
     DelayTime: number
-    EasingDirection: EnumItem
-    EasingStyle: EnumItem
+    EasingDirection: EnumEasingDirection
+    EasingStyle: EnumEasingStyle
     RepeatCount: number
     Reverses: boolean
     Time: number
@@ -101,7 +1120,7 @@ declare extern type RaycastParams with
     CollisionGroup: string
     ExcludeInstances: {Instance}?
     FilterDescendantsInstances: {Instance}
-    FilterType: EnumItem
+    FilterType: EnumRaycastFilterType
     IgnoreWater: boolean
     IncludeInstances: {Instance}?
     RespectCanCollide: boolean
@@ -122,7 +1141,7 @@ declare extern type CFrame with
     RightVector: Vector3
     Rotation: CFrame
     function ToAxisAngle(self): (Vector3, number)
-    function ToEulerAngles(self, order: EnumItem?): (number, number, number)
+    function ToEulerAngles(self, order: EnumRotationOrder?): (number, number, number)
     function ToEulerAnglesXYZ(self): (number, number, number)
     function ToEulerAnglesYXZ(self): (number, number, number)
     function ToObjectSpace(self, ...: CFrame): ...CFrame
@@ -220,8 +1239,8 @@ end
 declare extern type Font with
     Bold: boolean
     Family: string
-    Style: EnumItem
-    Weight: EnumItem
+    Style: EnumFontStyle
+    Weight: EnumFontWeight
 end
 
 declare extern type Ray with
@@ -320,7 +1339,7 @@ declare extern type Instance with
     function IsDescendantOf(self, ancestor: Instance?): boolean
     Name: string
     Parent: Instance?
-    PredictionMode: EnumItem
+    PredictionMode: EnumPredictionMode
     @deprecated
     function Remove(self): ()
     function SetAttribute(self, name: string, value: boolean | number | string | Vector3 | Color3 | CFrame | {[string]: any} | nil): ()
@@ -365,7 +1384,7 @@ declare extern type AudioEmitter extends Instance with
     AcousticSimulationEnabled: boolean
     AudioInteractionGroup: string
     DistanceAttenuationBounds: NumberRange
-    DistanceAttenuationMode: EnumItem
+    DistanceAttenuationMode: EnumDistanceAttenuationMode
     function GetAngleAttenuation(self): {[number]: number}
     function GetAudibilityFor(self, listener: AudioListener?): number
     function GetConnectedWires(self, pin: string): {Wire}
@@ -374,10 +1393,10 @@ declare extern type AudioEmitter extends Instance with
     function GetInteractingListeners(self): {AudioListener}
     function GetOutputPins(self): {string}
     PositionInstance: Instance?
-    PositionType: EnumItem
+    PositionType: EnumEmitterPositionType
     function SetAngleAttenuation(self, curve: {[number]: number}?): ()
     function SetDistanceAttenuation(self, curve: {[number]: number}?): ()
-    SimulationFidelity: EnumItem -- deprecated
+    SimulationFidelity: EnumAudioSimulationFidelity -- deprecated
     WiringChanged: BVScriptSignal<boolean, string, Instance, Instance>
 end
 
@@ -392,10 +1411,10 @@ declare extern type AudioListener extends Instance with
     function GetInteractingEmitters(self): {AudioEmitter}
     function GetOutputPins(self): {string}
     PositionInstance: Instance?
-    PositionType: EnumItem
+    PositionType: EnumListenerPositionType
     function SetAngleAttenuation(self, curve: {[number]: number}?): ()
     function SetDistanceAttenuation(self, curve: {[number]: number}?): ()
-    SimulationFidelity: EnumItem -- deprecated
+    SimulationFidelity: EnumAudioSimulationFidelity -- deprecated
     WiringChanged: BVScriptSignal<boolean, string, Instance, Instance>
 end
 
@@ -498,8 +1517,8 @@ declare extern type Humanoid extends Instance with
     DisplayName: string
     FreeFalling: BVScriptSignal<boolean>
     function GetMoveVelocity(self): Vector3
-    function GetState(self): EnumItem
-    function GetStateEnabled(self, state: EnumItem): boolean
+    function GetState(self): EnumHumanoidStateType
+    function GetStateEnabled(self, state: EnumHumanoidStateType): boolean
     Health: number
     HealthChanged: BVScriptSignal<number>
     Jump: boolean
@@ -517,9 +1536,9 @@ declare extern type Humanoid extends Instance with
     Running: BVScriptSignal<number>
     SeatPart: Instance?
     Seated: BVScriptSignal<boolean, Instance?>
-    function SetStateEnabled(self, state: EnumItem, enabled: boolean): ()
+    function SetStateEnabled(self, state: EnumHumanoidStateType, enabled: boolean): ()
     Sit: boolean
-    StateChanged: BVScriptSignal<EnumItem, EnumItem>
+    StateChanged: BVScriptSignal<EnumHumanoidStateType, EnumHumanoidStateType>
     function TakeDamage(self, amount: number): ()
     Touched: BVScriptSignal<Instance, Instance>
     UseJumpPower: boolean
@@ -535,21 +1554,21 @@ declare extern type InputAction extends Instance with
     Pressed: BVScriptSignal<boolean>
     Released: BVScriptSignal<boolean>
     StateChanged: BVScriptSignal<any>
-    Type: EnumItem
+    Type: EnumInputActionType
 end
 
 declare extern type InputBinding extends Instance with
-    Backward: EnumItem
+    Backward: EnumKeyCode
     ClampMagnitudeToOne: boolean
-    Down: EnumItem
-    Forward: EnumItem
-    KeyCode: EnumItem
-    Left: EnumItem
-    PrimaryModifier: EnumItem
-    Right: EnumItem
+    Down: EnumKeyCode
+    Forward: EnumKeyCode
+    KeyCode: EnumKeyCode
+    Left: EnumKeyCode
+    PrimaryModifier: EnumKeyCode
+    Right: EnumKeyCode
     Scale: number
-    SecondaryModifier: EnumItem
-    Up: EnumItem
+    SecondaryModifier: EnumKeyCode
+    Up: EnumKeyCode
     Vector2Scale: Vector2
     Vector3Scale: Vector3
 end
@@ -606,26 +1625,26 @@ declare extern type ParticleEmitter extends Instance with
     function Clear(self): ()
     Color: ColorSequence
     Drag: number
-    EmissionDirection: EnumItem
+    EmissionDirection: EnumNormalId
     function Emit(self, particleCount: number?): ()
     Enabled: boolean
     function FastForward(self, seconds: number): ()
     FlipbookFramerate: NumberRange
-    FlipbookLayout: EnumItem
-    FlipbookMode: EnumItem
+    FlipbookLayout: EnumParticleFlipbookLayout
+    FlipbookMode: EnumParticleFlipbookMode
     FlipbookStartRandom: boolean
     Lifetime: NumberRange
     LightEmission: number
     LightInfluence: number
     LockedToPart: boolean
-    Orientation: EnumItem
+    Orientation: EnumParticleOrientation
     Rate: number
     RotSpeed: NumberRange
     Rotation: NumberRange
-    Shape: EnumItem
-    ShapeInOut: EnumItem
+    Shape: EnumParticleEmitterShape
+    ShapeInOut: EnumParticleEmitterShapeInOut
     ShapePartial: number
-    ShapeStyle: EnumItem
+    ShapeStyle: EnumParticleEmitterShapeStyle
     Size: NumberSequence
     Speed: NumberRange
     SpreadAngle: Vector2
@@ -716,7 +1735,7 @@ declare extern type Sound extends Instance with
     Resumed: BVScriptSignal<string>
     RollOffMaxDistance: number
     RollOffMinDistance: number
-    RollOffMode: EnumItem
+    RollOffMode: EnumRollOffMode
     SoundGroup: SoundGroup?
     SoundId: string
     function Stop(self): ()
@@ -735,7 +1754,7 @@ declare extern type SoundService extends Instance with
 end
 
 declare extern type SurfaceAppearance extends Instance with
-    AlphaMode: EnumItem
+    AlphaMode: EnumAlphaMode
     Color: Color3
     ColorMap: string
     EmissiveStrength: number
@@ -767,12 +1786,12 @@ end
 
 declare extern type AlignOrientation extends Constraint with
     Active: boolean
-    AlignType: EnumItem
+    AlignType: EnumAlignType
     CFrame: CFrame
     LookAtPosition: Vector3
     MaxAngularVelocity: number
     MaxTorque: number
-    Mode: EnumItem
+    Mode: EnumOrientationAlignmentMode
     PrimaryAxis: Vector3
     PrimaryAxisOnly: boolean -- deprecated
     ReactionTorqueEnabled: boolean
@@ -785,12 +1804,12 @@ end
 declare extern type AlignPosition extends Constraint with
     Active: boolean
     ApplyAtCenterOfMass: boolean
-    ForceLimitMode: EnumItem
-    ForceRelativeTo: EnumItem
+    ForceLimitMode: EnumForceLimitMode
+    ForceRelativeTo: EnumActuatorRelativeTo
     MaxAxesForce: Vector3
     MaxForce: number
     MaxVelocity: number
-    Mode: EnumItem
+    Mode: EnumPositionAlignmentMode
     Position: Vector3
     ReactionForceEnabled: boolean
     Responsiveness: number
@@ -803,7 +1822,7 @@ declare extern type AngularVelocity extends Constraint with
     AngularVelocity: Vector3
     MaxTorque: number
     ReactionTorqueEnabled: boolean
-    RelativeTo: EnumItem
+    RelativeTo: EnumActuatorRelativeTo
     Visible: boolean
 end
 
@@ -840,7 +1859,7 @@ declare extern type BasePart extends PVInstance with
     function GetRenderCFrame(self): CFrame
     Locked: boolean
     Mass: number
-    Material: EnumItem
+    Material: EnumMaterial
     Position: Vector3
     RotVelocity: Vector3 -- deprecated
     Rotation: Vector3
@@ -855,7 +1874,7 @@ end
 declare extern type BaseScript extends LuaSourceContainer with
     Disabled: boolean
     Enabled: boolean
-    RunContext: EnumItem
+    RunContext: EnumRunContext
 end
 
 declare extern type BloomEffect extends PostEffect with
@@ -873,10 +1892,10 @@ end
 declare extern type Camera extends PVInstance with
     CFrame: CFrame
     CameraSubject: Instance?
-    CameraType: EnumItem
+    CameraType: EnumCameraType
     DiagonalFieldOfView: number
     FieldOfView: number
-    FieldOfViewMode: EnumItem
+    FieldOfViewMode: EnumFieldOfViewMode
     Focus: CFrame
     function GetPartsObscuringTarget(self, castPoints: {Vector3}, ignoreList: {Instance}): {Instance}
     function GetRenderCFrame(self): CFrame
@@ -901,7 +1920,7 @@ declare extern type ColorCorrectionEffect extends PostEffect with
 end
 
 declare extern type ColorGradingEffect extends PostEffect with
-    TonemapperPreset: EnumItem
+    TonemapperPreset: EnumTonemapperPreset
 end
 
 declare extern type GuiBase2d extends GuiBase with
@@ -911,7 +1930,7 @@ declare extern type GuiBase2d extends GuiBase with
 end
 
 declare extern type HingeConstraint extends Constraint with
-    ActuatorType: EnumItem
+    ActuatorType: EnumActuatorType
     AngularResponsiveness: number
     AngularSpeed: number
     AngularVelocity: number
@@ -936,7 +1955,7 @@ end
 
 declare extern type LinearVelocity extends Constraint with
     Active: boolean
-    ForceLimitMode: EnumItem
+    ForceLimitMode: EnumForceLimitMode
     ForceLimitsEnabled: boolean
     LineDirection: Vector3
     LineVelocity: number
@@ -946,10 +1965,10 @@ declare extern type LinearVelocity extends Constraint with
     PlaneVelocity: Vector2
     PrimaryTangentAxis: Vector3
     ReactionForceEnabled: boolean
-    RelativeTo: EnumItem
+    RelativeTo: EnumActuatorRelativeTo
     SecondaryTangentAxis: Vector3
     VectorVelocity: Vector3
-    VelocityConstraintMode: EnumItem
+    VelocityConstraintMode: EnumVelocityConstraintMode
     Visible: boolean
 end
 
@@ -1026,9 +2045,9 @@ declare extern type SpringConstraint extends Constraint with
 end
 
 declare extern type StarterGui extends BasePlayerGui with
-    function GetCoreGuiEnabled(self, coreGuiType: EnumItem): boolean
+    function GetCoreGuiEnabled(self, coreGuiType: EnumCoreGuiType): boolean
     ResetPlayerGuiOnSpawn: boolean -- deprecated
-    function SetCoreGuiEnabled(self, coreGuiType: EnumItem, enabled: boolean): ()
+    function SetCoreGuiEnabled(self, coreGuiType: EnumCoreGuiType, enabled: boolean): ()
     ShowDevelopmentGui: boolean
 end
 
@@ -1038,7 +2057,7 @@ end
 
 declare extern type Torque extends Constraint with
     Active: boolean
-    RelativeTo: EnumItem
+    RelativeTo: EnumActuatorRelativeTo
     Torque: Vector3
     Visible: boolean
 end
@@ -1050,7 +2069,7 @@ declare extern type VectorForce extends Constraint with
     Active: boolean
     ApplyAtCenterOfMass: boolean
     Force: Vector3
-    RelativeTo: EnumItem
+    RelativeTo: EnumActuatorRelativeTo
     Visible: boolean
 end
 
@@ -1066,7 +2085,7 @@ declare extern type GuiObject extends GuiBase2d with
     BackgroundColor3: Color3
     BackgroundTransparency: number
     BorderColor3: Color3
-    BorderMode: EnumItem
+    BorderMode: EnumBorderMode
     BorderSizePixel: number
     Interactable: boolean
     LayoutOrder: number
@@ -1082,14 +2101,14 @@ end
 
 declare extern type LayerCollector extends GuiBase2d with
     ResetOnSpawn: boolean
-    ZIndexBehavior: EnumItem
+    ZIndexBehavior: EnumZIndexBehavior
 end
 
 declare extern type Script extends BaseScript with
 end
 
 declare extern type TriangleMeshPart extends BasePart with
-    CollisionFidelity: EnumItem
+    CollisionFidelity: EnumCollisionFidelity
 end
 
 declare extern type UICorner extends UIComponent with
@@ -1113,7 +2132,7 @@ declare extern type UIPadding extends UIComponent with
 end
 
 declare extern type UIStroke extends UIComponent with
-    ApplyStrokeMode: EnumItem
+    ApplyStrokeMode: EnumApplyStrokeMode
     Color: Color3
     Enabled: boolean
     Thickness: number
@@ -1161,7 +2180,7 @@ declare extern type MeshPart extends TriangleMeshPart with
 end
 
 declare extern type Part extends FormFactorPart with
-    Shape: EnumItem
+    Shape: EnumPartType
 end
 
 declare extern type ScreenGui extends LayerCollector with
@@ -1176,7 +2195,7 @@ declare extern type TextBox extends GuiObject with
     CursorPosition: number
     FocusLost: BVScriptSignal<boolean>
     Focused: BVScriptSignal<()>
-    Font: EnumItem
+    Font: EnumFont
     FontFace: Font
     function IsFocused(self): boolean
     MultiLine: boolean
@@ -1192,16 +2211,16 @@ declare extern type TextBox extends GuiObject with
     TextSize: number
     TextStrokeColor3: Color3
     TextStrokeTransparency: number
-    TextXAlignment: EnumItem
-    TextYAlignment: EnumItem
+    TextXAlignment: EnumTextXAlignment
+    TextYAlignment: EnumTextYAlignment
 end
 
 declare extern type UIGridStyleLayout extends UILayout with
 end
 
 declare extern type Workspace extends WorldRoot with
-    AuthorityMode: EnumItem
-    CurrentCamera: Camera?
+    AuthorityMode: EnumAuthorityMode
+    CurrentCamera: Camera
     function GetRealPhysicsFPS(self): number
     function GetRenderedServerTime(self, instance: Instance?): number
     function GetServerTimeNow(self): number
@@ -1219,7 +2238,7 @@ declare extern type SpawnLocation extends Part with
 end
 
 declare extern type TextButton extends GuiButton with
-    Font: EnumItem
+    Font: EnumFont
     FontFace: Font
     RichText: boolean
     Text: string
@@ -1228,12 +2247,12 @@ declare extern type TextButton extends GuiButton with
     TextSize: number
     TextStrokeColor3: Color3
     TextStrokeTransparency: number
-    TextXAlignment: EnumItem
-    TextYAlignment: EnumItem
+    TextXAlignment: EnumTextXAlignment
+    TextYAlignment: EnumTextYAlignment
 end
 
 declare extern type TextLabel extends GuiLabel with
-    Font: EnumItem
+    Font: EnumFont
     FontFace: Font
     RichText: boolean
     Text: string
@@ -1242,16 +2261,16 @@ declare extern type TextLabel extends GuiLabel with
     TextSize: number
     TextStrokeColor3: Color3
     TextStrokeTransparency: number
-    TextXAlignment: EnumItem
-    TextYAlignment: EnumItem
+    TextXAlignment: EnumTextXAlignment
+    TextYAlignment: EnumTextYAlignment
 end
 
 declare extern type UIListLayout extends UIGridStyleLayout with
-    FillDirection: EnumItem
-    HorizontalAlignment: EnumItem
+    FillDirection: EnumFillDirection
+    HorizontalAlignment: EnumHorizontalAlignment
     Padding: UDim
-    SortOrder: EnumItem
-    VerticalAlignment: EnumItem
+    SortOrder: EnumSortOrder
+    VerticalAlignment: EnumVerticalAlignment
 end
 
 declare extern type ReplicatedStorage extends Instance with
@@ -1269,7 +2288,7 @@ end
 declare extern type Tween with
     function Cancel(self): ()
     ClassName: string
-    Completed: BVScriptSignal<EnumItem>
+    Completed: BVScriptSignal<EnumPlaybackState>
     function IsA(self, className: string): boolean
     Name: string
     function Pause(self): ()
@@ -1294,7 +2313,7 @@ declare extern type PlayerMouse with
     Origin: CFrame
     Target: BasePart?
     TargetFilter: Instance?
-    TargetSurface: EnumItem
+    TargetSurface: EnumNormalId
     UnitRay: Ray
     ViewSizeX: number
     ViewSizeY: number
@@ -1376,7 +2395,7 @@ declare extern type DataStore with
     function IncrementAsync(self, key: string, delta: number?, userIds: {number}?, options: DataStoreIncrementOptions?): (number, DataStoreKeyInfo)
     function IsA(self, className: string): boolean
     function ListKeysAsync(self, prefix: string?, pageSize: number?, cursor: string?, excludeDeleted: boolean?): DataStoreKeyPages
-    function ListVersionsAsync(self, key: string, sortDirection: EnumItem?, minDate: number?, maxDate: number?, pageSize: number?): DataStoreVersionPages
+    function ListVersionsAsync(self, key: string, sortDirection: EnumSortDirection?, minDate: number?, maxDate: number?, pageSize: number?): DataStoreVersionPages
     Name: string
     Parent: Instance
     function RemoveAsync(self, key: string): (any, DataStoreKeyInfo)
@@ -1401,9 +2420,9 @@ end
 
 declare extern type RunService with
     function BindToRenderStep(self, name: string, priority: number, callback: (deltaTime: number) -> ()): ()
-    function BindToSimulation(self, callback: (deltaTime: number) -> (), frequency: EnumItem?, priority: number?): BVScriptConnection
+    function BindToSimulation(self, callback: (deltaTime: number) -> (), frequency: EnumStepFrequency?, priority: number?): BVScriptConnection
     ClassName: string
-    function GetPredictionStatus(self, instance: Instance): EnumItem
+    function GetPredictionStatus(self, instance: Instance): EnumPredictionStatus
     function GetRenderedSessionTick(self, instance: Instance?): number
     function GetSessionTick(self): number
     Heartbeat: BVScriptSignal<number>
@@ -1424,7 +2443,7 @@ declare extern type RunService with
     RenderStepped: BVScriptSignal<number>
     Rollback: BVScriptSignal<number>
     function SetCorrectionSmoothing(self, instance: Instance, enabled: boolean): ()
-    function SetPredictionMode(self, instance: Instance, mode: EnumItem): ()
+    function SetPredictionMode(self, instance: Instance, mode: EnumPredictionMode): ()
     Stepped: BVScriptSignal<number, number>
     function UnbindFromRenderStep(self, name: string): ()
 end
@@ -1436,7 +2455,7 @@ declare extern type Players with
     function GetPlayerFromCharacter(self, character: Instance): Player?
     function GetPlayers(self): {Player}
     function IsA(self, className: string): boolean
-    LocalPlayer: Player?
+    LocalPlayer: Player
     MaxPlayers: number
     Name: string
     PlayerAdded: BVScriptSignal<Player>
@@ -1451,11 +2470,11 @@ declare extern type UserInputService with
     function GetFocusedTextBox(self): TextBox?
     function GetMouseDelta(self): Vector2
     function GetMouseLocation(self): Vector2
-    InputBegan: BVScriptSignal<{ KeyCode: EnumItem, UserInputType: EnumItem }, boolean>
-    InputEnded: BVScriptSignal<{ KeyCode: EnumItem, UserInputType: EnumItem }, boolean>
+    InputBegan: BVScriptSignal<{ KeyCode: EnumKeyCode, UserInputType: EnumUserInputType }, boolean>
+    InputEnded: BVScriptSignal<{ KeyCode: EnumKeyCode, UserInputType: EnumUserInputType }, boolean>
     function IsA(self, className: string): boolean
-    function IsKeyDown(self, key: EnumItem): boolean
-    MouseBehavior: EnumItem
+    function IsKeyDown(self, key: EnumKeyCode): boolean
+    MouseBehavior: EnumMouseBehavior
     MouseIconEnabled: boolean
     Name: string
 end
@@ -1470,7 +2489,7 @@ end
 declare extern type TweenService with
     ClassName: string
     function Create(self, instance: Instance, tweenInfo: TweenInfo?, properties: {[string]: any}): Tween
-    function GetValue(self, alpha: number, easingStyle: EnumItem, easingDirection: EnumItem): number
+    function GetValue(self, alpha: number, easingStyle: EnumEasingStyle, easingDirection: EnumEasingDirection): number
     function IsA(self, className: string): boolean
     Name: string
 end
@@ -1506,7 +2525,7 @@ declare extern type DataStoreService with
     function GetDataStore(self, name: string, scope: string?, options: DataStoreOptions?): DataStore
     function GetGlobalDataStore(self): DataStore
     function GetOrderedDataStore(self, name: string, scope: string?): OrderedDataStore
-    function GetRequestBudgetForRequestType(self, requestType: EnumItem): number
+    function GetRequestBudgetForRequestType(self, requestType: EnumDataStoreRequestType): number
     function IsA(self, className: string): boolean
     function ListDataStoresAsync(self, prefix: string?, pageSize: number?, cursor: string?): DataStoreListingPages
     Name: string
@@ -1523,8 +2542,8 @@ end
 declare extern type MarketplaceService with
     ClassName: string
     @deprecated
-    function GetProductInfo(self, assetId: number, infoType: EnumItem?): { [string]: any }
-    function GetProductInfoAsync(self, assetId: number, infoType: EnumItem?): { [string]: any }
+    function GetProductInfo(self, assetId: number, infoType: EnumInfoType?): { [string]: any }
+    function GetProductInfoAsync(self, assetId: number, infoType: EnumInfoType?): { [string]: any }
     function IsA(self, className: string): boolean
     Name: string
 end
@@ -1543,11 +2562,11 @@ end
 
 declare extern type DataModel with
     GetService: ((self: DataModel, service: "Workspace") -> Workspace) & ((self: DataModel, service: "Lighting") -> Lighting) & ((self: DataModel, service: "StarterGui") -> StarterGui) & ((self: DataModel, service: "SoundService") -> SoundService) & ((self: DataModel, service: "RunService") -> RunService) & ((self: DataModel, service: "Players") -> Players) & ((self: DataModel, service: "UserInputService") -> UserInputService) & ((self: DataModel, service: "Debris") -> Debris) & ((self: DataModel, service: "TweenService") -> TweenService) & ((self: DataModel, service: "CollectionService") -> CollectionService) & ((self: DataModel, service: "HttpService") -> HttpService) & ((self: DataModel, service: "DataStoreService") -> DataStoreService) & ((self: DataModel, service: "MessagingService") -> MessagingService) & ((self: DataModel, service: "MarketplaceService") -> MarketplaceService) & ((self: DataModel, service: "StarterPlayer") -> StarterPlayer) & ((self: DataModel, service: "ReplicatedStorage") -> ReplicatedStorage) & ((self: DataModel, service: "ServerStorage") -> ServerStorage) & ((self: DataModel, service: "ServerScriptService") -> ServerScriptService) & ((self: DataModel, service: "StarterPlayerScripts") -> StarterPlayerScripts) & ((self: DataModel, service: string) -> Instance)
-    function BindToClose(self, callback: (reason: EnumItem) -> ()): ()
+    function BindToClose(self, callback: (reason: EnumCloseReason) -> ()): ()
     ClassName: string
     CollectionService: CollectionService
     CreatorId: number
-    CreatorType: EnumItem
+    CreatorType: EnumCreatorType
     DataStoreService: DataStoreService
     Debris: Debris
     GameId: number
@@ -1593,7 +2612,7 @@ declare BrickColor: {
 declare CFrame: {
     Angles: (rx: number, ry: number, rz: number) -> CFrame,
     fromAxisAngle: (axis: Vector3, angle: number) -> CFrame,
-    fromEulerAngles: (rx: number, ry: number, rz: number, order: EnumItem?) -> CFrame,
+    fromEulerAngles: (rx: number, ry: number, rz: number, order: EnumRotationOrder?) -> CFrame,
     fromEulerAnglesXYZ: (rx: number, ry: number, rz: number) -> CFrame,
     fromEulerAnglesYXZ: (rx: number, ry: number, rz: number) -> CFrame,
     fromMatrix: (pos: Vector3, vX: Vector3, vY: Vector3, vZ: Vector3?) -> CFrame,
@@ -1622,8 +2641,8 @@ declare ColorSequenceKeypoint: {
 }
 
 declare Font: {
-    fromEnum: (font: EnumItem) -> Font,
-    new: (family: string, weight: EnumItem?, style: EnumItem?) -> Font,
+    fromEnum: (font: EnumFont) -> Font,
+    new: (family: string, weight: EnumFontWeight?, style: EnumFontStyle?) -> Font,
 }
 
 declare Instance: {
@@ -1655,7 +2674,7 @@ declare RaycastParams: {
 }
 
 declare TweenInfo: {
-    new: (time: number?, easingStyle: EnumItem?, easingDirection: EnumItem?, repeatCount: number?, reverses: boolean?, delayTime: number?) -> TweenInfo,
+    new: (time: number?, easingStyle: EnumEasingStyle?, easingDirection: EnumEasingDirection?, repeatCount: number?, reverses: boolean?, delayTime: number?) -> TweenInfo,
 }
 
 declare UDim: {
@@ -1685,75 +2704,69 @@ declare Vector3: {
     zero: Vector3,
 }
 
-export type Enum = {
-    FromName: (self: Enum, name: string) -> EnumItem?,
-    FromValue: (self: Enum, value: number) -> EnumItem?,
-    GetEnumItems: (self: Enum) -> {EnumItem},
-}
-
 declare Enum: {
     GetEnums: (self: any) -> {Enum},
-    ActuatorRelativeTo: Enum & { Attachment0: EnumItem, Attachment1: EnumItem, World: EnumItem },
-    ActuatorType: Enum & { Motor: EnumItem, None: EnumItem, Servo: EnumItem },
-    AlignType: Enum & { AllAxes: EnumItem, Parallel: EnumItem, Perpendicular: EnumItem, PrimaryAxisLookAt: EnumItem, PrimaryAxisParallel: EnumItem, PrimaryAxisPerpendicular: EnumItem },
-    AlphaMode: Enum & { Opaque: EnumItem, Overlay: EnumItem, TintMask: EnumItem, Transparency: EnumItem },
-    ApplyStrokeMode: Enum & { Border: EnumItem, Contextual: EnumItem },
-    AssetType: Enum & { AnimatedImage: EnumItem, Animation: EnumItem, Audio: EnumItem, AvatarBackground: EnumItem, BackAccessory: EnumItem, Badge: EnumItem, ClimbAnimation: EnumItem, ComputeFunction: EnumItem, DeathAnimation: EnumItem, Decal: EnumItem, DressSkirtAccessory: EnumItem, DynamicHead: EnumItem, EarAccessory: EnumItem, EmoteAnimation: EnumItem, EyeAccessory: EnumItem, EyeMakeup: EnumItem, EyebrowAccessory: EnumItem, EyelashAccessory: EnumItem, Face: EnumItem, FaceAccessory: EnumItem, FaceMakeup: EnumItem, FallAnimation: EnumItem, FontFamily: EnumItem, FrontAccessory: EnumItem, GamePass: EnumItem, Gear: EnumItem, HairAccessory: EnumItem, Hat: EnumItem, Head: EnumItem, IdleAnimation: EnumItem, Image: EnumItem, JacketAccessory: EnumItem, JumpAnimation: EnumItem, LeftArm: EnumItem, LeftLeg: EnumItem, LeftShoeAccessory: EnumItem, LipMakeup: EnumItem, Lua: EnumItem, Mesh: EnumItem, MeshPart: EnumItem, Model: EnumItem, MoodAnimation: EnumItem, NeckAccessory: EnumItem, Package: EnumItem, Pants: EnumItem, PantsAccessory: EnumItem, Place: EnumItem, Plugin: EnumItem, PoseAnimation: EnumItem, RightArm: EnumItem, RightLeg: EnumItem, RightShoeAccessory: EnumItem, RunAnimation: EnumItem, Shirt: EnumItem, ShirtAccessory: EnumItem, ShortsAccessory: EnumItem, ShoulderAccessory: EnumItem, SpawnEffect: EnumItem, SweaterAccessory: EnumItem, SwimAnimation: EnumItem, TShirt: EnumItem, TShirtAccessory: EnumItem, TextDocument: EnumItem, Torso: EnumItem, Video: EnumItem, WaistAccessory: EnumItem, WalkAnimation: EnumItem },
-    AudioSimulationFidelity: Enum & { Automatic: EnumItem, None: EnumItem },
-    AuthorityMode: Enum & { Automatic: EnumItem, Server: EnumItem },
-    BorderMode: Enum & { Inset: EnumItem, Middle: EnumItem, Outline: EnumItem },
-    CameraType: Enum & { Attach: EnumItem, Custom: EnumItem, Fixed: EnumItem, Follow: EnumItem, Orbital: EnumItem, Scriptable: EnumItem, Track: EnumItem, Watch: EnumItem },
-    CloseReason: Enum & { DeveloperShutdown: EnumItem, DeveloperUpdate: EnumItem, Moderation: EnumItem, OutOfMemory: EnumItem, RobloxMaintenance: EnumItem, ServerEmpty: EnumItem, Unknown: EnumItem },
-    CollisionFidelity: Enum & { Box: EnumItem, Default: EnumItem, Hull: EnumItem, PreciseConvexDecomposition: EnumItem },
-    CoreGuiType: Enum & { All: EnumItem, AvatarSwitcher: EnumItem, Backpack: EnumItem, Captures: EnumItem, Chat: EnumItem, EmotesMenu: EnumItem, ExperienceShop: EnumItem, Health: EnumItem, PlayerList: EnumItem, SelfView: EnumItem },
-    CreatorType: Enum & { Group: EnumItem, User: EnumItem },
-    DataStoreRequestType: Enum & { GetAsync: EnumItem, GetSortedAsync: EnumItem, GetVersionAsync: EnumItem, ListAsync: EnumItem, OnUpdate: EnumItem, OrderedList: EnumItem, OrderedRead: EnumItem, OrderedRemove: EnumItem, OrderedWrite: EnumItem, RemoveVersionAsync: EnumItem, SetIncrementAsync: EnumItem, SetIncrementSortedAsync: EnumItem, StandardList: EnumItem, StandardRead: EnumItem, StandardRemove: EnumItem, StandardWrite: EnumItem, UpdateAsync: EnumItem },
-    DistanceAttenuationMode: Enum & { Custom: EnumItem, Inverse: EnumItem, InverseTapered: EnumItem, Linear: EnumItem, LinearSquared: EnumItem },
-    EasingDirection: Enum & { In: EnumItem, InOut: EnumItem, Out: EnumItem },
-    EasingStyle: Enum & { Back: EnumItem, Bounce: EnumItem, Circular: EnumItem, Cubic: EnumItem, Elastic: EnumItem, Exponential: EnumItem, Linear: EnumItem, Quad: EnumItem, Quart: EnumItem, Quint: EnumItem, Sine: EnumItem },
-    EmitterPositionType: Enum & { Instance: EnumItem, Parent: EnumItem },
-    FieldOfViewMode: Enum & { Diagonal: EnumItem, MaxAxis: EnumItem, Vertical: EnumItem },
-    FillDirection: Enum & { Horizontal: EnumItem, Vertical: EnumItem },
-    Font: Enum & { AmaticSC: EnumItem, Antique: EnumItem, Arcade: EnumItem, Arial: EnumItem, ArialBold: EnumItem, Arimo: EnumItem, ArimoBold: EnumItem, Bangers: EnumItem, Bodoni: EnumItem, BuilderSans: EnumItem, BuilderSansBold: EnumItem, BuilderSansExtraBold: EnumItem, BuilderSansMedium: EnumItem, Cartoon: EnumItem, Code: EnumItem, Creepster: EnumItem, DenkOne: EnumItem, Fantasy: EnumItem, Fondamento: EnumItem, FredokaOne: EnumItem, Garamond: EnumItem, Gotham: EnumItem, GothamBlack: EnumItem, GothamBold: EnumItem, GothamMedium: EnumItem, GrenzeGotisch: EnumItem, Highway: EnumItem, IndieFlower: EnumItem, JosefinSans: EnumItem, Jura: EnumItem, Kalam: EnumItem, Legacy: EnumItem, LuckiestGuy: EnumItem, Merriweather: EnumItem, Michroma: EnumItem, Nunito: EnumItem, Oswald: EnumItem, PatrickHand: EnumItem, PermanentMarker: EnumItem, Roboto: EnumItem, RobotoCondensed: EnumItem, RobotoMono: EnumItem, Sarpanch: EnumItem, SciFi: EnumItem, SourceSans: EnumItem, SourceSansBold: EnumItem, SourceSansItalic: EnumItem, SourceSansLight: EnumItem, SourceSansSemibold: EnumItem, SpecialElite: EnumItem, TitilliumWeb: EnumItem, Ubuntu: EnumItem, Unknown: EnumItem },
-    FontStyle: Enum & { Italic: EnumItem, Normal: EnumItem },
-    FontWeight: Enum & { Bold: EnumItem, ExtraBold: EnumItem, ExtraLight: EnumItem, Heavy: EnumItem, Light: EnumItem, Medium: EnumItem, Regular: EnumItem, SemiBold: EnumItem, Thin: EnumItem },
-    ForceLimitMode: Enum & { Magnitude: EnumItem, PerAxis: EnumItem },
-    HorizontalAlignment: Enum & { Center: EnumItem, Left: EnumItem, Right: EnumItem },
-    HumanoidStateType: Enum & { Climbing: EnumItem, Dead: EnumItem, FallingDown: EnumItem, Flying: EnumItem, Freefall: EnumItem, GettingUp: EnumItem, Jumping: EnumItem, Landed: EnumItem, None: EnumItem, Physics: EnumItem, PlatformStanding: EnumItem, Ragdoll: EnumItem, Running: EnumItem, RunningNoPhysics: EnumItem, Seated: EnumItem, StrafingNoPhysics: EnumItem, Swimming: EnumItem },
-    InfoType: Enum & { Asset: EnumItem, Bundle: EnumItem, GamePass: EnumItem, Product: EnumItem, Subscription: EnumItem },
-    InputActionType: Enum & { Bool: EnumItem, Direction1D: EnumItem, Direction2D: EnumItem, Direction3D: EnumItem },
-    KeyCode: Enum & { A: EnumItem, B: EnumItem, BackSlash: EnumItem, Backquote: EnumItem, Backspace: EnumItem, C: EnumItem, CapsLock: EnumItem, Comma: EnumItem, D: EnumItem, Delete: EnumItem, Down: EnumItem, E: EnumItem, Eight: EnumItem, End: EnumItem, Equals: EnumItem, Escape: EnumItem, F: EnumItem, F1: EnumItem, F10: EnumItem, F11: EnumItem, F12: EnumItem, F2: EnumItem, F3: EnumItem, F4: EnumItem, F5: EnumItem, F6: EnumItem, F7: EnumItem, F8: EnumItem, F9: EnumItem, Five: EnumItem, Four: EnumItem, G: EnumItem, H: EnumItem, Home: EnumItem, I: EnumItem, Insert: EnumItem, J: EnumItem, K: EnumItem, L: EnumItem, Left: EnumItem, LeftAlt: EnumItem, LeftBracket: EnumItem, LeftControl: EnumItem, LeftShift: EnumItem, M: EnumItem, Minus: EnumItem, N: EnumItem, Nine: EnumItem, None: EnumItem, O: EnumItem, One: EnumItem, P: EnumItem, PageDown: EnumItem, PageUp: EnumItem, Period: EnumItem, Q: EnumItem, Quote: EnumItem, R: EnumItem, Return: EnumItem, Right: EnumItem, RightAlt: EnumItem, RightBracket: EnumItem, RightControl: EnumItem, RightShift: EnumItem, S: EnumItem, Semicolon: EnumItem, Seven: EnumItem, Six: EnumItem, Slash: EnumItem, Space: EnumItem, T: EnumItem, Tab: EnumItem, Three: EnumItem, Two: EnumItem, U: EnumItem, Unknown: EnumItem, Up: EnumItem, V: EnumItem, W: EnumItem, X: EnumItem, Y: EnumItem, Z: EnumItem, Zero: EnumItem },
-    ListenerPositionType: Enum & { Instance: EnumItem, Parent: EnumItem },
-    Material: Enum & { Brick: EnumItem, Concrete: EnumItem, Glass: EnumItem, Grass: EnumItem, Metal: EnumItem, Neon: EnumItem, Plastic: EnumItem, Slate: EnumItem, SmoothPlastic: EnumItem, Wood: EnumItem },
-    MouseBehavior: Enum & { Default: EnumItem, LockCenter: EnumItem, LockCurrentPosition: EnumItem },
-    NormalId: Enum & { Back: EnumItem, Bottom: EnumItem, Front: EnumItem, Left: EnumItem, Right: EnumItem, Top: EnumItem },
-    OrientationAlignmentMode: Enum & { OneAttachment: EnumItem, TwoAttachment: EnumItem },
-    PartType: Enum & { Ball: EnumItem, Block: EnumItem, CornerWedge: EnumItem, Cylinder: EnumItem, Wedge: EnumItem },
-    ParticleEmitterShape: Enum & { Box: EnumItem, Cylinder: EnumItem, Disc: EnumItem, Sphere: EnumItem },
-    ParticleEmitterShapeInOut: Enum & { InAndOut: EnumItem, Inward: EnumItem, Outward: EnumItem },
-    ParticleEmitterShapeStyle: Enum & { Surface: EnumItem, Volume: EnumItem },
-    ParticleFlipbookLayout: Enum & { Custom: EnumItem, Grid2x2: EnumItem, Grid4x4: EnumItem, Grid8x8: EnumItem, None: EnumItem },
-    ParticleFlipbookMode: Enum & { Loop: EnumItem, OneShot: EnumItem, PingPong: EnumItem, Random: EnumItem },
-    ParticleOrientation: Enum & { FacingCamera: EnumItem, FacingCameraWorldUp: EnumItem, VelocityParallel: EnumItem, VelocityPerpendicular: EnumItem },
-    PlaybackState: Enum & { Begin: EnumItem, Cancelled: EnumItem, Completed: EnumItem, Delayed: EnumItem, Paused: EnumItem, Playing: EnumItem },
-    PositionAlignmentMode: Enum & { OneAttachment: EnumItem, TwoAttachment: EnumItem },
-    PredictionMode: Enum & { Automatic: EnumItem, Off: EnumItem, On: EnumItem },
-    PredictionStatus: Enum & { Authoritative: EnumItem, None: EnumItem, Predicted: EnumItem },
-    RaycastFilterType: Enum & { Blacklist: EnumItem, Exclude: EnumItem, Include: EnumItem, Whitelist: EnumItem },
-    RenderPriority: Enum & { Camera: EnumItem, Character: EnumItem, First: EnumItem, Input: EnumItem, Last: EnumItem },
-    RollOffMode: Enum & { Inverse: EnumItem, InverseTapered: EnumItem, Linear: EnumItem, LinearSquare: EnumItem },
-    RotationOrder: Enum & { XYZ: EnumItem, XZY: EnumItem, YXZ: EnumItem, YZX: EnumItem, ZXY: EnumItem, ZYX: EnumItem },
-    RunContext: Enum & { Client: EnumItem, Legacy: EnumItem, Server: EnumItem },
-    SortDirection: Enum & { Ascending: EnumItem, Descending: EnumItem },
-    SortOrder: Enum & { Custom: EnumItem, LayoutOrder: EnumItem, Name: EnumItem },
-    StepFrequency: Enum & { Hz1: EnumItem, Hz10: EnumItem, Hz15: EnumItem, Hz30: EnumItem, Hz5: EnumItem, Hz60: EnumItem },
-    TextXAlignment: Enum & { Center: EnumItem, Left: EnumItem, Right: EnumItem },
-    TextYAlignment: Enum & { Bottom: EnumItem, Center: EnumItem, Top: EnumItem },
-    TonemapperPreset: Enum & { Default: EnumItem, Retro: EnumItem },
-    UserInputType: Enum & { Keyboard: EnumItem, MouseButton1: EnumItem, MouseButton2: EnumItem, MouseButton3: EnumItem },
-    VelocityConstraintMode: Enum & { Line: EnumItem, Plane: EnumItem, Vector: EnumItem },
-    VerticalAlignment: Enum & { Bottom: EnumItem, Center: EnumItem, Top: EnumItem },
-    ZIndexBehavior: Enum & { Global: EnumItem, Sibling: EnumItem },
+    ActuatorRelativeTo: EnumActuatorRelativeTo_INTERNAL,
+    ActuatorType: EnumActuatorType_INTERNAL,
+    AlignType: EnumAlignType_INTERNAL,
+    AlphaMode: EnumAlphaMode_INTERNAL,
+    ApplyStrokeMode: EnumApplyStrokeMode_INTERNAL,
+    AssetType: EnumAssetType_INTERNAL,
+    AudioSimulationFidelity: EnumAudioSimulationFidelity_INTERNAL,
+    AuthorityMode: EnumAuthorityMode_INTERNAL,
+    BorderMode: EnumBorderMode_INTERNAL,
+    CameraType: EnumCameraType_INTERNAL,
+    CloseReason: EnumCloseReason_INTERNAL,
+    CollisionFidelity: EnumCollisionFidelity_INTERNAL,
+    CoreGuiType: EnumCoreGuiType_INTERNAL,
+    CreatorType: EnumCreatorType_INTERNAL,
+    DataStoreRequestType: EnumDataStoreRequestType_INTERNAL,
+    DistanceAttenuationMode: EnumDistanceAttenuationMode_INTERNAL,
+    EasingDirection: EnumEasingDirection_INTERNAL,
+    EasingStyle: EnumEasingStyle_INTERNAL,
+    EmitterPositionType: EnumEmitterPositionType_INTERNAL,
+    FieldOfViewMode: EnumFieldOfViewMode_INTERNAL,
+    FillDirection: EnumFillDirection_INTERNAL,
+    Font: EnumFont_INTERNAL,
+    FontStyle: EnumFontStyle_INTERNAL,
+    FontWeight: EnumFontWeight_INTERNAL,
+    ForceLimitMode: EnumForceLimitMode_INTERNAL,
+    HorizontalAlignment: EnumHorizontalAlignment_INTERNAL,
+    HumanoidStateType: EnumHumanoidStateType_INTERNAL,
+    InfoType: EnumInfoType_INTERNAL,
+    InputActionType: EnumInputActionType_INTERNAL,
+    KeyCode: EnumKeyCode_INTERNAL,
+    ListenerPositionType: EnumListenerPositionType_INTERNAL,
+    Material: EnumMaterial_INTERNAL,
+    MouseBehavior: EnumMouseBehavior_INTERNAL,
+    NormalId: EnumNormalId_INTERNAL,
+    OrientationAlignmentMode: EnumOrientationAlignmentMode_INTERNAL,
+    PartType: EnumPartType_INTERNAL,
+    ParticleEmitterShape: EnumParticleEmitterShape_INTERNAL,
+    ParticleEmitterShapeInOut: EnumParticleEmitterShapeInOut_INTERNAL,
+    ParticleEmitterShapeStyle: EnumParticleEmitterShapeStyle_INTERNAL,
+    ParticleFlipbookLayout: EnumParticleFlipbookLayout_INTERNAL,
+    ParticleFlipbookMode: EnumParticleFlipbookMode_INTERNAL,
+    ParticleOrientation: EnumParticleOrientation_INTERNAL,
+    PlaybackState: EnumPlaybackState_INTERNAL,
+    PositionAlignmentMode: EnumPositionAlignmentMode_INTERNAL,
+    PredictionMode: EnumPredictionMode_INTERNAL,
+    PredictionStatus: EnumPredictionStatus_INTERNAL,
+    RaycastFilterType: EnumRaycastFilterType_INTERNAL,
+    RenderPriority: EnumRenderPriority_INTERNAL,
+    RollOffMode: EnumRollOffMode_INTERNAL,
+    RotationOrder: EnumRotationOrder_INTERNAL,
+    RunContext: EnumRunContext_INTERNAL,
+    SortDirection: EnumSortDirection_INTERNAL,
+    SortOrder: EnumSortOrder_INTERNAL,
+    StepFrequency: EnumStepFrequency_INTERNAL,
+    TextXAlignment: EnumTextXAlignment_INTERNAL,
+    TextYAlignment: EnumTextYAlignment_INTERNAL,
+    TonemapperPreset: EnumTonemapperPreset_INTERNAL,
+    UserInputType: EnumUserInputType_INTERNAL,
+    VelocityConstraintMode: EnumVelocityConstraintMode_INTERNAL,
+    VerticalAlignment: EnumVerticalAlignment_INTERNAL,
+    ZIndexBehavior: EnumZIndexBehavior_INTERNAL,
 }
 
 declare function warn(...: any): ()
