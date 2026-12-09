@@ -2618,7 +2618,7 @@
           "decl": "number",
           "kind": "ReadWrite",
           "name": "WalkSpeed",
-          "summary": "The body's walk speed in studs per second, held to 0 … 1e6 (measured: a negative write reads 0; the ceiling is the engine's, what the reference makes of an infinite write not measured), a NaN reading 0. 16 by default; a player's character spawns with StarterPlayer.CharacterWalkSpeed."
+          "summary": "The body's walk speed in studs per second, held to 0 … 1e6, a NaN reading 0 (measured: a negative write and a NaN read 0). The ceiling is the engine's: the reference stores a larger number as written, an infinity included, and an infinite walk leaves its body's position NaN (measured) — a recorded divergence. 16 by default; a player's character spawns with StarterPlayer.CharacterWalkSpeed."
         },
         {
           "decl": "Instance?",
@@ -4535,7 +4535,7 @@
           "decl": "number",
           "kind": "ReadOnly",
           "name": "CurrentDistance",
-          "summary": "The distance between the attachments in studs, read off the bodies; 0 while either end is on no body. Read only; it fires no Changed as it moves."
+          "summary": "The distance between the attachments in studs, read off the bodies while the rod and both its attachments are in the Workspace, Enabled or not; 0 otherwise — the rod under another service or nil, destroyed, an end unset or on a part outside the Workspace (measured). Read only: a write is refused with \"Unable to assign property CurrentDistance. Property is read only\". It fires no Changed as it moves."
         },
         {
           "decl": "number",
@@ -4579,7 +4579,7 @@
           "decl": "number",
           "kind": "ReadOnly",
           "name": "CurrentDistance",
-          "summary": "The distance between the rope's two attachments in studs, read off the bodies whatever the rope holds — Enabled or not, the rope in the Workspace or not, its ends further apart than Length; 0 while either end is on no body. A rope that holds reads short of Length while slack and about Length while taut, within the solver's tolerance. Read only. The engine's rule is the rod's: it fires no Changed as it moves. Not measured on the reference: neither a rope's reading nor whether it fires Changed."
+          "summary": "The distance between the rope's two attachments in studs, read off the bodies while the rope and both its attachments are in the Workspace, whatever the rope holds — Enabled or not, its ends further apart than Length; 0 otherwise — the rope under another service or nil, destroyed, an end unset or on a part outside the Workspace (measured). A rope that holds reads short of Length while slack and about Length while taut. Read only: a write is refused with \"Unable to assign property CurrentDistance. Property is read only\". It fires no Changed as it moves (measured)."
         },
         {
           "decl": "number",
@@ -12945,7 +12945,7 @@
           "decl": "number",
           "kind": "ReadWrite",
           "name": "CharacterWalkSpeed",
-          "summary": "The WalkSpeed a player's character spawns with, in studs a second, 16 on a new place. Kept as written — −3 reads −3 — and floored at 0 at the spawn (measured), held under the humanoid's ceiling of 1e6 there (the engine's; not measured). Read at each spawn on the end that spawns characters: a write reaches the next spawn and never a living character."
+          "summary": "The WalkSpeed a player's character spawns with, in studs a second, 16 on a new place. Kept as written — −3 reads −3, inf reads inf — and floored at 0 at the spawn (measured), held under the humanoid's ceiling of 1e6 there — the engine's own, where a reference humanoid's WalkSpeed stores a larger number as written (measured), a recorded divergence. Read at each spawn on the end that spawns characters: a write reaches the next spawn and never a living character."
         },
         {
           "decl": "string",
