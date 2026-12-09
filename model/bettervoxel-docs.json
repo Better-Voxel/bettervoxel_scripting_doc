@@ -5059,13 +5059,23 @@
   "@bettervoxel/globaltype/BoolValue": {
     "documentation": "A named container for one boolean.",
     "keys": {
-      "Value": "@bettervoxel/globaltype/BoolValue.Value"
+      "Changed": "@bettervoxel/globaltype/BoolValue.Changed",
+      "Value": "@bettervoxel/globaltype/BoolValue.Value",
+      "changed": "@bettervoxel/globaltype/BoolValue.changed"
     },
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/BoolValue.html"
+  },
+  "@bettervoxel/globaltype/BoolValue.Changed": {
+    "documentation": "Fires with the new Value, a boolean, on every landed write of it — same-value writes stay silent — and for no other property: a value container's Changed is its value signal.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/BoolValue.html#changed"
   },
   "@bettervoxel/globaltype/BoolValue.Value": {
     "documentation": "The stored boolean. Writes require a real boolean.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/BoolValue.html#value"
+  },
+  "@bettervoxel/globaltype/BoolValue.changed": {
+    "documentation": "Deprecated: the retired spelling of Changed — the new Value, a boolean — use Changed.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/BoolValue.html#changed"
   },
   "@bettervoxel/globaltype/BrickColor": {
     "documentation": "A named colour of the reference engine's 208-entry table — its Number, its Name (what tostring prints), its Color and the three channels r, g, b; immutable, equal by value. BrickColor.new takes a number, a name, three channels or a Color3 (the nearest colour), palette(i) reads the 128-entry palette, random() draws from it, and eight named constructors (White, Gray, DarkGray, Black, Red, Yellow, Green, Blue) stand for their numbers.",
@@ -6543,10 +6553,10 @@
     "documentation": "`tag: string`"
   },
   "@bettervoxel/globaltype/CollectionService.GetInstanceAddedSignal/return/0": {
-    "documentation": "`BVScriptSignal`"
+    "documentation": "`BVScriptSignal<Instance>`"
   },
   "@bettervoxel/globaltype/CollectionService.GetInstanceRemovedSignal": {
-    "documentation": "The other half: fires (once) when a tagged instance leaves the tree — tag removed in-tree, detached, or destroyed.",
+    "documentation": "The other half: fires (once) with a tagged instance that leaves the tree — tag removed in-tree, detached, or destroyed.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/services/CollectionService.html#getinstanceremovedsignal",
     "params": [
       {
@@ -6569,7 +6579,7 @@
     "documentation": "`tag: string`"
   },
   "@bettervoxel/globaltype/CollectionService.GetInstanceRemovedSignal/return/0": {
-    "documentation": "`BVScriptSignal`"
+    "documentation": "`BVScriptSignal<Instance>`"
   },
   "@bettervoxel/globaltype/CollectionService.GetTagged": {
     "documentation": "Every instance in the game tree carrying the tag — tree membership, not storage: stored instances and husks stay out.",
@@ -10881,13 +10891,23 @@
   "@bettervoxel/globaltype/IntValue": {
     "documentation": "A named container for one integer; number writes round half away from zero.",
     "keys": {
-      "Value": "@bettervoxel/globaltype/IntValue.Value"
+      "Changed": "@bettervoxel/globaltype/IntValue.Changed",
+      "Value": "@bettervoxel/globaltype/IntValue.Value",
+      "changed": "@bettervoxel/globaltype/IntValue.changed"
     },
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/IntValue.html"
+  },
+  "@bettervoxel/globaltype/IntValue.Changed": {
+    "documentation": "Fires with the new Value, a whole number, on every landed write of it — same-value writes stay silent — and for no other property: a value container's Changed is its value signal.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/IntValue.html#changed"
   },
   "@bettervoxel/globaltype/IntValue.Value": {
     "documentation": "The stored integer. Number writes round half away from zero (3.5 becomes 4, -3.7 becomes -4).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/IntValue.html#value"
+  },
+  "@bettervoxel/globaltype/IntValue.changed": {
+    "documentation": "Deprecated: the retired spelling of Changed — the new Value, a whole number — use Changed.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/IntValue.html#changed"
   },
   "@bettervoxel/globaltype/JointInstance": {
     "documentation": "The base of the classic joints: Part0 and Part1, the frames C0 and C1 they are held at, Enabled, and the read-only Active.",
@@ -11522,24 +11542,44 @@
   "@bettervoxel/globaltype/NumberValue": {
     "documentation": "A named container for one double-precision number.",
     "keys": {
-      "Value": "@bettervoxel/globaltype/NumberValue.Value"
+      "Changed": "@bettervoxel/globaltype/NumberValue.Changed",
+      "Value": "@bettervoxel/globaltype/NumberValue.Value",
+      "changed": "@bettervoxel/globaltype/NumberValue.changed"
     },
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/NumberValue.html"
+  },
+  "@bettervoxel/globaltype/NumberValue.Changed": {
+    "documentation": "Fires with the new Value, a number, on every landed write of it — same-value writes stay silent — and for no other property: a value container's Changed is its value signal.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/NumberValue.html#changed"
   },
   "@bettervoxel/globaltype/NumberValue.Value": {
     "documentation": "The stored double-precision number.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/NumberValue.html#value"
   },
+  "@bettervoxel/globaltype/NumberValue.changed": {
+    "documentation": "Deprecated: the retired spelling of Changed — the new Value, a number — use Changed.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/NumberValue.html#changed"
+  },
   "@bettervoxel/globaltype/ObjectValue": {
     "documentation": "A named container for one instance reference; references survive Destroy and read back as husks.",
     "keys": {
-      "Value": "@bettervoxel/globaltype/ObjectValue.Value"
+      "Changed": "@bettervoxel/globaltype/ObjectValue.Changed",
+      "Value": "@bettervoxel/globaltype/ObjectValue.Value",
+      "changed": "@bettervoxel/globaltype/ObjectValue.changed"
     },
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/ObjectValue.html"
+  },
+  "@bettervoxel/globaltype/ObjectValue.Changed": {
+    "documentation": "Fires with the new Value, an Instance or nil, on every landed write of it — same-value writes stay silent — and for no other property: a value container's Changed is its value signal.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/ObjectValue.html#changed"
   },
   "@bettervoxel/globaltype/ObjectValue.Value": {
     "documentation": "The stored instance reference, or nil. References outlive Destroy — a destroyed target reads as its husk; assigning nil clears the slot.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/ObjectValue.html#value"
+  },
+  "@bettervoxel/globaltype/ObjectValue.changed": {
+    "documentation": "Deprecated: the retired spelling of Changed — the new Value, an Instance or nil — use Changed.",
+    "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/ObjectValue.html#changed"
   },
   "@bettervoxel/globaltype/OrderedDataStore": {
     "documentation": "An ordered store's object (identity OrderedDataStore < GlobalDataStore): whole numbers under keys, read one value at a time or as pages sorted by value — no key info, user ids or metadata.",
@@ -16190,6 +16230,9 @@
   "@bettervoxel/globaltype/WorldRoot": {
     "documentation": "Workspace's measured parent in the class tree, between Model and the root — it carries no members of its own here.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/WorldRoot.html"
+  },
+  "@bettervoxel/model_stamp": {
+    "documentation": "e372191165cedad1"
   },
   "@roblox/globaltype/Instance.FindFirstAncestor": {
     "documentation": "The nearest ancestor named name, or nil. The chain ends at the DataModel: game's Name matches last (measured).",

@@ -1,6 +1,10 @@
 -- bettervoxel.d.luau — the BetterVoxel scripting API, generated from the live
 -- engine's pinned model. Do not edit: regenerate with
 --   cargo test -p bv_engine_core --features docgen --test api_surface
+-- model_stamp: e372191165cedad1
+-- model_stamp names this generation of the three generated files —
+-- this one, api-dump.json, bettervoxel-docs.json — and moves with
+-- what they say and nothing else.
 -- The syntax is Luau's current definition-file grammar (extern types),
 -- validated in CI with luau-lsp analyze against a smoke script.
 -- Vector3 is declared as the reference's class, its surface the one the
@@ -8,8 +12,12 @@
 -- dialects (typeof says "vector"); the checker has two: a
 -- vector.create value is its builtin vector and does not mix with an
 -- engine API's Vector3 — a recorded divergence.
--- Signals are declared without payload generics; each member's fired
--- arguments ride its trailing comment.
+-- A signal is the generic alias BVScriptSignal<T...>, its pack the
+-- arguments the signal fires — a table type, since an extern type
+-- takes no type parameters — and the bare name its default, ...any.
+-- Its retired connect and wait ride a trailing comment, as a
+-- deprecated property does. RBXScriptSignal, the reference's name,
+-- names the same type; at run time typeof says BVScriptSignal.
 
 declare extern type Vector3 with
     function Abs(self): Vector3
@@ -54,15 +62,15 @@ declare extern type BVScriptConnection with
     function disconnect(self): ()
 end
 
-declare extern type BVScriptSignal with
-    function Connect(self, callback: (...any) -> ()): BVScriptConnection
-    function Once(self, callback: (...any) -> ()): BVScriptConnection
-    function Wait(self): ...any
-    @deprecated
-    function connect(self, callback: (...any) -> ()): BVScriptConnection
-    @deprecated
-    function wait(self): ...any
-end
+export type BVScriptSignal<T... = ...any> = {
+    Connect: (self: BVScriptSignal<T...>, callback: (T...) -> ()) -> BVScriptConnection,
+    Once: (self: BVScriptSignal<T...>, callback: (T...) -> ()) -> BVScriptConnection,
+    Wait: (self: BVScriptSignal<T...>) -> T...,
+    connect: (self: BVScriptSignal<T...>, callback: (T...) -> ()) -> BVScriptConnection, -- deprecated
+    wait: (self: BVScriptSignal<T...>) -> T..., -- deprecated
+}
+
+export type RBXScriptSignal<T... = ...any> = BVScriptSignal<T...>
 
 declare extern type EnumItem with
     EnumType: string
@@ -282,18 +290,18 @@ declare extern type ColorSequence with
 end
 
 declare extern type Instance with
-    AncestryChanged: BVScriptSignal -- fires (Instance, Instance?)
+    AncestryChanged: BVScriptSignal<Instance, Instance?>
     Archivable: boolean
-    AttributeChanged: BVScriptSignal -- fires (string)
-    Changed: BVScriptSignal -- fires (string)
-    ChildAdded: BVScriptSignal -- fires (Instance)
-    ChildRemoved: BVScriptSignal -- fires (Instance)
+    AttributeChanged: BVScriptSignal<string>
+    Changed: BVScriptSignal<string>
+    ChildAdded: BVScriptSignal<Instance>
+    ChildRemoved: BVScriptSignal<Instance>
     ClassName: string
     function ClearAllChildren(self): ()
     function Clone(self): Instance
-    DescendantAdded: BVScriptSignal -- fires (Instance)
+    DescendantAdded: BVScriptSignal<Instance>
     function Destroy(self): ()
-    Destroying: BVScriptSignal -- fires ()
+    Destroying: BVScriptSignal<()>
     function FindFirstAncestor(self, name: string): Instance?
     function FindFirstAncestorOfClass(self, className: string): Instance?
     function FindFirstAncestorWhichIsA(self, className: string): Instance?
@@ -301,12 +309,12 @@ declare extern type Instance with
     function FindFirstChildOfClass(self, className: string): Instance?
     function FindFirstChildWhichIsA(self, className: string, recursive: boolean?): Instance?
     function GetAttribute(self, name: string, field: string?): any
-    function GetAttributeChangedSignal(self, attribute: string): BVScriptSignal
+    function GetAttributeChangedSignal(self, attribute: string): BVScriptSignal<()>
     function GetAttributes(self): {[string]: any}
     function GetChildren(self): {Instance}
     function GetDescendants(self): {Instance}
     function GetFullName(self): string
-    function GetPropertyChangedSignal(self, property: string): BVScriptSignal
+    function GetPropertyChangedSignal(self, property: string): BVScriptSignal<()>
     function IsA(self, className: string): boolean
     function IsAncestorOf(self, descendant: Instance?): boolean
     function IsDescendantOf(self, ancestor: Instance?): boolean
@@ -317,7 +325,7 @@ declare extern type Instance with
     function Remove(self): ()
     function SetAttribute(self, name: string, value: boolean | number | string | Vector3 | Color3 | CFrame | {[string]: any} | nil): ()
     function WaitForChild(self, name: string, timeout: number?): Instance?
-    changed: BVScriptSignal -- deprecated; fires (string)
+    changed: BVScriptSignal<string> -- deprecated
     @deprecated
     function clone(self): Instance
     @deprecated
@@ -350,7 +358,7 @@ declare extern type AudioDeviceOutput extends Instance with
     function GetConnectedWires(self, pin: string): {Wire}
     function GetInputPins(self): {string}
     function GetOutputPins(self): {string}
-    WiringChanged: BVScriptSignal -- fires (boolean, string, Instance, Instance)
+    WiringChanged: BVScriptSignal<boolean, string, Instance, Instance>
 end
 
 declare extern type AudioEmitter extends Instance with
@@ -370,7 +378,7 @@ declare extern type AudioEmitter extends Instance with
     function SetAngleAttenuation(self, curve: {[number]: number}?): ()
     function SetDistanceAttenuation(self, curve: {[number]: number}?): ()
     SimulationFidelity: EnumItem -- deprecated
-    WiringChanged: BVScriptSignal -- fires (boolean, string, Instance, Instance)
+    WiringChanged: BVScriptSignal<boolean, string, Instance, Instance>
 end
 
 declare extern type AudioListener extends Instance with
@@ -388,7 +396,7 @@ declare extern type AudioListener extends Instance with
     function SetAngleAttenuation(self, curve: {[number]: number}?): ()
     function SetDistanceAttenuation(self, curve: {[number]: number}?): ()
     SimulationFidelity: EnumItem -- deprecated
-    WiringChanged: BVScriptSignal -- fires (boolean, string, Instance, Instance)
+    WiringChanged: BVScriptSignal<boolean, string, Instance, Instance>
 end
 
 declare extern type AudioPlayer extends Instance with
@@ -396,14 +404,14 @@ declare extern type AudioPlayer extends Instance with
     AssetId: string -- deprecated
     AutoLoad: boolean
     AutoPlay: boolean
-    Ended: BVScriptSignal -- fires ()
+    Ended: BVScriptSignal<()>
     function GetConnectedWires(self, pin: string): {Wire}
     function GetInputPins(self): {string}
     function GetOutputPins(self): {string}
     IsPlaying: boolean
     IsReady: boolean
     LoopRegion: NumberRange
-    Looped: BVScriptSignal -- fires ()
+    Looped: BVScriptSignal<()>
     Looping: boolean
     function Play(self, atTime: number?): number?
     PlaybackRegion: NumberRange
@@ -412,7 +420,7 @@ declare extern type AudioPlayer extends Instance with
     TimeLength: number
     TimePosition: number
     Volume: number
-    WiringChanged: BVScriptSignal -- fires (boolean, string, Instance, Instance)
+    WiringChanged: BVScriptSignal<boolean, string, Instance, Instance>
 end
 
 declare extern type BasePlayerGui extends Instance with
@@ -422,7 +430,7 @@ declare extern type BaseRemoteEvent extends Instance with
 end
 
 declare extern type BindableEvent extends Instance with
-    Event: BVScriptSignal -- fires (...any)
+    Event: BVScriptSignal<...any>
     function Fire(self, ...: any): ()
 end
 
@@ -442,13 +450,13 @@ declare extern type Character extends Instance with
     Position: Vector3
     RotVelocity: Vector3 -- deprecated
     Rotation: Vector3
-    Touched: BVScriptSignal -- fires (Instance)
+    Touched: BVScriptSignal<Instance>
     Velocity: Vector3 -- deprecated
 end
 
 declare extern type ClickDetector extends Instance with
     MaxActivationDistance: number
-    MouseClick: BVScriptSignal -- fires (Instance)
+    MouseClick: BVScriptSignal<Player>
 end
 
 declare extern type Configuration extends Instance with
@@ -486,34 +494,34 @@ declare extern type GuiBase extends Instance with
 end
 
 declare extern type Humanoid extends Instance with
-    Died: BVScriptSignal -- fires ()
+    Died: BVScriptSignal<()>
     DisplayName: string
-    FreeFalling: BVScriptSignal -- fires (boolean)
+    FreeFalling: BVScriptSignal<boolean>
     function GetMoveVelocity(self): Vector3
     function GetState(self): EnumItem
     function GetStateEnabled(self, state: EnumItem): boolean
     Health: number
-    HealthChanged: BVScriptSignal -- fires (number)
+    HealthChanged: BVScriptSignal<number>
     Jump: boolean
     JumpHeight: number
     JumpPower: number
-    Jumping: BVScriptSignal -- fires (boolean)
+    Jumping: BVScriptSignal<boolean>
     MaxHealth: number
     MaxSlopeAngle: number
     function Move(self, direction: Vector3, relativeToCamera: boolean?): ()
     MoveDirection: Vector3
     function MoveTo(self, target: Vector3, part: Instance?): ()
-    MoveToFinished: BVScriptSignal -- fires (boolean)
+    MoveToFinished: BVScriptSignal<boolean>
     PlatformStand: boolean
     RootPart: Instance?
-    Running: BVScriptSignal -- fires (number)
+    Running: BVScriptSignal<number>
     SeatPart: Instance?
-    Seated: BVScriptSignal -- fires (boolean, Instance?)
+    Seated: BVScriptSignal<boolean, Instance?>
     function SetStateEnabled(self, state: EnumItem, enabled: boolean): ()
     Sit: boolean
-    StateChanged: BVScriptSignal -- fires (Enum.HumanoidStateType, Enum.HumanoidStateType)
+    StateChanged: BVScriptSignal<EnumItem, EnumItem>
     function TakeDamage(self, amount: number): ()
-    Touched: BVScriptSignal -- fires (Instance, Instance)
+    Touched: BVScriptSignal<Instance, Instance>
     UseJumpPower: boolean
     WalkSpeed: number
     WalkToPart: Instance?
@@ -524,9 +532,9 @@ declare extern type InputAction extends Instance with
     Enabled: boolean
     function Fire(self, state: any): ()
     function GetState(self): any
-    Pressed: BVScriptSignal -- fires (boolean)
-    Released: BVScriptSignal -- fires (boolean)
-    StateChanged: BVScriptSignal -- fires (any)
+    Pressed: BVScriptSignal<boolean>
+    Released: BVScriptSignal<boolean>
+    StateChanged: BVScriptSignal<any>
     Type: EnumItem
 end
 
@@ -631,8 +639,8 @@ end
 
 declare extern type Player extends Instance with
     Character: Instance?
-    CharacterAdded: BVScriptSignal -- fires (Instance)
-    CharacterRemoving: BVScriptSignal -- fires (Instance)
+    CharacterAdded: BVScriptSignal<Instance>
+    CharacterRemoving: BVScriptSignal<Instance>
     DisplayName: string
     function GetCameraState(self): {CFrame: CFrame, FieldOfView: number, ViewportSize: Vector2}
     function GetMouse(self): PlayerMouse
@@ -658,7 +666,7 @@ declare extern type PlayerPrefab extends Instance with
     RotVelocity: Vector3 -- deprecated
     Rotation: Vector3
     function SpawnCharacter(self, position: Vector3?): Instance
-    Touched: BVScriptSignal -- fires (Instance)
+    Touched: BVScriptSignal<Instance>
     Velocity: Vector3 -- deprecated
 end
 
@@ -690,29 +698,29 @@ declare extern type Sky extends Instance with
 end
 
 declare extern type Sound extends Instance with
-    DidLoop: BVScriptSignal -- fires ()
-    Ended: BVScriptSignal -- fires ()
+    DidLoop: BVScriptSignal<string, number>
+    Ended: BVScriptSignal<string>
     IsPaused: boolean
     IsPlaying: boolean
-    Loaded: BVScriptSignal -- fires ()
+    Loaded: BVScriptSignal<string>
     LoopRegion: NumberRange
     Looped: boolean
     function Pause(self): ()
-    Paused: BVScriptSignal -- fires ()
+    Paused: BVScriptSignal<string>
     function Play(self): ()
     PlaybackRegion: NumberRange
     PlaybackRegionsEnabled: boolean
     PlaybackSpeed: number
-    Played: BVScriptSignal -- fires ()
+    Played: BVScriptSignal<string>
     function Resume(self): ()
-    Resumed: BVScriptSignal -- fires ()
+    Resumed: BVScriptSignal<string>
     RollOffMaxDistance: number
     RollOffMinDistance: number
     RollOffMode: EnumItem
     SoundGroup: SoundGroup?
     SoundId: string
     function Stop(self): ()
-    Stopped: BVScriptSignal -- fires ()
+    Stopped: BVScriptSignal<string>
     TimeLength: number
     TimePosition: number
     Volume: number
@@ -839,7 +847,7 @@ declare extern type BasePart extends PVInstance with
     function SetNetworkOwner(self, player: Instance?): ()
     function SetNetworkOwnershipAuto(self): ()
     Size: Vector3
-    Touched: BVScriptSignal -- fires (Instance)
+    Touched: BVScriptSignal<Instance>
     Transparency: number
     Velocity: Vector3 -- deprecated
 end
@@ -857,7 +865,9 @@ declare extern type BloomEffect extends PostEffect with
 end
 
 declare extern type BoolValue extends ValueBase with
+    Changed: BVScriptSignal<boolean>
     Value: boolean
+    changed: BVScriptSignal<boolean> -- deprecated
 end
 
 declare extern type Camera extends PVInstance with
@@ -919,7 +929,9 @@ declare extern type HingeConstraint extends Constraint with
 end
 
 declare extern type IntValue extends ValueBase with
+    Changed: BVScriptSignal<number>
     Value: number
+    changed: BVScriptSignal<number> -- deprecated
 end
 
 declare extern type LinearVelocity extends Constraint with
@@ -954,11 +966,15 @@ declare extern type ModuleScript extends LuaSourceContainer with
 end
 
 declare extern type NumberValue extends ValueBase with
+    Changed: BVScriptSignal<number>
     Value: number
+    changed: BVScriptSignal<number> -- deprecated
 end
 
 declare extern type ObjectValue extends ValueBase with
+    Changed: BVScriptSignal<Instance?>
     Value: Instance?
+    changed: BVScriptSignal<Instance?> -- deprecated
 end
 
 declare extern type PlayerGui extends BasePlayerGui with
@@ -971,8 +987,8 @@ declare extern type RemoteEvent extends BaseRemoteEvent with
     function FireAllClients(self, ...: any): ()
     function FireClient(self, player: Instance, ...: any): ()
     function FireServer(self, ...: any): ()
-    OnClientEvent: BVScriptSignal -- fires (...any)
-    OnServerEvent: BVScriptSignal -- fires (Instance, ...any)
+    OnClientEvent: BVScriptSignal<...any>
+    OnServerEvent: BVScriptSignal<(Player, ...any)>
 end
 
 declare extern type RodConstraint extends Constraint with
@@ -1054,9 +1070,9 @@ declare extern type GuiObject extends GuiBase2d with
     BorderSizePixel: number
     Interactable: boolean
     LayoutOrder: number
-    MouseEnter: BVScriptSignal -- fires (number, number)
-    MouseLeave: BVScriptSignal -- fires (number, number)
-    MouseMoved: BVScriptSignal -- fires (number, number)
+    MouseEnter: BVScriptSignal<number, number>
+    MouseLeave: BVScriptSignal<number, number>
+    MouseMoved: BVScriptSignal<number, number>
     Position: UDim2
     Rotation: number
     Size: UDim2
@@ -1124,11 +1140,11 @@ declare extern type Frame extends GuiObject with
 end
 
 declare extern type GuiButton extends GuiObject with
-    Activated: BVScriptSignal -- fires ()
+    Activated: BVScriptSignal<()>
     AutoButtonColor: boolean
-    MouseButton1Click: BVScriptSignal -- fires ()
-    MouseButton1Down: BVScriptSignal -- fires (number, number)
-    MouseButton1Up: BVScriptSignal -- fires (number, number)
+    MouseButton1Click: BVScriptSignal<()>
+    MouseButton1Down: BVScriptSignal<number, number>
+    MouseButton1Up: BVScriptSignal<number, number>
 end
 
 declare extern type GuiLabel extends GuiObject with
@@ -1158,8 +1174,8 @@ declare extern type TextBox extends GuiObject with
     function CaptureFocus(self): ()
     ClearTextOnFocus: boolean
     CursorPosition: number
-    FocusLost: BVScriptSignal -- fires (boolean)
-    Focused: BVScriptSignal -- fires ()
+    FocusLost: BVScriptSignal<boolean>
+    Focused: BVScriptSignal<()>
     Font: EnumItem
     FontFace: Font
     function IsFocused(self): boolean
@@ -1253,7 +1269,7 @@ end
 declare extern type Tween with
     function Cancel(self): ()
     ClassName: string
-    Completed: BVScriptSignal -- fires (Enum.PlaybackState)
+    Completed: BVScriptSignal<EnumItem>
     function IsA(self, className: string): boolean
     Name: string
     function Pause(self): ()
@@ -1261,19 +1277,19 @@ declare extern type Tween with
 end
 
 declare extern type PlayerMouse with
-    Button1Down: BVScriptSignal -- fires ()
-    Button1Up: BVScriptSignal -- fires ()
-    Button2Down: BVScriptSignal -- fires ()
-    Button2Up: BVScriptSignal -- fires ()
+    Button1Down: BVScriptSignal<()>
+    Button1Up: BVScriptSignal<()>
+    Button2Down: BVScriptSignal<()>
+    Button2Up: BVScriptSignal<()>
     ClassName: string
     function Destroy(self): ()
     Hit: CFrame
     Icon: string
-    Idle: BVScriptSignal -- fires ()
+    Idle: BVScriptSignal<()>
     function IsA(self, className: string): boolean
-    KeyDown: BVScriptSignal -- deprecated; fires ()
-    KeyUp: BVScriptSignal -- deprecated; fires ()
-    Move: BVScriptSignal -- fires ()
+    KeyDown: BVScriptSignal<()> -- deprecated
+    KeyUp: BVScriptSignal<()> -- deprecated
+    Move: BVScriptSignal<()>
     Name: string
     Origin: CFrame
     Target: BasePart?
@@ -1282,8 +1298,8 @@ declare extern type PlayerMouse with
     UnitRay: Ray
     ViewSizeX: number
     ViewSizeY: number
-    WheelBackward: BVScriptSignal -- fires ()
-    WheelForward: BVScriptSignal -- fires ()
+    WheelBackward: BVScriptSignal<()>
+    WheelForward: BVScriptSignal<()>
     X: number
     Y: number
 end
@@ -1390,7 +1406,7 @@ declare extern type RunService with
     function GetPredictionStatus(self, instance: Instance): EnumItem
     function GetRenderedSessionTick(self, instance: Instance?): number
     function GetSessionTick(self): number
-    Heartbeat: BVScriptSignal -- fires (number)
+    Heartbeat: BVScriptSignal<number>
     function IsA(self, className: string): boolean
     function IsClient(self): boolean
     function IsEdit(self): boolean
@@ -1399,17 +1415,17 @@ declare extern type RunService with
     function IsRunning(self): boolean
     function IsServer(self): boolean
     function IsStudio(self): boolean
-    Misprediction: BVScriptSignal -- fires (number, { { Instance: Instance, Properties: { [string]: { Predicted: any, Authoritative: any } }?, Attributes: { [string]: { Predicted: any, Authoritative: any } }? } }, { ResimulationTime: number })
+    Misprediction: BVScriptSignal<number, { { Instance: Instance, Properties: { [string]: { Predicted: any, Authoritative: any } }?, Attributes: { [string]: { Predicted: any, Authoritative: any } }? } }, { ResimulationTime: number }>
     Name: string
-    PostSimulation: BVScriptSignal -- fires (number)
-    PreAnimation: BVScriptSignal -- fires (number)
-    PreRender: BVScriptSignal -- fires (number)
-    PreSimulation: BVScriptSignal -- fires (number)
-    RenderStepped: BVScriptSignal -- fires (number)
-    Rollback: BVScriptSignal -- fires (number)
+    PostSimulation: BVScriptSignal<number>
+    PreAnimation: BVScriptSignal<number>
+    PreRender: BVScriptSignal<number>
+    PreSimulation: BVScriptSignal<number>
+    RenderStepped: BVScriptSignal<number>
+    Rollback: BVScriptSignal<number>
     function SetCorrectionSmoothing(self, instance: Instance, enabled: boolean): ()
     function SetPredictionMode(self, instance: Instance, mode: EnumItem): ()
-    Stepped: BVScriptSignal -- fires (number, number)
+    Stepped: BVScriptSignal<number, number>
     function UnbindFromRenderStep(self, name: string): ()
 end
 
@@ -1423,8 +1439,8 @@ declare extern type Players with
     LocalPlayer: Player?
     MaxPlayers: number
     Name: string
-    PlayerAdded: BVScriptSignal -- fires (Player)
-    PlayerRemoving: BVScriptSignal -- fires (Player)
+    PlayerAdded: BVScriptSignal<Player>
+    PlayerRemoving: BVScriptSignal<Player>
     RespawnTime: number
     @deprecated
     function playerFromCharacter(self, character: Instance): Player?
@@ -1435,8 +1451,8 @@ declare extern type UserInputService with
     function GetFocusedTextBox(self): TextBox?
     function GetMouseDelta(self): Vector2
     function GetMouseLocation(self): Vector2
-    InputBegan: BVScriptSignal -- fires ({ KeyCode: Enum.KeyCode, UserInputType: Enum.UserInputType }, boolean)
-    InputEnded: BVScriptSignal -- fires ({ KeyCode: Enum.KeyCode, UserInputType: Enum.UserInputType }, boolean)
+    InputBegan: BVScriptSignal<{ KeyCode: EnumItem, UserInputType: EnumItem }, boolean>
+    InputEnded: BVScriptSignal<{ KeyCode: EnumItem, UserInputType: EnumItem }, boolean>
     function IsA(self, className: string): boolean
     function IsKeyDown(self, key: EnumItem): boolean
     MouseBehavior: EnumItem
@@ -1462,8 +1478,8 @@ end
 declare extern type CollectionService with
     function AddTag(self, instance: Instance, tag: string): ()
     ClassName: string
-    function GetInstanceAddedSignal(self, tag: string): BVScriptSignal
-    function GetInstanceRemovedSignal(self, tag: string): BVScriptSignal
+    function GetInstanceAddedSignal(self, tag: string): BVScriptSignal<Instance>
+    function GetInstanceRemovedSignal(self, tag: string): BVScriptSignal<Instance>
     function GetTagged(self, tag: string): {Instance}
     function GetTags(self, instance: Instance): {string}
     function HasTag(self, instance: Instance, tag: string): boolean
@@ -1765,11 +1781,11 @@ declare task: {
 }
 
 declare Signals: {
-    Get: (name: string) -> BVScriptSignal,
+    Get: (name: string) -> BVScriptSignal<...any>,
     Fire: (name: string, ...any) -> (),
 }
 
-declare Keybinds: { [string]: BVScriptSignal }
+declare Keybinds: { [string]: BVScriptSignal<{ pressed: boolean, state: string }> }
 
 declare function wait(seconds: number?): (number, number)
 declare function spawn(callback: (number, number) -> ()): ()

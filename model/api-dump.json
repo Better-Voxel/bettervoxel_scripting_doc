@@ -1457,10 +1457,31 @@
       "creatable": true,
       "members": [
         {
+          "decl": "BVScriptSignal<boolean>",
+          "kind": "Signal",
+          "name": "Changed",
+          "payloads": [
+            "boolean"
+          ],
+          "summary": "Fires with the new Value, a boolean, on every landed write of it — same-value writes stay silent — and for no other property: a value container's Changed is its value signal."
+        },
+        {
           "decl": "boolean",
           "kind": "ReadWrite",
           "name": "Value",
           "summary": "The stored boolean. Writes require a real boolean."
+        },
+        {
+          "decl": "BVScriptSignal<boolean>",
+          "kind": "Signal",
+          "name": "changed",
+          "payloads": [
+            "boolean"
+          ],
+          "summary": "Deprecated: the retired spelling of Changed — the new Value, a boolean — use Changed.",
+          "tags": [
+            "Deprecated"
+          ]
         }
       ],
       "name": "BoolValue",
@@ -1804,11 +1825,11 @@
           "summary": "How far away (in studs) a player can be and still click (32 by default), floored at 0."
         },
         {
-          "decl": "BVScriptSignal<Instance>",
+          "decl": "BVScriptSignal<Player>",
           "kind": "Signal",
           "name": "MouseClick",
           "payloads": [
-            "Instance"
+            "Player"
           ],
           "summary": "Fires when a player clicks the detector's parent part within MaxActivationDistance, with the clicking player. The signal lives on the detector, never on the part it makes clickable."
         }
@@ -3405,10 +3426,31 @@
       "creatable": true,
       "members": [
         {
+          "decl": "BVScriptSignal<number>",
+          "kind": "Signal",
+          "name": "Changed",
+          "payloads": [
+            "number"
+          ],
+          "summary": "Fires with the new Value, a whole number, on every landed write of it — same-value writes stay silent — and for no other property: a value container's Changed is its value signal."
+        },
+        {
           "decl": "number",
           "kind": "ReadWrite",
           "name": "Value",
           "summary": "The stored integer. Number writes round half away from zero (3.5 becomes 4, -3.7 becomes -4)."
+        },
+        {
+          "decl": "BVScriptSignal<number>",
+          "kind": "Signal",
+          "name": "changed",
+          "payloads": [
+            "number"
+          ],
+          "summary": "Deprecated: the retired spelling of Changed — the new Value, a whole number — use Changed.",
+          "tags": [
+            "Deprecated"
+          ]
         }
       ],
       "name": "IntValue",
@@ -3825,10 +3867,31 @@
       "creatable": true,
       "members": [
         {
+          "decl": "BVScriptSignal<number>",
+          "kind": "Signal",
+          "name": "Changed",
+          "payloads": [
+            "number"
+          ],
+          "summary": "Fires with the new Value, a number, on every landed write of it — same-value writes stay silent — and for no other property: a value container's Changed is its value signal."
+        },
+        {
           "decl": "number",
           "kind": "ReadWrite",
           "name": "Value",
           "summary": "The stored double-precision number."
+        },
+        {
+          "decl": "BVScriptSignal<number>",
+          "kind": "Signal",
+          "name": "changed",
+          "payloads": [
+            "number"
+          ],
+          "summary": "Deprecated: the retired spelling of Changed — the new Value, a number — use Changed.",
+          "tags": [
+            "Deprecated"
+          ]
         }
       ],
       "name": "NumberValue",
@@ -3839,10 +3902,31 @@
       "creatable": true,
       "members": [
         {
+          "decl": "BVScriptSignal<Instance?>",
+          "kind": "Signal",
+          "name": "Changed",
+          "payloads": [
+            "Instance?"
+          ],
+          "summary": "Fires with the new Value, an Instance or nil, on every landed write of it — same-value writes stay silent — and for no other property: a value container's Changed is its value signal."
+        },
+        {
           "decl": "Instance?",
           "kind": "ReadWrite",
           "name": "Value",
           "summary": "The stored instance reference, or nil. References outlive Destroy — a destroyed target reads as its husk; assigning nil clears the slot."
+        },
+        {
+          "decl": "BVScriptSignal<Instance?>",
+          "kind": "Signal",
+          "name": "changed",
+          "payloads": [
+            "Instance?"
+          ],
+          "summary": "Deprecated: the retired spelling of Changed — the new Value, an Instance or nil — use Changed.",
+          "tags": [
+            "Deprecated"
+          ]
         }
       ],
       "name": "ObjectValue",
@@ -4447,11 +4531,11 @@
           "summary": "Fires on a client when the server calls FireClient or FireAllClients, with the fired arguments. Client-side only."
         },
         {
-          "decl": "BVScriptSignal<Instance, ...any>",
+          "decl": "BVScriptSignal<Player, ...any>",
           "kind": "Signal",
           "name": "OnServerEvent",
           "payloads": [
-            "Instance",
+            "Player",
             "...any"
           ],
           "summary": "Fires on the server when a client calls FireServer: the listener receives the sending player, then the fired arguments. Server-side only — touching it on a client errors."
@@ -4715,17 +4799,22 @@
       "creatable": true,
       "members": [
         {
-          "decl": "BVScriptSignal",
+          "decl": "BVScriptSignal<string, number>",
           "kind": "Signal",
           "name": "DidLoop",
-          "payloads": [],
+          "payloads": [
+            "string",
+            "number"
+          ],
           "summary": "Fires per looped wrap with the SoundId and the loop count since Play — the engine clock's estimate, once the clip duration is known from the audio container's header."
         },
         {
-          "decl": "BVScriptSignal",
+          "decl": "BVScriptSignal<string>",
           "kind": "Signal",
           "name": "Ended",
-          "payloads": [],
+          "payloads": [
+            "string"
+          ],
           "summary": "Fires with the SoundId when a non-looped sound reaches its natural end (never on Stop). Playback ends where audio plays: on a dedicated server this signal never fires."
         },
         {
@@ -4741,10 +4830,12 @@
           "summary": "Whether the sound is audibly playing — Play/Stop/Pause/Resume drive it, a finished non-looped sound writes it back to false, and a paused sound reads false."
         },
         {
-          "decl": "BVScriptSignal",
+          "decl": "BVScriptSignal<string>",
           "kind": "Signal",
           "name": "Loaded",
-          "payloads": [],
+          "payloads": [
+            "string"
+          ],
           "summary": "Fires with the SoundId when the audio asset finishes loading. Assets load where audio plays: on a dedicated server this signal never fires."
         },
         {
@@ -4768,10 +4859,12 @@
           "summary": "Freezes playback in place: IsPlaying reads false, TimePosition holds, and the latch shows in IsPaused. Play restarts from the top; Resume continues from here. The measured contract."
         },
         {
-          "decl": "BVScriptSignal",
+          "decl": "BVScriptSignal<string>",
           "kind": "Signal",
           "name": "Paused",
-          "payloads": [],
+          "payloads": [
+            "string"
+          ],
           "summary": "Fires with the SoundId when the pause latch engages."
         },
         {
@@ -4801,10 +4894,12 @@
           "summary": "Playback rate (1 is normal speed), clamped to 0..20 — the measured reference range. Pitch follows the rate."
         },
         {
-          "decl": "BVScriptSignal",
+          "decl": "BVScriptSignal<string>",
           "kind": "Signal",
           "name": "Played",
-          "payloads": [],
+          "payloads": [
+            "string"
+          ],
           "summary": "Fires with the SoundId on every acted Play — restarts included, and remotely applied plays too."
         },
         {
@@ -4816,10 +4911,12 @@
           "summary": "Plays from the CURRENT TimePosition with no rewind — a paused sound continues, and (measured) even a stopped sound starts where it stands."
         },
         {
-          "decl": "BVScriptSignal",
+          "decl": "BVScriptSignal<string>",
           "kind": "Signal",
           "name": "Resumed",
-          "payloads": [],
+          "payloads": [
+            "string"
+          ],
           "summary": "Fires with the SoundId when the latch releases into playback (Resume; a fresh Play fires Played instead)."
         },
         {
@@ -4861,10 +4958,12 @@
           "summary": "Stops a playing sound and rewinds TimePosition to 0 (IsPlaying becomes false). On a sound that is not playing it is a no-op — a pending TimePosition write survives. The measured contract."
         },
         {
-          "decl": "BVScriptSignal",
+          "decl": "BVScriptSignal<string>",
           "kind": "Signal",
           "name": "Stopped",
-          "payloads": [],
+          "payloads": [
+            "string"
+          ],
           "summary": "Fires with the SoundId when Stop acts (a no-op Stop is silent; the natural end fires Ended instead)."
         },
         {
@@ -11252,6 +11351,7 @@
     "workspace",
     "xpcall"
   ],
+  "model_stamp": "e372191165cedad1",
   "services": [
     {
       "members": [
@@ -12286,7 +12386,7 @@
           "summary": "The class name — the first name IsA answers."
         },
         {
-          "decl": "(tag: string) -> BVScriptSignal",
+          "decl": "(tag: string) -> BVScriptSignal<Instance>",
           "kind": "Method",
           "name": "GetInstanceAddedSignal",
           "params": [
@@ -12298,13 +12398,13 @@
           ],
           "returns": [
             {
-              "type": "BVScriptSignal"
+              "type": "BVScriptSignal<Instance>"
             }
           ],
           "summary": "The tag's membership signal: fires with each tagged instance that is (or becomes) part of the game tree."
         },
         {
-          "decl": "(tag: string) -> BVScriptSignal",
+          "decl": "(tag: string) -> BVScriptSignal<Instance>",
           "kind": "Method",
           "name": "GetInstanceRemovedSignal",
           "params": [
@@ -12316,10 +12416,10 @@
           ],
           "returns": [
             {
-              "type": "BVScriptSignal"
+              "type": "BVScriptSignal<Instance>"
             }
           ],
-          "summary": "The other half: fires (once) when a tagged instance leaves the tree — tag removed in-tree, detached, or destroyed."
+          "summary": "The other half: fires (once) with a tagged instance that leaves the tree — tag removed in-tree, detached, or destroyed."
         },
         {
           "decl": "(tag: string) -> {Instance}",
