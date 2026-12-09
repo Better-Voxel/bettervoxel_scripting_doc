@@ -3322,7 +3322,7 @@
               "type": "Instance?"
             }
           ],
-          "summary": "The first direct child named name, suspending the calling thread until one exists. A child already present returns without yielding. With a timeout (in seconds) the wait gives up and returns nil once it elapses; without one it waits forever."
+          "summary": "The first direct child named name, suspending the calling thread until one exists. A child already present returns without yielding. With a timeout (in seconds) the wait gives up and returns nil once it elapses; without one it waits forever, and once it has waited five seconds the Output warns, once, that it may yield forever (`Infinite yield possible on ...`)."
         },
         {
           "decl": "BVScriptSignal<string>",
@@ -11351,7 +11351,7 @@
     "workspace",
     "xpcall"
   ],
-  "model_stamp": "e372191165cedad1",
+  "model_stamp": "7f4e5a7a607ad83e",
   "services": [
     {
       "members": [
