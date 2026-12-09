@@ -4577,6 +4577,12 @@
       "members": [
         {
           "decl": "number",
+          "kind": "ReadOnly",
+          "name": "CurrentDistance",
+          "summary": "The distance between the rope's two attachments in studs, read off the bodies whatever the rope holds — Enabled or not, the rope in the Workspace or not, its ends further apart than Length; 0 while either end is on no body. A rope that holds reads short of Length while slack and about Length while taut, within the solver's tolerance. Read only. The engine's rule is the rod's: it fires no Changed as it moves. Not measured on the reference: neither a rope's reading nor whether it fires Changed."
+        },
+        {
+          "decl": "number",
           "kind": "ReadWrite",
           "name": "Length",
           "summary": "The rope's maximum separation in studs — slack allowed, it never pushes. The measured default is 5; negative writes clamp to 0."

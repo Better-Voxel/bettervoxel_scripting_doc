@@ -986,6 +986,7 @@ declare extern type RodConstraint extends Constraint with
 end
 
 declare extern type RopeConstraint extends Constraint with
+    CurrentDistance: number
     Length: number
 end
 
