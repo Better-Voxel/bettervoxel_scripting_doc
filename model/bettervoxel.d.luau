@@ -1,7 +1,7 @@
 -- bettervoxel.d.luau — the BetterVoxel scripting API, generated from the live
 -- engine's pinned model. Do not edit: regenerate with
 --   cargo test -p bv_engine_core --features docgen --test api_surface
--- model_stamp: f6b8a43f6a991bcb
+-- model_stamp: 5b2d178e5a9f78c5
 -- model_stamp names this generation of the three generated files —
 -- this one, api-dump.json, bettervoxel-docs.json — and moves with
 -- what they say and nothing else.

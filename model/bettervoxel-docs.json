@@ -6346,7 +6346,7 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/datatypes/CFrame.html#z"
   },
   "@bettervoxel/globaltype/Camera": {
-    "documentation": "The eye as an object: workspace.CurrentCamera is the one the process renders through (minted with the local player, none on a dedicated server); Instance.new makes further, inert cameras that CurrentCamera can be assigned. CameraType picks who drives it — the built-in orbit around CameraSubject in its several flavors, or scripts through CFrame — FieldOfView and its mode the lens, and the projection methods map between world and screen. Client-local: never saved or replicated.",
+    "documentation": "The eye as an object: workspace.CurrentCamera is the one the process renders through (minted with the local player, none on a dedicated server); Instance.new makes further, inert cameras that CurrentCamera can be assigned. CameraType picks who drives it — the built-in orbit around CameraSubject in its several flavors, or scripts through CFrame — FieldOfView and its mode the lens, and the projection methods map between world and screen. A place file keeps its cameras, which stand on a server and none on its clients: a camera, and what stands under it, never crosses between a server and its clients. The one the process mints for its eye is never saved.",
     "keys": {
       "CFrame": "@bettervoxel/globaltype/Camera.CFrame",
       "CameraSubject": "@bettervoxel/globaltype/Camera.CameraSubject",
@@ -6384,11 +6384,11 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Camera.html#cameratype"
   },
   "@bettervoxel/globaltype/Camera.DiagonalFieldOfView": {
-    "documentation": "The view across the viewport's diagonal, derived from FieldOfView and the viewport aspect by the reference engine's measured relation (tan(d/2) = tan²(v/2) + tan²(h/2)); a write sets the vertical that reads back as it.",
+    "documentation": "The view across the viewport's diagonal, derived from FieldOfView and the viewport aspect by the reference engine's measured relation (tan(d/2) = tan²(v/2) + tan²(h/2)); a write sets the vertical that reads back as it, under FieldOfView's clamp. A NaN write is ignored, the value kept (measured); an infinite one sets the vertical's end, math.huge 120 and -math.huge 1, at every aspect (the engine's own rule, not measured).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Camera.html#diagonalfieldofview"
   },
   "@bettervoxel/globaltype/Camera.FieldOfView": {
-    "documentation": "The VERTICAL field of view in degrees, clamped 1..120 (measured: 500 reads back 120, 0 reads back 1); default 70. A write fires this name and the two derived views.",
+    "documentation": "The VERTICAL field of view in degrees, clamped 1..120 (measured: math.huge and 500 read back 120, -math.huge, 0 and 0.5 read back 1); default 70. A NaN write is ignored, the value kept (measured). A write fires this name and the two derived views.",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Camera.html#fieldofview"
   },
   "@bettervoxel/globaltype/Camera.FieldOfViewMode": {
@@ -6396,7 +6396,7 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Camera.html#fieldofviewmode"
   },
   "@bettervoxel/globaltype/Camera.Focus": {
-    "documentation": "The point of interest. The eye keeps it on the subject in every following mode (identity rotation), twenty studs ahead of the eye in Scriptable — where a script's own write is overridden the next frame (measured) — and untouched in Fixed.",
+    "documentation": "The point of interest. The eye keeps it on the subject in every following mode (identity rotation), twenty studs ahead of the eye in Scriptable — where a script's own write is overridden the next frame (measured) — and untouched in Fixed. A write with a component that is not a finite number lands as the fresh focus, five studs down -Z: the engine's own rule, where the reference stores it as written (measured).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Camera.html#focus"
   },
   "@bettervoxel/globaltype/Camera.GetPartsObscuringTarget": {
@@ -6460,7 +6460,7 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Camera.html#headscale"
   },
   "@bettervoxel/globaltype/Camera.MaxAxisFieldOfView": {
-    "documentation": "The view along the viewport's larger axis — horizontal in landscape, the vertical itself in portrait; a write sets the vertical that reads back as it.",
+    "documentation": "The view along the viewport's larger axis — horizontal in landscape, the vertical itself in portrait; a write sets the vertical that reads back as it, under FieldOfView's clamp (measured on a camera no eye renders: 500 reads back 120). A NaN write is ignored, the value kept (measured); an infinite one sets the vertical's end, math.huge 120 and -math.huge 1, at every aspect (the engine's own rule, not measured).",
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/Camera.html#maxaxisfieldofview"
   },
   "@bettervoxel/globaltype/Camera.NearPlaneZ": {
@@ -23905,7 +23905,7 @@
     "learn_more_link": "https://better-voxel.github.io/bettervoxel_scripting_doc/classes/WorldRoot.html"
   },
   "@bettervoxel/model_stamp": {
-    "documentation": "f6b8a43f6a991bcb"
+    "documentation": "5b2d178e5a9f78c5"
   },
   "@roblox/enum/ActuatorRelativeTo": {
     "documentation": "One `Enum.<Type>.<Item>` value: equality is by item, tostring prints the full path, and enum-valued properties accept the item or its plain name string.",
