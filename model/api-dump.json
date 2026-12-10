@@ -1077,6 +1077,12 @@
           "summary": "The whole assembly's mass, every welded member's own summed; infinity for an anchored assembly. Read only."
         },
         {
+          "decl": "BasePart?",
+          "kind": "ReadOnly",
+          "name": "AssemblyRootPart",
+          "summary": "The part that carries this part's assembly: an anchored part itself, a part welded to nothing itself, else the root its assembly elects — an island of unanchored parts joins the anchored part of its heaviest weld to one, and reaching none is rooted at its part with the largest face (semantics §41). Settled once a frame. Nil for a part that is not under the Workspace, as the creator docs say (not measured). Read only."
+        },
+        {
           "decl": "BrickColor",
           "kind": "ReadWrite",
           "name": "BrickColor",
@@ -3464,7 +3470,7 @@
           "decl": "boolean",
           "kind": "ReadOnly",
           "name": "Active",
-          "summary": "Whether the joint acts: Enabled, parented in the tree, both ends set to two different parts in the tree, and not both of them anchored (two anchored parts each root an assembly of their own; measured, §43)."
+          "summary": "Whether the joint acts: Enabled, parented in the tree, both ends set to two different parts in the tree, and not both of them anchored (two anchored parts each root an assembly of their own; measured, §43); with one end anchored, that part the one the other end's island joins — of an island's welds to anchored parts, the heaviest (§41). Settled once a frame."
         },
         {
           "decl": "CFrame",
@@ -3846,7 +3852,7 @@
             }
           ],
           "returns": [],
-          "summary": "Deprecated: moves the model by one rigid transform so its PrimaryPart lands at cframe — PivotTo through the PrimaryPart. Errors when the model has no PrimaryPart or it no longer exists. Use PivotTo.",
+          "summary": "Deprecated: moves the model by one rigid transform so its PrimaryPart lands at cframe — PivotTo through the PrimaryPart, every assembly it touches moving whole. Errors when the model has no PrimaryPart or it no longer exists. Use PivotTo.",
           "tags": [
             "Deprecated"
           ]
@@ -3960,7 +3966,7 @@
             }
           ],
           "returns": [],
-          "summary": "Moves this instance and its logical descendants by ONE rigid transform: the subtree lands with its pivot at the target CFrame, members orbiting the pivot and rotating with it. A plain vector keeps the current rotation. Fires the pose signals for each moved object. A PrimaryPart-less Model pivots about its bounding-box center with identity rotation, so repeated ROTATING pivots compound there — a recorded divergence; give the model a PrimaryPart."
+          "summary": "Moves this instance and its logical descendants by ONE rigid transform: the subtree lands with its pivot at the target CFrame, members orbiting the pivot and rotating with it. Every assembly a part of the subtree stands in moves whole and once, its root included wherever it stands, anchored or not (§41). A plain vector keeps the current rotation. Fires the pose signals for each object it writes: an object of the subtree and each root it moves fire theirs, and a welded part riding a root fires none, as under a root's own CFrame write. A PrimaryPart-less Model pivots about its bounding-box center with identity rotation, so repeated ROTATING pivots compound there — a recorded divergence; give the model a PrimaryPart."
         }
       ],
       "name": "PVInstance",
@@ -5842,7 +5848,7 @@
       "members": [],
       "name": "Weld",
       "parent": "JointInstance",
-      "summary": "A classic joint: while Active, Part0.CFrame * C0 equals Part1.CFrame * C1, and the part that is not the assembly root stands where the frames put it — creating the weld, or writing C0, C1, an end or Enabled, moves it. Inactive between two anchored parts."
+      "summary": "A classic joint: while Active, Part0.CFrame * C0 equals Part1.CFrame * C1, and the part that is not the assembly root stands where the frames put it — creating the weld, or writing C0, C1, an end or Enabled, moves it. Inactive between two anchored parts, and from a part to the anchored part its island did not join (semantics §41)."
     },
     {
       "creatable": true,
@@ -11351,7 +11357,7 @@
     "workspace",
     "xpcall"
   ],
-  "model_stamp": "5b2d178e5a9f78c5",
+  "model_stamp": "229837be5e92979a",
   "services": [
     {
       "members": [
