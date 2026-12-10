@@ -11,7 +11,11 @@ written, reviewed and built. It combines two layers:
   `bettervoxel.d.luau`, the Luau definitions; `bettervoxel-docs.json`,
   the model-level hover docs). **Never edit these by hand** — they
   regenerate from the engine and any edit is overwritten by the next
-  sync.
+  sync. Each sync is a commit of the three files as the engine wrote
+  them, and the site serves each of the newest models from this history
+  under `model/<stamp>/`, the stamp read from the files themselves
+  (`.github/workflows/site.yml`): **never rewrite the history of
+  `model/`**.
 - **`content/`** — the hand-authored layer, keyed to the dump:
   - `content/classes|datatypes|services/<Owner>.yaml` — per-member
     parameter prose, return prose, remarks and code examples. Params
@@ -22,8 +26,10 @@ written, reviewed and built. It combines two layers:
 `tool/` (Rust) glues them: `validate` checks every content key against
 the dump — unknown members, misspelled fields and unknown parameter
 names all fail with precise messages — and `generate` builds the mdBook
-source tree under `book/` plus the content-merged documentation
-database.
+source tree under `book/`, where the authored content renders. The
+three model files ride into the site as the engine wrote them: the
+hover docs luau-lsp reads there are the engine's words, the same ones
+its editor shows, and the authored content is on the pages alone.
 
 ## Contributing content
 
@@ -64,4 +70,4 @@ Keep examples that need anything else illustrative — omit `runnable`
 See the [Editor setup](content/guides/editor-setup.md) guide — the
 published site serves the current `bettervoxel.d.luau` and
 `bettervoxel-docs.json` for luau-lsp's definitions/documentation
-settings.
+settings at its root, and each kept model's under `model/<stamp>/`.

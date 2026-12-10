@@ -74,6 +74,9 @@ pub struct Param {
 
 #[derive(Deserialize)]
 pub struct Return {
+    /// Deserialized for schema completeness; a page renders a member's
+    /// returns from its decl.
+    #[allow(dead_code)]
     #[serde(rename = "type")]
     pub ty: String,
 }

@@ -1,8 +1,8 @@
 //! bvdocs — the docs-repo tool. `validate` checks the hand-authored
 //! content against the engine's API dump (every error collected and
 //! printed, exit 1 on any); `generate` validates and then builds the
-//! mdBook source tree under `book/` plus the content-merged luau-lsp
-//! documentation database. The dump is the only engine interface.
+//! mdBook source tree under `book/`, the engine's three model files
+//! copied into it as they are. The dump is the only engine interface.
 
 mod content;
 mod dump;
