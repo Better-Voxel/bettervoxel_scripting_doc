@@ -22,8 +22,10 @@ written, reviewed and built. It combines two layers:
 `tool/` (Rust) glues them: `validate` checks every content key against
 the dump — unknown members, misspelled fields and unknown parameter
 names all fail with precise messages — and `generate` builds the mdBook
-source tree under `book/` plus the content-merged documentation
-database.
+source tree under `book/`, where the authored content renders. The
+three model files ride into the site as the engine wrote them: the
+hover docs luau-lsp reads there are the engine's words, the same ones
+its editor shows, and the authored content is on the pages alone.
 
 ## Contributing content
 

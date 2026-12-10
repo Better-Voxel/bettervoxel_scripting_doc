@@ -1,5 +1,5 @@
 //! The book generator: dump + content → `book/` (the mdBook source
-//! tree) plus the content-merged luau-lsp documentation database. The
+//! tree), the engine's three model files copied into it as they are. The
 //! page shapes are a faithful port of the engine's original emitters —
 //! with EMPTY content the class/datatype/service/enums/globals/README
 //! pages must come out byte-identical to the engine-emitted ones (the
@@ -8,19 +8,12 @@
 
 use crate::content::{Content, Example, MemberContent};
 use crate::dump::{Class, Dump, Member};
-use serde_json::{Map, Value, json};
+use serde_json::{Value, json};
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
 use std::fs;
 use std::io;
 use std::path::Path;
-
-/// The definitions-file package name — must match the engine's emitter
-/// and the editor-setup guide.
-const PACKAGE: &str = "@bettervoxel";
-
-/// The published site — `learn_more_link` targets.
-const SITE: &str = "https://better-voxel.github.io/bettervoxel_scripting_doc/";
 
 /// The mdBook configuration for the generated tree: the book source is
 /// `book/` (gitignored, regenerated whole), output under `target/`.
@@ -103,15 +96,17 @@ pub fn generate(root: &Path, dump: &Dump, content: &Content) -> io::Result<()> {
     fs::write(book.join("enums.md"), emit_enums(dump))?;
     fs::write(book.join("globals.md"), emit_globals(dump))?;
 
-    // The model files ride into the site verbatim — except the docs
-    // database, which regenerates here WITH the authored content.
-    for model_file in ["api-dump.json", "bettervoxel.d.luau"] {
+    // The model files ride into the site verbatim, the docs database
+    // among them: the file luau-lsp reads at the site is the one the
+    // engine emits and its editor embeds, so a hover says the same words
+    // in both. The authored content stays on the pages.
+    for model_file in [
+        "api-dump.json",
+        "bettervoxel.d.luau",
+        "bettervoxel-docs.json",
+    ] {
         fs::copy(root.join("model").join(model_file), book.join(model_file))?;
     }
-    fs::write(
-        book.join("bettervoxel-docs.json"),
-        emit_docs_json(dump, content),
-    )?;
 
     for guide in &content.guides {
         fs::copy(
@@ -605,196 +600,4 @@ fn emit_globals(dump: &Dump) -> String {
             .join(", ")
     );
     out
-}
-
-// ---------------------------------------------------------------------------
-// The content-merged luau-lsp documentation database — the port of the
-// engine's emitter, with authored prose replacing the typed spellings
-// where it exists. Same symbols, same invariants (params always beside
-// returns; symbol closure).
-// ---------------------------------------------------------------------------
-
-fn emit_docs_json(dump: &Dump, content: &Content) -> String {
-    let mut entries: Map<String, Value> = Map::new();
-    let mut constructor_tables: Map<String, Value> = Map::new();
-
-    for (section, owners) in dump.sections() {
-        for (name, summary, members) in owners {
-            let page = format!("{SITE}{section}/{name}.html");
-            let mut keys = Map::new();
-            let mut statics = Map::new();
-            for member in members {
-                let member_content = content.member(section, name, &member.name);
-                if member.kind == "Static" {
-                    let symbol = format!("{PACKAGE}/global/{name}.{}", member.name);
-                    statics.insert(member.name.clone(), json!(symbol));
-                    push_member_docs(&mut entries, &symbol, member, member_content, &page);
-                } else {
-                    let symbol = format!("{PACKAGE}/globaltype/{name}.{}", member.name);
-                    keys.insert(member.name.clone(), json!(symbol));
-                    push_member_docs(&mut entries, &symbol, member, member_content, &page);
-                }
-            }
-            let mut type_entry = Map::new();
-            type_entry.insert("documentation".to_string(), json!(summary));
-            type_entry.insert("learn_more_link".to_string(), json!(page));
-            if !keys.is_empty() {
-                type_entry.insert("keys".to_string(), Value::Object(keys));
-            }
-            entries.insert(
-                format!("{PACKAGE}/globaltype/{name}"),
-                Value::Object(type_entry),
-            );
-            if !statics.is_empty() {
-                constructor_tables.insert(
-                    format!("{PACKAGE}/global/{name}"),
-                    json!({
-                        "documentation":
-                            format!("The {name} constructors — see the {name} page."),
-                        "learn_more_link": page,
-                        "keys": statics,
-                    }),
-                );
-            }
-        }
-    }
-    entries.append(&mut constructor_tables);
-
-    for (symbol, text, page) in [
-        (
-            "workspace",
-            "The Workspace root — the container every world object lives under.",
-            "classes/Workspace.html",
-        ),
-        (
-            "game",
-            "The DataModel: `game:GetService(name)` hands out the engine services.",
-            "services/DataModel.html",
-        ),
-        (
-            "script",
-            "The running script's own Instance — `script.Parent` navigates from it.",
-            "classes/Instance.html",
-        ),
-        (
-            "Enum",
-            "The enum families; every item is an EnumItem.",
-            "enums.html",
-        ),
-        (
-            "warn",
-            "Prints its arguments to the output as a warning (an engine global — \
-             plain Luau has no `warn`).",
-            "globals.html",
-        ),
-    ] {
-        entries.insert(
-            format!("{PACKAGE}/global/{symbol}"),
-            json!({
-                "documentation": text,
-                "learn_more_link": format!("{SITE}{page}"),
-            }),
-        );
-    }
-
-    verify_docs(&entries);
-    let mut out =
-        serde_json::to_string_pretty(&Value::Object(entries)).expect("docs database is plain data");
-    out.push('\n');
-    out
-}
-
-fn push_member_docs(
-    entries: &mut Map<String, Value>,
-    symbol: &str,
-    member: &Member,
-    content: Option<&MemberContent>,
-    page: &str,
-) {
-    let mut entry = Map::new();
-    let documentation = match content.and_then(|content| content.remarks.as_ref()) {
-        Some(remarks) => format!("{}\n\n{}", member.summary, remarks.trim()),
-        None => member.summary.clone(),
-    };
-    entry.insert("documentation".to_string(), json!(documentation));
-    entry.insert(
-        "learn_more_link".to_string(),
-        json!(format!("{page}#{}", member.name.to_ascii_lowercase())),
-    );
-    if let Some(example) = content.and_then(|content| content.examples.first()) {
-        entry.insert("code_sample".to_string(), json!(example.code.trim_end()));
-    }
-    if let Some(params) = &member.params {
-        let mut param_refs = Vec::new();
-        for (index, param) in params.iter().enumerate() {
-            let sub = format!("{symbol}/param/{index}");
-            param_refs.push(json!({
-                "name": param.name,
-                "documentation": sub,
-            }));
-            let prose = content
-                .and_then(|content| content.params.get(&param.name))
-                .map(|prose| prose.trim().to_string())
-                .unwrap_or_else(|| format!("`{}: {}`", param.name, param.ty));
-            entries.insert(sub, json!({ "documentation": prose }));
-        }
-        let mut return_refs = Vec::new();
-        for (index, position) in member
-            .returns
-            .as_deref()
-            .unwrap_or_default()
-            .iter()
-            .enumerate()
-        {
-            let sub = format!("{symbol}/return/{index}");
-            return_refs.push(json!(sub));
-            let prose = content
-                .and_then(|content| content.returns.as_ref())
-                .filter(|_| index == 0)
-                .map(|prose| prose.trim().to_string())
-                .unwrap_or_else(|| format!("`{}`", position.ty));
-            entries.insert(sub, json!({ "documentation": prose }));
-        }
-        // ALWAYS the pair — luau-lsp aborts the whole database on a
-        // returns-only entry.
-        entry.insert("params".to_string(), json!(param_refs));
-        entry.insert("returns".to_string(), json!(return_refs));
-    }
-    entries.insert(symbol.to_string(), Value::Object(entry));
-}
-
-fn verify_docs(entries: &Map<String, Value>) {
-    for (symbol, entry) in entries {
-        assert!(
-            entry.get("returns").is_none() || entry.get("params").is_some(),
-            "{symbol} carries returns without params"
-        );
-        for target in entry
-            .get("keys")
-            .and_then(Value::as_object)
-            .into_iter()
-            .flat_map(Map::values)
-            .chain(
-                entry
-                    .get("returns")
-                    .and_then(Value::as_array)
-                    .into_iter()
-                    .flatten(),
-            )
-            .chain(
-                entry
-                    .get("params")
-                    .and_then(Value::as_array)
-                    .into_iter()
-                    .flatten()
-                    .filter_map(|param| param.get("documentation")),
-            )
-        {
-            let target = target.as_str().expect("symbol reference");
-            assert!(
-                entries.contains_key(target),
-                "{symbol} references {target}, which has no entry"
-            );
-        }
-    }
 }
