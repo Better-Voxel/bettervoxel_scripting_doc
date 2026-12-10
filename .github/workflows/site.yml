@@ -6,6 +6,14 @@
 # The engine repo's CI commits model syncs (model/*.json, *.d.luau)
 # into main; those pushes run this same pipeline, so an API change that
 # breaks documented content turns THIS repo red — the drift gate.
+#
+# The model files are served twice: model/ as it stands at the site's
+# root (the unversioned paths), and the newest models under
+# model/<stamp>/, each model's three files as a commit of model/ holds
+# them, the stamp read from the files themselves. That second set is
+# read from the history of model/, so that history is what the site
+# serves and is never rewritten. A sync from before the engine stamped
+# its files names no model a project can ask for, and is passed over.
 
 name: site
 
@@ -20,6 +28,20 @@ on:
 env:
   MDBOOK_VERSION: v0.5.4
   LUAU_LSP_VERSION: 1.69.0
+  # How many models keep a path of their own, and how many bytes they
+  # may take: models are kept newest first while both limits hold. Two
+  # limits of GitHub Pages bound them — a published site may be no larger
+  # than 1 GB, and a deployment times out after ten minutes. A model was
+  # 1,272,267 bytes on the morning of 2026-12-09 and 2,756,697 on
+  # 2026-12-10 (its three files, model 3ec5a46b3e6838f6), so the bytes are
+  # what holds the site under 1 GB: 500 MiB is about 190 models of
+  # today's size, about eighteen weeks at the 21 syncs of the two weeks to
+  # 2026-12-10. A build that does not deploy writes two. A model past the
+  # limits is pruned: its path answers the site's 404, and a project that
+  # names it gets no engine types until its settings name a kept model or
+  # the root's newest.
+  MODELS_KEPT: 200
+  MODELS_BYTES_MAX: 524288000
 
 permissions:
   contents: read
@@ -35,7 +57,11 @@ jobs:
     name: validate, generate and build
     runs-on: ubuntu-latest
     steps:
+      # The whole history: the models served under their stamps are read
+      # from it.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: Swatinem/rust-cache@v2
         with:
@@ -69,6 +95,88 @@ jobs:
             echo "::error::mdBook reported warnings — fix the pages"
             exit 1
           fi
+
+      # Written into the built site after mdBook, which never reads them:
+      # the commits of model/, newest first, one model per stamp, while
+      # MODELS_KEPT and MODELS_BYTES_MAX both hold (two models where the
+      # deploy job does not run). The stamp is the declaration file's
+      # `-- model_stamp: ` line, found among its first ten. A commit whose
+      # three files are not all there, or do not all carry that stamp, is
+      # passed over with a warning naming it: that history is never
+      # rewritten, so no commit in it may stop the site.
+      - name: Every kept model under its stamp
+        run: |
+          python3 - <<'EOF'
+          import json, os, re, subprocess, sys
+
+          STAMP_LINE = re.compile(r"-- model_stamp: ([0-9a-f]{16})")
+
+
+          def show(commit, name):
+              shown = subprocess.run(["git", "show", f"{commit}:model/{name}"], capture_output=True)
+              return shown.stdout if shown.returncode == 0 else None
+
+
+          def model(commit):
+              """(stamp, files) of the commit's model/, else None and why: no
+              why for a declaration file with no stamp, a sync from before it."""
+              declaration = show(commit, "bettervoxel.d.luau")
+              if declaration is None:
+                  return None, "model/bettervoxel.d.luau is missing"
+              head = declaration.decode("utf-8", "replace").split("\n")[:10]
+              lines = [found.group(1) for found in map(STAMP_LINE.fullmatch, head) if found]
+              if not lines:
+                  return None, None
+              files = {"bettervoxel.d.luau": declaration}
+              for name in ("api-dump.json", "bettervoxel-docs.json"):
+                  files[name] = show(commit, name)
+                  if files[name] is None:
+                      return None, f"model/{name} is missing"
+              try:
+                  dump = json.loads(files["api-dump.json"]).get("model_stamp")
+                  docs = json.loads(files["bettervoxel-docs.json"]).get("@bettervoxel/model_stamp", {}).get("documentation")
+              except (ValueError, AttributeError) as error:
+                  return None, f"a model file does not read: {error}"
+              if len(lines) != 1 or dump != lines[0] or docs != lines[0]:
+                  return None, f"its stamps are not one: declaration {lines}, dump {dump}, docs {docs}"
+              return (lines[0], files), None
+
+
+          shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], capture_output=True, check=True)
+          if shallow.stdout.strip() == b"true":
+              print("::error::the models are read from the whole history; this checkout is shallow")
+              sys.exit(1)
+          deploys = os.environ.get("GITHUB_EVENT_NAME") == "push" and os.environ.get("GITHUB_REF") == "refs/heads/main"
+          most = int(os.environ["MODELS_KEPT"]) if deploys else 2
+          budget = int(os.environ["MODELS_BYTES_MAX"])
+          log = subprocess.run(["git", "log", "--format=%H", "--", "model/"], capture_output=True, check=True)
+          kept, used, seen, left_out = 0, 0, set(), "none"
+          for commit in log.stdout.decode().split():
+              found, why = model(commit)
+              if found is None:
+                  if why:
+                      print(f"::warning::model/ at {commit} is passed over: {why}")
+                  continue
+              stamp, files = found
+              if stamp in seen:
+                  continue
+              size = sum(len(text) for text in files.values())
+              if kept == most:
+                  left_out = f"{stamp}, past the {most} models kept"
+                  break
+              if used + size > budget:
+                  left_out = f"{stamp}, whose {size} bytes would pass the {budget} kept"
+                  break
+              folder = os.path.join("target", "book", "model", stamp)
+              os.makedirs(folder, exist_ok=True)
+              for name, text in files.items():
+                  with open(os.path.join(folder, name), "wb") as out:
+                      out.write(text)
+              seen.add(stamp)
+              kept += 1
+              used += size
+          print(f"{kept} model(s) under model/<stamp>/, {used} bytes; the first left out: {left_out}")
+          EOF
 
       - name: Upload the Pages artifact
         uses: actions/upload-pages-artifact@v5

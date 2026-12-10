@@ -38,6 +38,26 @@ refresh):
 
 ```
 
+Each model the engine publishes is also served at a path of its own,
+named by the model's stamp — the sixteen hexadecimal digits of the
+definitions file's `-- model_stamp: ...` line, at its head — so a
+project can stay on the model it was made with:
+
+```json
+{
+"luau-lsp.platform.type": "standard",
+"luau-lsp.types.definitionFiles": {
+"@bettervoxel": "https://better-voxel.github.io/bettervoxel_scripting_doc/model/<stamp>/bettervoxel.d.luau"
+},
+"luau-lsp.types.documentationFiles": ["https://better-voxel.github.io/bettervoxel_scripting_doc/model/<stamp>/bettervoxel-docs.json"]
+}
+
+```
+
+The site keeps the newest models only: an older model's path stops
+answering, and the settings then name the current files above or a
+newer model's.
+
 ## Command line
 
 ```sh
