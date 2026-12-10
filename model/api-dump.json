@@ -5930,6 +5930,12 @@
           "summary": "The camera the eye renders through — nil where no local player's eye, nor the host's under Run, keeps one and no script assigned one (a dedicated server, before the local player joins), though declared a Camera, as the reference declares it. Assigning a Camera parented under the workspace makes it current and DETACHES the previous one (Parent nil, alive); an assignee parented elsewhere is replaced the next frame by a fresh Fixed camera, as is a destroyed current camera (measured). Fires its property signal on every change, the engine's included."
         },
         {
+          "decl": "number",
+          "kind": "ReadOnly",
+          "name": "DistributedGameTime",
+          "summary": "time()'s clock: the seconds of the frames this end ran its simulation and its scripts both, from zero at its run's start, plus a step's period for each step a paused run is stepped by — standing while the simulation is paused, as the reference's does (measured), or the scripts are held. Read only here; the reference's write is not measured."
+        },
+        {
           "decl": "() -> number",
           "kind": "Method",
           "name": "GetRealPhysicsFPS",
@@ -11357,7 +11363,7 @@
     "workspace",
     "xpcall"
   ],
-  "model_stamp": "229837be5e92979a",
+  "model_stamp": "3ec5a46b3e6838f6",
   "services": [
     {
       "members": [
@@ -11707,7 +11713,7 @@
           "payloads": [
             "number"
           ],
-          "summary": "Fires once per frame after the physics step with the frame's delta time in script-clock seconds. The workhorse per-frame hook; a write here renders this frame."
+          "summary": "Fires once per frame after the physics step with the frame's delta time in script-clock seconds. The workhorse per-frame hook; a write here renders this frame. It fires on while the simulation is paused."
         },
         {
           "decl": "(className: string) -> boolean",
@@ -11835,7 +11841,7 @@
           "payloads": [
             "number"
           ],
-          "summary": "Fires with Heartbeat, after the physics step, carrying the simulation's fixed step in seconds (Heartbeat carries the frame's real delta) — the reference's modern name for the same point."
+          "summary": "Fires after the physics step, just before Heartbeat, carrying the simulation's fixed step in seconds (Heartbeat carries the frame's real delta) — the reference's modern name for the same point. It stands while the simulation is paused, where Heartbeat fires on; a paused run's step fires it once, at the step's end."
         },
         {
           "decl": "BVScriptSignal<number>",
@@ -11844,7 +11850,7 @@
           "payloads": [
             "number"
           ],
-          "summary": "Fires first in the frame, just before Stepped, with the simulation's fixed step in seconds. The engine has no animation pass between the two yet; the hook exists so the reference's per-frame order holds."
+          "summary": "Fires first in the frame, just before Stepped, with the simulation's fixed step in seconds; a paused run's step fires it once. The engine has no animation pass between the two yet; the hook exists so the reference's per-frame order holds."
         },
         {
           "decl": "BVScriptSignal<number>",
@@ -11862,7 +11868,7 @@
           "payloads": [
             "number"
           ],
-          "summary": "Fires with Stepped, before the physics step, carrying the simulation's fixed step in seconds — the reference's modern name for the same point."
+          "summary": "Fires with Stepped, before the physics step, carrying the simulation's fixed step in seconds — the reference's modern name for the same point; a paused run's step fires it once."
         },
         {
           "decl": "BVScriptSignal<number>",
@@ -11928,7 +11934,7 @@
             "number",
             "number"
           ],
-          "summary": "Fires once per frame before the physics step with (time, step): the seconds since the run started and the simulation's fixed step. A pose or force written here is what this frame simulates."
+          "summary": "Fires once per frame before the physics step with (time, step): time()'s run seconds at the frame's start and the simulation's fixed step. A pose or force written here is what this frame simulates. It stands while the simulation is paused, with PreSimulation, PostSimulation, PreAnimation and the bound simulation functions; a paused run's step fires it once, its time the step's start."
         },
         {
           "decl": "(name: string) -> ()",
@@ -12236,7 +12242,7 @@
             }
           ],
           "returns": [],
-          "summary": "Schedules the instance's destruction after `lifetime` seconds (default 10, negatives destroy promptly) on the pause-aware script clock. Re-adding an item replaces its timer."
+          "summary": "Schedules the instance's destruction after `lifetime` seconds (default 10, negatives destroy promptly) on the script clock, which a simulation pause leaves running. Re-adding an item replaces its timer."
         },
         {
           "decl": "string",
@@ -12270,7 +12276,7 @@
         }
       ],
       "name": "Debris",
-      "summary": "Scheduled destruction: AddItem destroys an instance after a lifetime on the pause-aware script clock — fire-and-forget cleanup for projectiles and effects."
+      "summary": "Scheduled destruction: AddItem destroys an instance after a lifetime on the script clock, which a simulation pause leaves running — fire-and-forget cleanup for projectiles and effects."
     },
     {
       "members": [

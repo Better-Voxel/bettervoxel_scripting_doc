@@ -1,7 +1,7 @@
 -- bettervoxel.d.luau — the BetterVoxel scripting API, generated from the live
 -- engine's pinned model. Do not edit: regenerate with
 --   cargo test -p bv_engine_core --features docgen --test api_surface
--- model_stamp: 229837be5e92979a
+-- model_stamp: 3ec5a46b3e6838f6
 -- model_stamp names this generation of the three generated files —
 -- this one, api-dump.json, bettervoxel-docs.json — and moves with
 -- what they say and nothing else.
@@ -2222,6 +2222,7 @@ end
 declare extern type Workspace extends WorldRoot with
     AuthorityMode: EnumAuthorityMode
     CurrentCamera: Camera
+    DistributedGameTime: number
     function GetRealPhysicsFPS(self): number
     function GetRenderedServerTime(self, instance: Instance?): number
     function GetServerTimeNow(self): number
